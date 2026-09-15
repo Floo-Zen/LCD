@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2340">
+  <meta name="description" content="Private client-side LenDenClub manual lending report dashboard.">
+  <title>LenDenClub Lending Dashboard</title>
+  <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="LenDenClub Analyzer home">
+        <img class="brand-mark" src="assets/icons/logo-mark.svg" alt="">
+        <span class="brand-copy"><strong>LenDenClub Analyzer</strong><small>Manual Lending Dashboard</small></span>
+      </a>
+      <div class="toolbar">
+        <div class="file-chip hidden" id="fileChip"><span class="file-dot"></span><span id="fileChipText">Report loaded</span></div>
+        <button class="icon-btn hidden" id="printBtn" type="button" data-tooltip="Print dashboard" aria-label="Print dashboard"><img src="assets/icons/print.svg" alt=""></button>
+        <button class="btn hidden" id="settingsBtn" type="button" data-tooltip="Choose visible sections and table columns"><img src="assets/icons/settings.svg" alt=""><span class="desktop-label">Dashboard Settings</span></button>
+        <button class="btn btn-ghost-danger hidden" id="resetBtn" type="button"><img src="assets/icons/refresh.svg" alt=""><span>New File</span></button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="upload-shell" id="uploadView">
+        <div class="upload-layout">
+          <div class="upload-copy">
+            <div class="eyebrow">Private lending analytics</div>
+            <h1>Turn your LenDenClub report into a clear portfolio view.</h1>
+            <p>Upload a compatible Manual Lending Excel report to see credited repayments, recovery, risk, loan progress, and detailed records. Your report stays in this browser.</p>
+            <div class="feature-row">
+              <span><img src="assets/icons/shield.svg" alt="">Local processing</span>
+              <span><img src="assets/icons/chart.svg" alt="">Automatic analytics</span>
+              <span><img src="assets/icons/filter.svg" alt="">Flexible visibility</span>
+            </div>
+          </div>
+          <div class="upload-card">
+            <div class="upload-card-head">
+              <div class="upload-icon"><img src="assets/icons/upload.svg" alt=""></div>
+              <div><h2>Upload lending report</h2><p>.xlsx, .xls, or .xlsm</p></div>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <h3>Drop your Excel report here</h3>
+              <p>LenDenClub Manual Lending report format</p>
+              <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm" hidden>
+              <button class="btn btn-primary" id="browseBtn" type="button"><img src="assets/icons/upload.svg" alt="">Choose Excel File</button>
+              <span class="drop-hint">or drag and drop the file anywhere in this panel</span>
+            </div>
+            <div class="privacy"><img src="assets/icons/shield.svg" alt=""><div><b>Private by design</b><span>The Excel file is parsed in your browser and is not sent to a backend.</span></div></div>
+            <div class="error-box hidden" id="errorBox" role="alert"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard hidden" id="dashboardView">
+        <div class="report-head">
+          <div class="report-title">
+            <span class="section-kicker">Portfolio dashboard</span>
+            <h1>Lending Portfolio</h1>
+            <div class="meta" id="reportMeta"></div>
+          </div>
+          <div class="health-pills" id="healthPills"></div>
+        </div>
+
+        <div class="warning-banner hidden" id="reconcileWarning"></div>
+        <div class="credit-note"><img src="assets/icons/bank.svg" alt=""><div><b>Bank-credit logic</b><span>Principal Received + Interest Received is treated as money credited to your bank/account. Platform Fee is informational and is not deducted again.</span></div></div>
+
+        <section class="section" data-section="overview">
+          <div class="section-title"><div><span class="section-kicker">At a glance</span><h2>Portfolio Overview</h2><p>Most important credited, recovery, and risk metrics first.</p></div></div>
+          <div class="priority-grid" id="priorityGrid"></div>
+          <div class="kpi-grid" id="kpiGrid"></div>
+        </section>
+
+        <section class="section" data-section="recovery">
+          <div class="section-title"><div><span class="section-kicker">Cashflow</span><h2>Recovery & Outstanding</h2><p>How much capital has returned and what remains active.</p></div></div>
+          <div class="two-col">
+            <article class="card chart-card"><div class="card-heading"><div class="card-icon"><img src="assets/icons/principal.svg" alt=""></div><div><h3>Principal Recovery</h3><div class="desc">Recovered principal as a share of disbursed capital.</div></div></div><div id="recoveryDonut"></div></article>
+            <article class="card chart-card"><div class="card-heading"><div class="card-icon"><img src="assets/icons/chart.svg" alt=""></div><div><h3>Repayment & Bank Credit</h3><div class="desc">Principal and interest are credited amounts; fee is informational.</div></div></div><div id="incomeBars"></div></article>
+          </div>
+        </section>
+
+        <section class="section" data-section="loanStatus">
+          <div class="section-title"><div><span class="section-kicker">Participation</span><h2>Loan Status</h2><p>Repayment activity, current loan state, and completed principal.</p></div></div>
+          <div class="three-col"><article class="card chart-card" id="paidCard"></article><article class="card chart-card" id="statusCard"></article><article class="card chart-card" id="completionCard"></article></div>
+        </section>
+
+        <section class="section" data-section="risk">
+          <div class="section-title"><div><span class="section-kicker">Risk monitoring</span><h2>Risk & Overdue</h2><p>DPD, NPA, and outstanding exposure from loan-level records.</p></div></div>
+          <div class="two-col">
+            <article class="card chart-card"><div class="card-heading"><div class="card-icon risk"><img src="assets/icons/overdue.svg" alt=""></div><div><h3>DPD Distribution</h3><div class="desc">Loans grouped by current days past due.</div></div></div><div id="dpdMeters"></div></article>
+            <article class="card chart-card"><div class="card-heading"><div class="card-icon danger"><img src="assets/icons/npa.svg" alt=""></div><div><h3>Risk Snapshot</h3><div class="desc">Current overdue and non-performing exposure indicators.</div></div></div><div class="stat-list" id="riskStats"></div></article>
+          </div>
+        </section>
+
+        <section class="section" data-section="rateScore">
+          <div class="section-title"><div><span class="section-kicker">Portfolio quality</span><h2>Rate & Borrower Score</h2><p>Pricing and LenDenClub score distributions.</p></div></div>
+          <div class="two-col"><article class="card chart-card"><h3>Interest Rate Distribution</h3><div class="desc">Loan count by reported annual interest-rate bucket.</div><div id="rateMeters"></div></article><article class="card chart-card"><h3>Score Distribution</h3><div class="desc">LenDenClub score buckets across the current portfolio.</div><div id="scoreMeters"></div></article></div>
+        </section>
+
+        <section class="section" data-section="progress">
+          <div class="section-title"><div><span class="section-kicker">Loan-by-loan</span><h2>Repayment Progress</h2><p>Principal received as a percentage of each loan's disbursed amount.</p></div></div>
+          <article class="card chart-card"><div class="meter-list progress-list" id="loanProgress"></div></article>
+        </section>
+
+        <section class="section" data-section="insights">
+          <div class="section-title"><div><span class="section-kicker">Derived observations</span><h2>Smart Insights</h2><p>Calculated from the uploaded report without unsupported predictions.</p></div></div>
+          <div class="insights" id="insightsGrid"></div>
+        </section>
+
+        <section class="section" data-section="loanTable">
+          <div class="section-title"><div><span class="section-kicker">Detailed records</span><h2>All Loans</h2><p>Search, filter, sort, and export every loan-level record.</p></div></div>
+          <div class="card table-card">
+            <div class="table-tools">
+              <label class="search"><img src="assets/icons/search.svg" alt=""><input id="loanSearch" placeholder="Search Loan ID or Order ID…"></label>
+              <select class="select" id="statusFilter"><option value="all">All statuses</option><option value="ACTIVE">Active</option><option value="CLOSED">Closed</option></select>
+              <select class="select" id="paymentFilter"><option value="all">Paid + pending</option><option value="paid">Has repayment</option><option value="pending">No repayment</option></select>
+              <select class="select" id="dpdFilter"><option value="all">All DPD</option><option value="0">On time (0 DPD)</option><option value="overdue">Overdue (&gt;0)</option></select>
+              <button class="btn" id="csvBtn" type="button"><img src="assets/icons/download.svg" alt="">Export CSV</button>
+            </div>
+            <div class="table-wrap"><table class="data-table"><thead id="loanThead"></thead><tbody id="loanTbody"></tbody></table></div>
+            <div class="table-foot"><span id="tableCount"></span><span>Click a column header to sort</span></div>
+          </div>
+        </section>
+
+        <section class="section" data-section="reportSummary"><div class="section-title"><div><span class="section-kicker">Source values</span><h2>Report Summary</h2><p>Values provided by the uploaded Excel summary block.</p></div></div><div class="card section-card"><div class="raw-grid" id="rawSummary"></div></div></section>
+        <section class="section" data-section="lenderDetails"><div class="section-title"><div><span class="section-kicker">Private details</span><h2>Lender Details</h2><p>Personal information from the report. Hidden by default.</p></div></div><div class="card section-card"><div class="raw-grid" id="lenderGrid"></div></div></section>
+        <section class="section" data-section="definitions"><div class="section-title"><div><span class="section-kicker">Reference</span><h2>Report Definitions</h2><p>Definitions included in the source report.</p></div></div><div class="card section-card"><div class="definition-list" id="definitionList"></div></div></section>
+
+        <div class="footer-note">All calculations run locally in this browser. Derived figures are labeled as calculations and do not replace LenDenClub's official statements.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Dashboard settings">
+    <div class="drawer-head"><div><span class="section-kicker">Display</span><b>Dashboard Settings</b></div><button class="icon-btn" id="closeDrawer" type="button" aria-label="Close settings">×</button></div>
+    <div class="drawer-body">
+      <div class="drawer-section"><h3>Visible sections</h3><div class="toggle-list" id="sectionToggles"></div></div>
+      <div class="drawer-section"><h3>Table columns</h3><div class="toggle-list" id="columnToggles"></div></div>
+      <button class="btn" id="defaultsBtn" type="button"><img src="assets/icons/refresh.svg" alt="">Reset display defaults</button>
+    </div>
+  </aside>
+</body>
+</html>
