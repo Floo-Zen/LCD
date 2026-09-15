@@ -364,6 +364,60 @@
   }
 }
 
+/* Extra Compact Smartphones (under 380px) */
+@media (max-width: 380px) {
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .brand-subtitle {
+    font-size: 9.5px;
+  }
+
+  .header-upload-zone {
+    max-width: 135px;
+    padding: 3px 6px;
+  }
+
+  .priority-card-value {
+    font-size: 19px;
+  }
+
+  .demo-file-card {
+    padding: 10px 12px;
+  }
+
+  .demo-file-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .demo-file-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .meter-row {
+    grid-template-columns: 75px 1fr 60px;
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .risk-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table-toolbar {
+    padding: 8px 10px;
+  }
+}
+
 /* ==========================================================================
    PRINT ENGINE OPTIMIZATION (High-Fidelity Graphs, Exact Colors & Full Output)
    ========================================================================== */

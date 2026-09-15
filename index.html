@@ -16,7 +16,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/responsive.css">
   <!-- SheetJS with Subresource Integrity (SRI) for local Excel parsing -->
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
   <script defer src="js/demo-data.js"></script>
@@ -173,9 +172,9 @@
             <!-- Demo File Section (Positioned directly below Drag & Drop Hero Box) -->
             <div class="demo-card-container">
               <div class="demo-card-divider">
-                <span>or test instantly without your own file</span>
+                <span>or test with sample report</span>
               </div>
-              <div class="demo-file-card" id="demoFileCard" draggable="true" role="button" tabindex="0" title="Click to use/load demo or drag into the upload box above">
+              <div class="demo-file-card" id="demoFileCard" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
                 <div class="demo-file-left">
                   <div class="demo-file-icon">
                     <img src="assets/icons/excel.svg" alt="Excel Demo">
@@ -183,15 +182,10 @@
                   </div>
                   <div class="demo-file-meta">
                     <div class="demo-file-title-row">
-                      <span class="demo-file-name" id="demoFileName">MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx</span>
-                      <span class="demo-file-tag">Sample Report</span>
+                      <span class="demo-file-title">Manual Lending Demo</span>
+                      <span class="demo-file-ext">.xlsx</span>
                     </div>
-                    <p class="demo-file-desc">
-                      Realistic Manual Lending statement (30 loans • Active, Closed &amp; Overdue records • ₹30,500 portfolio).
-                    </p>
-                    <span class="demo-file-instruction">
-                      💡 <strong>Click to load</strong> or <strong>drag &amp; drop</strong> into the upload box above
-                    </span>
+                    <span class="demo-file-sub">30 sample loans • ₹30.5K portfolio</span>
                   </div>
                 </div>
                 <div class="demo-file-actions">

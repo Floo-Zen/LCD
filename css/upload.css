@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Main Body & Layout
+   ========================================================================== */
+
+.main-body {
+  padding: 24px 32px 60px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.section-heading-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.section-heading-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dashboard-content {
+  animation: fadeIn 0.25s var(--ease);
+}
+
+/* Upload Hero */
+.upload-hero {
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.upload-hero-card {
+  max-width: 680px;
+  width: 100%;
+  background: var(--bg-surface);
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius-lg);
+  padding: 48px 36px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s var(--ease);
+}
+
+.upload-hero-card.dragover, .upload-hero-card:hover {
+  border-color: var(--principal-blue-badge);
+  background: #f0f6ff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.upload-hero-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+}
+
+.upload-hero-icon img {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-hero-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.upload-hero-subtitle {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  max-width: 460px;
+  margin: 0 auto 28px;
+  line-height: 1.5;
+}
+
+.upload-hero-cta {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  transition: all 0.2s var(--ease);
+}
+
+.btn-lg {
+  padding: 12px 28px;
+  font-size: 14.5px;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}
+
+.btn-outline-sm {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-outline-sm:hover {
+  background: var(--bg-surface-subtle);
+  border-color: #cbd5e1;
+}
+
+.btn-outline-sm img {
+  width: 13px;
+  height: 13px;
+}
+
+.upload-hero-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 24px;
+  text-align: left;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.spec-item img {
+  width: 16px;
+  height: 16px;
+  color: var(--bank-green);
+  flex-shrink: 0;
+}
+
+.error-alert {
+  background: var(--npa-red-bg);
+  border: 1px solid var(--npa-red-border);
+  color: var(--npa-red);
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+
+.demo-file-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border: 1.5px dashed #2563eb;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.demo-file-card:hover {
+  background: rgba(37, 99, 235, 0.04);
+  border-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+}
+
+.demo-file-card.demo-dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+  border-style: solid;
+}
+
+.demo-file-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-file-icon {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: rgba(33, 115, 70, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.demo-file-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.demo-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+}
+
+.demo-file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+}
+
+.demo-file-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.demo-file-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-file-ext {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  text-transform: uppercase;
+}
+
+.demo-file-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Dark Theme Adaptations for Demo File Card */
+body.theme-dark .demo-file-card {
+  background: #111a2e;
+  border-color: #3b82f6;
+}
+
+body.theme-dark .demo-file-card:hover {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: #60a5fa;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.theme-dark .demo-file-icon {
+  background: rgba(33, 115, 70, 0.2);
+}
+
+body.theme-dark .demo-card-divider::before,
+body.theme-dark .demo-card-divider::after {
+  border-bottom-color: #1e293b;
+}
+
+body.theme-dark .demo-file-title {
+  color: #f8fafc;
+}
+
+body.theme-dark .demo-file-ext {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+body.theme-dark .demo-file-sub {
+  color: #94a3b8;
+}
+
+

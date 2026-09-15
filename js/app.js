@@ -419,11 +419,14 @@
     }
 
     const { rows, headerIdx } = candidate;
-    const kv = {};
+    const kv = Object.create(null);
     for (let i = 0; i < headerIdx; i++) {
       const r = rows[i];
       if (r.length >= 2 && String(r[0]).trim() && r[1] !== '') {
-        kv[norm(r[0])] = r[1];
+        const key = norm(r[0]);
+        if (key && key !== '__proto__' && key !== 'constructor' && key !== 'prototype') {
+          kv[key] = r[1];
+        }
       }
     }
 
