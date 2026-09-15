@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Responsive & Adaptive Media Queries
+   LenDenClub Lending Dashboard — Responsive Breakpoints & Mobile Optimization
    ========================================================================== */
 
-/* Large Laptops / Screens under 1400px */
+/* Laptops & Medium Desktops (under 1400px) */
 @media (max-width: 1360px) {
   .priority-kpi-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -21,8 +21,8 @@
   }
 }
 
-/* Tablets / Medium Screens under 1080px */
-@media (max-width: 1080px) {
+/* Small Laptops & Large Tablets (under 1100px) */
+@media (max-width: 1100px) {
   .charts-triad-grid {
     grid-template-columns: 1fr;
   }
@@ -35,16 +35,16 @@
     grid-template-columns: 1fr;
   }
 
-  .insights-grid {
+  .raw-data-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .raw-data-grid {
+  .supplementary-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Mobile & Small Tablets under 920px (Off-canvas sidebar) */
+/* Tablets & Mobile Screens (under 920px: Off-canvas sidebar transition) */
 @media (max-width: 920px) {
   :root {
     --sidebar-w: 280px;
@@ -57,7 +57,7 @@
     left: 0;
     transform: translateX(-100%);
     transition: transform 0.3s var(--ease);
-    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.25);
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.3);
     z-index: 80;
   }
 
@@ -115,7 +115,7 @@
   }
 }
 
-/* Smartphones under 640px */
+/* Smartphones & Small Handhelds (under 640px) */
 @media (max-width: 640px) {
   .topbar-right {
     gap: 6px;
@@ -129,10 +129,16 @@
     display: none;
   }
 
-  .user-pill .user-label {
+  .btn-header-reset span {
     display: none;
   }
 
+  .btn-header-reset {
+    padding: 7px;
+    border-radius: 50%;
+  }
+
+  .user-pill .user-label,
   .user-pill .dropdown-arrow {
     display: none;
   }
@@ -141,8 +147,9 @@
     padding: 4px;
   }
 
-  .print-action-btn {
-    display: none;
+  .icon-action-btn {
+    width: 34px;
+    height: 34px;
   }
 
   .status-banner {
@@ -173,10 +180,6 @@
     grid-template-columns: 1fr;
   }
 
-  .insights-grid {
-    grid-template-columns: 1fr;
-  }
-
   .raw-data-grid {
     grid-template-columns: 1fr;
   }
@@ -204,7 +207,8 @@
     align-items: stretch;
   }
 
-  .custom-select, .btn-export-csv {
+  .custom-select,
+  .btn-export-csv {
     width: 100%;
     justify-content: center;
   }
@@ -216,12 +220,20 @@
   }
 
   .meter-row {
-    grid-template-columns: 85px 1fr 65px;
+    grid-template-columns: 90px 1fr 70px;
     font-size: 10.5px;
+  }
+
+  .upload-hero-card {
+    padding: 32px 18px;
+  }
+
+  .upload-hero-title {
+    font-size: 20px;
   }
 }
 
-/* Print Optimization */
+/* Print Clean Optimization */
 @media print {
   .sidebar,
   .topbar,
@@ -231,8 +243,8 @@
   .drawer-overlay,
   .modal-overlay,
   .sidebar-backdrop,
-  .btn-upload-cta,
-  .welcome-section {
+  .btn-header-reset,
+  .view-pane#viewUpload {
     display: none !important;
   }
 
@@ -269,6 +281,6 @@
   }
 
   .data-table {
-    font-size: 8.5px !important;
+    font-size: 8px !important;
   }
 }

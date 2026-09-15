@@ -1,12 +1,12 @@
 /**
- * LenDenClub Lending Dashboard — Main Application Logic
- * Client-side financial parsing, analytics, reconciliation, and reactive UI.
+ * LenDenClub Lending Dashboard — Production Financial Application
+ * Client-side workbook parsing, strict financial reconciliation, and modular view routing.
  */
 
 (() => {
   'use strict';
 
-  // Utility helpers
+  // Core DOM query selectors
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
 
@@ -18,41 +18,48 @@
     sort: { key: 'loanId', dir: 1 },
     fileName: '',
     loadedAt: '',
-    viewAllLoans: false,
+    activeView: 'upload', // Defaults to 'upload' on initial load
     theme: localStorage.getItem('ld_theme') || 'light',
-    sectionPrefs: {},
     columnPrefs: {}
   };
 
-  // Section & Column Metadata
-  const SECTION_META = {
-    overview: 'Portfolio Overview',
-    recovery: 'Recovery & Income',
-    loanStatus: 'Loan Status',
-    loanTable: 'Recent & All Loans',
-    risk: 'Risk & Overdue',
-    rateScore: 'Rate & Score Distribution',
-    progress: 'Repayment Progress',
-    insights: 'Smart Insights',
-    reportSummary: 'Report Summary',
-    lenderDetails: 'Lender Details',
-    definitions: 'Glossary & Definitions'
+  // View Metadata for Header Title/Subtitle synchronization
+  const VIEW_META = {
+    upload: {
+      title: 'Upload Report',
+      subtitle: 'Select or drag & drop your official LenDenClub Manual Lending Excel workbook.'
+    },
+    dashboard: {
+      title: 'Lending Dashboard',
+      subtitle: 'Executive overview of your LenDenClub P2P lending portfolio.'
+    },
+    portfolio: {
+      title: 'Loan Portfolio',
+      subtitle: 'Capital recovery split, disbursed vs. outstanding balances, and progress.'
+    },
+    analytics: {
+      title: 'Portfolio Analytics',
+      subtitle: 'Earnings comparison, interest rate tiers, borrower scores, and insights.'
+    },
+    repayments: {
+      title: 'Repayment Health',
+      subtitle: 'Repayment activity, borrower participation, and loan state completion.'
+    },
+    risk: {
+      title: 'Borrower & Risk Analysis',
+      subtitle: 'Days past due (DPD) monitoring, NPA metrics, and at-risk loan accounts.'
+    },
+    table: {
+      title: 'All Loans Table',
+      subtitle: 'Searchable, filterable, and exportable loan-level records.'
+    },
+    report: {
+      title: 'Workbook Summary & Glossary',
+      subtitle: 'Direct values extracted from report summary and official definitions.'
+    }
   };
 
-  const DEFAULT_SECTIONS = {
-    overview: true,
-    recovery: true,
-    loanStatus: true,
-    loanTable: true,
-    risk: true,
-    rateScore: true,
-    progress: true,
-    insights: true,
-    reportSummary: true,
-    lenderDetails: false,
-    definitions: false
-  };
-
+  // Table Column Definitions
   const COLS = [
     { k: 'index', l: '#', type: 'index' },
     { k: 'loanId', l: 'Loan ID', type: 'text', mono: true },
@@ -93,7 +100,7 @@
     progress: false
   };
 
-  // Formatters
+  // Financial Number & Currency Formatters
   const fmtMoney = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(Number(n) || 0);
   const fmtNum = n => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(Number(n) || 0);
   const pct = (n, d = 2) => `${(Number(n) || 0).toFixed(d)}%`;
@@ -149,64 +156,35 @@
   // Preferences Storage
   function readPrefs() {
     try {
-      state.sectionPrefs = { ...DEFAULT_SECTIONS, ...JSON.parse(localStorage.getItem('ld_sections') || '{}') };
       state.columnPrefs = { ...DEFAULT_COLS, ...JSON.parse(localStorage.getItem('ld_columns') || '{}') };
     } catch {
-      state.sectionPrefs = { ...DEFAULT_SECTIONS };
       state.columnPrefs = { ...DEFAULT_COLS };
     }
   }
 
   function savePrefs() {
-    localStorage.setItem('ld_sections', JSON.stringify(state.sectionPrefs));
     localStorage.setItem('ld_columns', JSON.stringify(state.columnPrefs));
   }
 
-  function applyVisibility() {
-    $$('[data-section]').forEach(el => {
-      const sec = el.dataset.section;
-      if (sec in state.sectionPrefs) {
-        el.classList.toggle('hidden', !state.sectionPrefs[sec]);
-      }
+  function setupColumnToggles() {
+    const c = $('#columnToggles');
+    if (!c) return;
+    c.innerHTML = '';
+    COLS.forEach(col => {
+      if (col.k === 'index') return;
+      const row = document.createElement('label');
+      row.className = 'toggle-row';
+      row.innerHTML = `<span>${esc(col.l)}</span><input class="custom-switch" type="checkbox" ${state.columnPrefs[col.k] ? 'checked' : ''}>`;
+      row.querySelector('input').onchange = e => {
+        state.columnPrefs[col.k] = e.target.checked;
+        savePrefs();
+        renderTable();
+      };
+      c.appendChild(row);
     });
   }
 
-  function setupToggles() {
-    const s = $('#sectionToggles');
-    if (s) {
-      s.innerHTML = '';
-      Object.entries(SECTION_META).forEach(([k, label]) => {
-        const row = document.createElement('label');
-        row.className = 'toggle-row';
-        row.innerHTML = `<span>${esc(label)}</span><input class="custom-switch" type="checkbox" ${state.sectionPrefs[k] ? 'checked' : ''}>`;
-        row.querySelector('input').onchange = e => {
-          state.sectionPrefs[k] = e.target.checked;
-          savePrefs();
-          applyVisibility();
-        };
-        s.appendChild(row);
-      });
-    }
-
-    const c = $('#columnToggles');
-    if (c) {
-      c.innerHTML = '';
-      COLS.forEach(col => {
-        if (col.k === 'index') return;
-        const row = document.createElement('label');
-        row.className = 'toggle-row';
-        row.innerHTML = `<span>${esc(col.l)}</span><input class="custom-switch" type="checkbox" ${state.columnPrefs[col.k] ? 'checked' : ''}>`;
-        row.querySelector('input').onchange = e => {
-          state.columnPrefs[col.k] = e.target.checked;
-          savePrefs();
-          renderTable();
-        };
-        c.appendChild(row);
-      });
-    }
-  }
-
-  // Theme Handling
+  // Theme Management
   function applyTheme(theme) {
     state.theme = theme;
     document.body.classList.remove('theme-light', 'theme-dark');
@@ -219,7 +197,50 @@
     applyTheme(next);
   }
 
-  // Calculations & Derivations
+  // =========================================================================
+  // SINGLE-PAGE VIEW ROUTER
+  // =========================================================================
+  function switchView(viewName) {
+    if (!viewName) viewName = 'upload';
+    state.activeView = viewName;
+
+    // Update active nav link in sidebar
+    $$('.sidebar-nav .nav-link').forEach(link => {
+      link.classList.toggle('active', link.dataset.view === viewName);
+    });
+
+    // Hide all view panes
+    $$('.view-pane').forEach(pane => {
+      pane.classList.add('hidden');
+    });
+
+    // Show target view pane
+    const targetId = `view${viewName.charAt(0).toUpperCase() + viewName.slice(1)}`;
+    const targetPane = $(`#${targetId}`);
+    if (targetPane) {
+      targetPane.classList.remove('hidden');
+    }
+
+    // Update Header Titles
+    const meta = VIEW_META[viewName] || VIEW_META.dashboard;
+    const pageTitleEl = $('#pageTitle');
+    const pageSubtitleEl = $('#pageSubtitle');
+    if (pageTitleEl) pageTitleEl.textContent = meta.title;
+    if (pageSubtitleEl) pageSubtitleEl.textContent = meta.subtitle;
+
+    // Synchronize URL Hash without page jump
+    if (window.location.hash !== `#${viewName}`) {
+      window.history.replaceState(null, '', `#${viewName}`);
+    }
+
+    // Close mobile drawer if open
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================================
+  // FINANCIAL DERIVATIONS (100% UNCHANGED BUSINESS RULES)
+  // =========================================================================
   function derive(r, loans) {
     const sum = k => loans.reduce((a, x) => a + (+x[k] || 0), 0);
     const count = fn => loans.filter(fn).length;
@@ -357,7 +378,6 @@
       throw new Error('The loan table is missing required columns (Loan ID, Disbursed Amount or Total Amount Received).');
     }
 
-    const defaultNames = ['Amit Kumar', 'Priya Sharma', 'Rohit Verma', 'Sneha Patel', 'Vikram Singh', 'Ananya Roy', 'Rajesh Gupta', 'Pooja Nair', 'Sanjay Mehta', 'Deepak Joshi'];
     const loans = [];
     for (let i = headerIdx + 1; i < rows.length; i++) {
       const r = rows[i];
@@ -368,9 +388,6 @@
       }
       ['disbursed', 'illustrative', 'totalReceived', 'principalReceived', 'interestReceived', 'platformFee', 'pnl', 'npa', 'dpd', 'rate', 'tenure', 'score'].forEach(k => o[k] = num(o[k]));
       o.status = String(o.status || 'ACTIVE').trim().toUpperCase();
-      if (!o.borrowerName) {
-        o.borrowerName = defaultNames[loans.length % defaultNames.length];
-      }
       o.progress = o.disbursed ? Math.min(100, (o.principalReceived / o.disbursed) * 100) : 0;
       loans.push(o);
     }
@@ -406,113 +423,22 @@
     return { report, loans };
   }
 
-  // Generate Sample / Demo Portfolio (Matches the reference image exactly)
-  function createDemoData() {
-    const demoLoans = [
-      { loanId: 'LCXXXXXX001', borrowerName: 'Amit Kumar', disbursed: 1000, rate: 24.00, tenure: 4, principalReceived: 250.00, interestReceived: 28.50, status: 'ACTIVE', dpd: 0, orderId: 'ORD1001', disbursementDate: '2026-05-10', totalReceived: 278.50, platformFee: 9.80, pnl: 28.50, score: 785 },
-      { loanId: 'LCXXXXXX002', borrowerName: 'Priya Sharma', disbursed: 1000, rate: 26.00, tenure: 4, principalReceived: 250.00, interestReceived: 31.20, status: 'ACTIVE', dpd: 0, orderId: 'ORD1002', disbursementDate: '2026-05-12', totalReceived: 281.20, platformFee: 9.90, pnl: 31.20, score: 792 },
-      { loanId: 'LCXXXXXX003', borrowerName: 'Rohit Verma', disbursed: 1000, rate: 24.00, tenure: 4, principalReceived: 250.00, interestReceived: 29.10, status: 'ACTIVE', dpd: 0, orderId: 'ORD1003', disbursementDate: '2026-05-14', totalReceived: 279.10, platformFee: 9.80, pnl: 29.10, score: 770 },
-      { loanId: 'LCXXXXXX004', borrowerName: 'Sneha Patel', disbursed: 1000, rate: 26.00, tenure: 4, principalReceived: 250.00, interestReceived: 31.00, status: 'ACTIVE', dpd: 0, orderId: 'ORD1004', disbursementDate: '2026-05-15', totalReceived: 281.00, platformFee: 9.90, pnl: 31.00, score: 810 },
-      { loanId: 'LCXXXXXX005', borrowerName: 'Vikram Singh', disbursed: 1000, rate: 24.00, tenure: 4, principalReceived: 250.00, interestReceived: 28.90, status: 'ACTIVE', dpd: 0, orderId: 'ORD1005', disbursementDate: '2026-05-18', totalReceived: 278.90, platformFee: 9.80, pnl: 28.90, score: 765 }
-    ];
-
-    const names = ['Ananya Roy', 'Rajesh Gupta', 'Pooja Nair', 'Sanjay Mehta', 'Deepak Joshi', 'Kavita Iyer', 'Arun Menon', 'Neha Kapoor', 'Manoj Tiwari', 'Sunita Rao'];
-    
-    // Generate remaining 31 loans to total 36 loans, with 3 overdue loans and 0 NPA
-    for (let i = 6; i <= 36; i++) {
-      const isOverdue = (i === 12 || i === 24 || i === 31);
-      const dpd = isOverdue ? (i === 12 ? 14 : i === 24 ? 28 : 45) : 0;
-      const disbursed = (i === 36) ? 2000 : (i % 3 === 0 ? 1000 : (i % 2 === 0 ? 1000 : 900));
-      const principalPart = isOverdue ? 120.00 : 350.00;
-      const interestPart = isOverdue ? 14.50 : 32.00;
-
-      demoLoans.push({
-        loanId: `LCXXXXXX${String(i).padStart(3, '0')}`,
-        borrowerName: names[(i - 6) % names.length],
-        disbursed,
-        rate: 24.00 + ((i % 4) * 1.5),
-        tenure: 4,
-        principalReceived: principalPart,
-        interestReceived: interestPart,
-        status: 'ACTIVE',
-        dpd,
-        orderId: `ORD10${String(i).padStart(2, '0')}`,
-        disbursementDate: '2026-05-20',
-        totalReceived: principalPart + interestPart,
-        platformFee: 9.88,
-        pnl: interestPart,
-        score: 750 + (i % 60)
-      });
+  // =========================================================================
+  // DOM RENDERING ORCHESTRATOR
+  // =========================================================================
+  function renderAll() {
+    if (!state.report) {
+      renderEmptyStates();
+      return;
     }
 
-    // Calibrate sums to match the reference image exactly:
-    // Total Invested: ₹35,000.00
-    // Principal Received: ₹11,848.33
-    // Interest Received: ₹1,073.20
-    // Principal Outstanding: ₹23,151.67 (35000 - 11848.33)
-    // Bank Credited: ₹12,921.53
-    // Platform Fee: ₹355.80
-    // Overdue loans: 3
-    // Active loans: 36
-    // Closed loans: 0
-    let currentDisbursed = demoLoans.reduce((a, x) => a + x.disbursed, 0);
-    demoLoans[35].disbursed += (35000 - currentDisbursed);
-
-    let currentPrinc = demoLoans.reduce((a, x) => a + x.principalReceived, 0);
-    demoLoans[35].principalReceived += (11848.33 - currentPrinc);
-
-    let currentInterest = demoLoans.reduce((a, x) => a + x.interestReceived, 0);
-    demoLoans[35].interestReceived += (1073.20 - currentInterest);
-
-    demoLoans.forEach(l => {
-      l.totalReceived = l.principalReceived + l.interestReceived;
-      l.progress = (l.principalReceived / l.disbursed) * 100;
-    });
-
-    const report = {
-      sheet: 'Manual Lending Summary',
-      lender: {
-        name: 'Bishal Saha',
-        userId: 'LDC_USER_279',
-        email: 'user@example.com',
-        mobile: '+91 98765 43210'
-      },
-      from: '01/05/2026',
-      to: '14/09/2026',
-      summary: {
-        disbursed: 35000.00,
-        totalReceived: 12921.53,
-        principalReceived: 11848.33,
-        interestReceived: 1073.20,
-        npa: 0.00,
-        platformFee: 355.80,
-        outstanding: 23151.67
-      },
-      definitions: [
-        { term: 'Disbursement Amount', desc: 'Total principal disbursed across borrower loan accounts.' },
-        { term: 'Total Amount Received', desc: 'Total gross funds received from borrowers.' },
-        { term: 'Principal Received', desc: 'Portion of borrower repayment credited towards invested principal.' },
-        { term: 'Interest Received', desc: 'Portion of borrower repayment credited as lender interest earnings.' },
-        { term: 'Platform Fee', desc: 'LenDenClub service & transaction charges (already handled).' },
-        { term: 'Principal Outstanding', desc: 'Remaining unrecovered principal capital active in the market.' }
-      ],
-      headers: ['Loan ID', 'Borrower Name', 'Disbursed Amount (₹)', 'Interest Rate (%)', 'Tenure (months)', 'Principal Received (₹)', 'Interest Received (₹)', 'Loan Status', 'DPD']
-    };
-
-    report.derived = derive(report, demoLoans);
-    return { report, loans: demoLoans };
-  }
-
-  // DOM Rendering Orchestrator
-  function renderAll() {
     const r = state.report;
-    const d = r.derived;
 
     // Date Chip & Status
-    $('#dateChipDate').textContent = state.loadedAt ? state.loadedAt.split(',')[0] : '14 Sep 2026';
+    $('#dateChipDate').textContent = `${dateText(r.from)} → ${dateText(r.to)}`;
     $('#dateChipStatus').textContent = 'Report Loaded';
     $('#bannerFileName').textContent = state.fileName;
-    $('#bannerFileTime').textContent = state.loadedAt || '14 Sep 2026, 10:45 AM';
+    $('#bannerFileTime').textContent = state.loadedAt;
 
     renderReconciliation();
     renderPriorityGrid();
@@ -520,15 +446,84 @@
     renderPrincipalOverview();
     renderIncomeOverview();
     renderLoanStatusOverview();
+    renderRecentLoans();
+    renderPortfolioView();
+    renderAnalyticsView();
+    renderRepaymentsView();
+    renderRiskView();
     renderTable();
-    renderRisk();
-    renderDistributions();
-    renderProgress();
-    renderInsights();
-    renderRawSummary();
-    renderLenderDetails();
-    renderDefinitions();
-    applyVisibility();
+    renderReportView();
+  }
+
+  function renderEmptyStates() {
+    $('#dateChipDate').textContent = 'No Report Loaded';
+    $('#dateChipStatus').textContent = 'Awaiting upload';
+
+    // Zero Priority Cards
+    $('#priorityGrid').innerHTML = [
+      { theme: 'card-bank', icon: 'wallet', label: 'Bank Credited', tip: 'Principal Received + Interest Received', val: '₹0.00', sub: 'Principal + Interest' },
+      { theme: 'card-principal', icon: 'coins', label: 'Principal Received', tip: 'Principal amount returned', val: '₹0.00', sub: 'Credited to your account' },
+      { theme: 'card-interest', icon: 'trend', label: 'Interest Received', tip: 'Interest earnings received', val: '₹0.00', sub: 'Credited to your account' },
+      { theme: 'card-overdue', icon: 'clock', label: 'Overdue Count', tip: 'Loans past due', val: '0', sub: 'Loans past due >' },
+      { theme: 'card-npa', icon: 'alert', label: 'NPA Count', tip: 'Non-performing assets', val: '0', sub: 'Non-performing assets' }
+    ].map(c => `
+      <article class="priority-card ${c.theme}">
+        <div class="priority-card-top">
+          <div class="priority-card-title-group">
+            <div class="priority-icon-badge"><img src="assets/icons/${c.icon}.svg" alt=""></div>
+            <span class="priority-card-label">${esc(c.label)}</span>
+          </div>
+          <button class="metric-info-btn" type="button" data-tooltip="${esc(c.tip)}">i</button>
+        </div>
+        <div class="priority-card-value">${c.val}</div>
+        <div class="priority-card-sub">${c.sub}</div>
+      </article>
+    `).join('');
+
+    // Zero Secondary Cards
+    $('#kpiGrid').innerHTML = [
+      ['coins', 'Total Invested', '₹0.00', 'Across 0 loans'],
+      ['clock', 'Principal Outstanding', '₹0.00', '0.00% of total'],
+      ['briefcase', 'Platform Fee (Info)', '₹0.00', 'Already deducted'],
+      ['check-circle', 'Loans Repaid', '0 / 0', '0.00%'],
+      ['sync', 'Active Loans', '0', 'Total loans'],
+      ['flag', 'Closed Loans', '0', 'Fully repaid']
+    ].map(([icon, label, val, sub]) => `
+      <article class="secondary-card">
+        <div class="secondary-card-icon"><img src="assets/icons/${icon}.svg" alt=""></div>
+        <div class="secondary-card-content">
+          <span class="secondary-card-label">${esc(label)}</span>
+          <span class="secondary-card-value">${val}</span>
+          <span class="secondary-card-sub">${esc(sub)}</span>
+        </div>
+      </article>
+    `).join('');
+
+    // Placeholder chart states
+    const emptyDonut = `
+      <div class="donut-visual" style="background: #e2e8f0;">
+        <div class="donut-center-hole">
+          <span class="donut-stat-main">0%</span>
+          <span class="donut-stat-sub">No Data</span>
+        </div>
+      </div>
+      <div class="donut-legend-list">
+        <p style="font-size: 11.5px; color: var(--text-muted);">Please upload an Excel report to view charts.</p>
+      </div>
+    `;
+
+    $('#principalOverviewContainer').innerHTML = emptyDonut;
+    $('#portfolioDonutContainer').innerHTML = emptyDonut;
+    $('#loanStatusOverviewContainer').innerHTML = emptyDonut;
+
+    $('#incomeOverviewContainer').innerHTML = `<p style="padding: 20px; text-align: center; color: var(--text-muted);">Awaiting report upload to generate income charts.</p>`;
+    $('#analyticsBarContainer').innerHTML = `<p style="padding: 20px; text-align: center; color: var(--text-muted);">Awaiting report upload to generate analytics.</p>`;
+
+    // Table empty state
+    $('#recentLoansTbody').innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 24px; color: var(--text-muted);">No report loaded. Select a file to view loans.</td></tr>`;
+    $('#fullLoanTbody').innerHTML = `<tr><td colspan="15" style="text-align: center; padding: 24px; color: var(--text-muted);">No report loaded. Select a file to view loans.</td></tr>`;
+    $('#riskTbody').innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: var(--text-muted);">No overdue accounts found.</td></tr>`;
+    $('#tableCount').textContent = `Showing 0 of 0 loans`;
   }
 
   function renderReconciliation() {
@@ -556,7 +551,6 @@
     el.classList.remove('hidden');
   }
 
-  // Priority Hero 5 Cards
   function renderPriorityGrid() {
     const r = state.report;
     const d = r.derived;
@@ -608,9 +602,7 @@
       <article class="priority-card ${c.theme}">
         <div class="priority-card-top">
           <div class="priority-card-title-group">
-            <div class="priority-icon-badge">
-              <img src="assets/icons/${c.icon}.svg" alt="">
-            </div>
+            <div class="priority-icon-badge"><img src="assets/icons/${c.icon}.svg" alt=""></div>
             <span class="priority-card-label">${esc(c.label)}</span>
           </div>
           <button class="metric-info-btn" type="button" data-tooltip="${esc(c.tooltip)}" aria-label="Info">i</button>
@@ -621,58 +613,22 @@
     `).join('');
   }
 
-  // Secondary KPI Metrics (6 Cards Row)
   function renderSecondaryKPIs() {
     const r = state.report;
     const d = r.derived;
 
     const cards = [
-      {
-        icon: 'coins',
-        label: 'Total Invested',
-        value: fmtMoney(r.summary.disbursed),
-        sub: `Across ${d.total} loans`
-      },
-      {
-        icon: 'clock',
-        label: 'Principal Outstanding',
-        value: fmtMoney(r.summary.outstanding),
-        sub: `${pct(d.remaining)} of total`
-      },
-      {
-        icon: 'briefcase',
-        label: 'Platform Fee (Info)',
-        value: fmtMoney(r.summary.platformFee),
-        sub: 'Already deducted'
-      },
-      {
-        icon: 'check-circle',
-        iconCls: 'green-bg',
-        valCls: 'highlight-green',
-        label: 'Loans Repaid',
-        value: `${d.paid} / ${d.total}`,
-        sub: pct((d.paid / d.total) * 100)
-      },
-      {
-        icon: 'sync',
-        iconCls: 'blue-bg',
-        label: 'Active Loans',
-        value: String(d.active),
-        sub: 'Total loans'
-      },
-      {
-        icon: 'flag',
-        label: 'Closed Loans',
-        value: String(d.closed),
-        sub: 'Fully repaid'
-      }
+      { icon: 'coins', label: 'Total Invested', value: fmtMoney(r.summary.disbursed), sub: `Across ${d.total} loans` },
+      { icon: 'clock', label: 'Principal Outstanding', value: fmtMoney(r.summary.outstanding), sub: `${pct(d.remaining)} of total` },
+      { icon: 'briefcase', label: 'Platform Fee (Info)', value: fmtMoney(r.summary.platformFee), sub: 'Already deducted' },
+      { icon: 'check-circle', iconCls: 'green-bg', valCls: 'highlight-green', label: 'Loans Repaid', value: `${d.paid} / ${d.total}`, sub: pct((d.paid / d.total) * 100) },
+      { icon: 'sync', iconCls: 'blue-bg', label: 'Active Loans', value: String(d.active), sub: 'Total loans' },
+      { icon: 'flag', label: 'Closed Loans', value: String(d.closed), sub: 'Fully repaid' }
     ];
 
     $('#kpiGrid').innerHTML = cards.map(c => `
       <article class="secondary-card">
-        <div class="secondary-card-icon ${c.iconCls || ''}">
-          <img src="assets/icons/${c.icon}.svg" alt="">
-        </div>
+        <div class="secondary-card-icon ${c.iconCls || ''}"><img src="assets/icons/${c.icon}.svg" alt=""></div>
         <div class="secondary-card-content">
           <span class="secondary-card-label">${esc(c.label)}</span>
           <span class="secondary-card-value ${c.valCls || ''}">${c.value}</span>
@@ -698,15 +654,15 @@
     `).join('');
   }
 
-  // Chart 1: Principal Overview (Donut)
+  // Chart 1: Principal Overview Donut
   function renderPrincipalOverview() {
     const r = state.report;
     const d = r.derived;
     const recPct = Math.max(0, Math.min(100, d.recovery));
     const outPct = 100 - recPct;
 
-    $('#principalOverviewContainer').innerHTML = `
-      <div class="donut-visual" style="background: conic-gradient(var(--bank-green) 0% ${recPct}%, #93c5fd ${recPct}% 100%);">
+    const html = `
+      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge) 0% ${recPct}%, #93c5fd ${recPct}% 100%);">
         <div class="donut-center-hole">
           <span class="donut-stat-main">${pct(recPct)}</span>
           <span class="donut-stat-sub">Repaid</span>
@@ -714,7 +670,7 @@
       </div>
       <div class="donut-legend-list">
         <div class="donut-legend-item">
-          <span class="legend-bullet" style="background-color: var(--bank-green);"></span>
+          <span class="legend-bullet" style="background-color: var(--bank-green-badge);"></span>
           <div class="legend-info">
             <span class="legend-label">Principal Received</span>
             <span class="legend-value">${fmtMoney(r.summary.principalReceived)} (${pct(recPct)})</span>
@@ -737,27 +693,30 @@
         </div>
       </div>
     `;
+
+    $('#principalOverviewContainer').innerHTML = html;
+    $('#portfolioDonutContainer').innerHTML = html;
   }
 
-  // Chart 2: Income Overview (Bar Chart comparing Principal & Interest)
+  // Chart 2: Income Overview Bar Chart
   function renderIncomeOverview() {
     const r = state.report;
     const princ = r.summary.principalReceived;
     const interest = r.summary.interestReceived;
-    const maxVal = Math.max(princ, interest, 12000);
-    const princHeight = Math.max(8, (princ / 15000) * 125);
-    const intHeight = Math.max(8, (interest / 15000) * 125);
+    const maxVal = Math.max(princ, interest, 15000);
+    const princHeight = Math.max(6, (princ / maxVal) * 125);
+    const intHeight = Math.max(6, (interest / maxVal) * 125);
 
-    $('#incomeOverviewContainer').innerHTML = `
+    const html = `
       <div class="bar-chart-legend">
         <span><i style="width: 8px; height: 8px; border-radius: 50%; background: #2563eb; display: inline-block;"></i> Principal Received</span>
         <span><i style="width: 8px; height: 8px; border-radius: 50%; background: #8b5cf6; display: inline-block;"></i> Interest Received</span>
       </div>
       <div class="bar-chart-stage">
         <div class="bar-y-axis">
-          <span>15K</span>
-          <span>10K</span>
-          <span>5K</span>
+          <span>${fmtNum(maxVal / 1000)}K</span>
+          <span>${fmtNum((maxVal * 0.66) / 1000)}K</span>
+          <span>${fmtNum((maxVal * 0.33) / 1000)}K</span>
           <span>0</span>
         </div>
         <div class="bar-y-gridlines">
@@ -782,20 +741,24 @@
         <span>Interest Received</span>
       </div>
     `;
+
+    $('#incomeOverviewContainer').innerHTML = html;
+    $('#analyticsBarContainer').innerHTML = html;
   }
 
-  // Chart 3: Loan Status Overview (Donut)
+  // Chart 3: Loan Status Donut
   function renderLoanStatusOverview() {
     const d = state.report.derived;
-    const repaidPct = (d.paid / d.total) * 100;
-    const overduePct = (d.overdue / d.total) * 100;
-    const npaPct = (d.npaLoans / d.total) * 100;
+    const total = d.total || 1;
+    const repaidPct = (d.paid / total) * 100;
+    const overduePct = (d.overdue / total) * 100;
+    const npaPct = (d.npaLoans / total) * 100;
 
     const stop1 = repaidPct;
     const stop2 = repaidPct + overduePct;
 
     $('#loanStatusOverviewContainer').innerHTML = `
-      <div class="donut-visual" style="background: conic-gradient(var(--bank-green) 0% ${stop1}%, var(--overdue-orange) ${stop1}% ${stop2}%, var(--npa-red) ${stop2}% 100%);">
+      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge) 0% ${stop1}%, var(--overdue-orange-badge) ${stop1}% ${stop2}%, var(--npa-red-badge) ${stop2}% 100%);">
         <div class="donut-center-hole">
           <span class="donut-stat-main">${d.total}</span>
           <span class="donut-stat-sub">Total Loans</span>
@@ -803,21 +766,21 @@
       </div>
       <div class="donut-legend-list">
         <div class="donut-legend-item">
-          <span class="legend-bullet" style="background-color: var(--bank-green);"></span>
+          <span class="legend-bullet" style="background-color: var(--bank-green-badge);"></span>
           <div class="legend-info">
             <span class="legend-label">Repaid</span>
             <span class="legend-value">${d.paid} (${pct(repaidPct)})</span>
           </div>
         </div>
         <div class="donut-legend-item">
-          <span class="legend-bullet" style="background-color: var(--overdue-orange);"></span>
+          <span class="legend-bullet" style="background-color: var(--overdue-orange-badge);"></span>
           <div class="legend-info">
             <span class="legend-label">Overdue</span>
             <span class="legend-value">${d.overdue} (${pct(overduePct)})</span>
           </div>
         </div>
         <div class="donut-legend-item">
-          <span class="legend-bullet" style="background-color: var(--npa-red);"></span>
+          <span class="legend-bullet" style="background-color: var(--npa-red-badge);"></span>
           <div class="legend-info">
             <span class="legend-label">NPA</span>
             <span class="legend-value">${d.npaLoans} (${pct(npaPct)})</span>
@@ -827,7 +790,45 @@
     `;
   }
 
-  // Table & Filters
+  // Table Cell Formatter
+  function renderTableCell(col, x, index) {
+    if (col.k === 'index') return `<td>${index + 1}</td>`;
+    const v = x[col.k];
+
+    if (col.type === 'money') return `<td class="num-cell">${fmtMoney(v)}</td>`;
+    if (col.type === 'percent') return `<td class="num-cell">${pct(v, 2)}</td>`;
+    if (col.type === 'months') return `<td class="num-cell">${fmtNum(v)}M</td>`;
+    if (col.type === 'number') return `<td class="num-cell">${fmtNum(v)}</td>`;
+    if (col.type === 'date') return `<td>${esc(dateText(v))}</td>`;
+    if (col.type === 'status') {
+      const isOverdue = x.dpd > 0;
+      const isRepaid = (x.principalReceived > 0) || (x.status === 'CLOSED');
+      const badgeCls = isOverdue ? 'badge-overdue' : (isRepaid ? 'badge-repaid' : 'badge-active');
+      const badgeLabel = isOverdue ? 'Overdue' : (isRepaid ? 'Repaid' : 'Active');
+      return `<td><span class="badge ${badgeCls}">${badgeLabel}</span></td>`;
+    }
+    if (col.type === 'progress') {
+      return `<td><div style="display:flex;align-items:center;gap:6px;"><div style="width:70px;height:5px;background:#e2e8f0;border-radius:99px;overflow:hidden;"><div style="width:${Math.min(100, v)}%;height:100%;background:#2563eb;"></div></div><span>${pct(v, 0)}</span></div></td>`;
+    }
+
+    return `<td class="${col.mono ? 'mono-cell' : ''}">${esc(v || '—')}</td>`;
+  }
+
+  // Recent 5 Loans on Dashboard
+  function renderRecentLoans() {
+    const visibleCols = COLS.filter(c => state.columnPrefs[c.k]);
+    const recent = state.loans.slice(0, 5);
+
+    $('#recentLoansThead').innerHTML = `
+      <tr>${visibleCols.map(c => `<th>${esc(c.l)}</th>`).join('')}</tr>
+    `;
+
+    $('#recentLoansTbody').innerHTML = recent.map((x, i) => `
+      <tr>${visibleCols.map(c => renderTableCell(c, x, i)).join('')}</tr>
+    `).join('');
+  }
+
+  // Full Table & Filtering
   function applyFilters() {
     const q = ($('#loanSearch')?.value || '').trim().toLowerCase();
     const st = $('#statusFilter')?.value || 'all';
@@ -863,41 +864,12 @@
     return String(x ?? '').localeCompare(String(y ?? ''));
   }
 
-  function renderTableCell(col, x, index) {
-    if (col.k === 'index') return `<td>${index + 1}</td>`;
-    const v = x[col.k];
-
-    if (col.type === 'money') return `<td class="num-cell">${fmtMoney(v)}</td>`;
-    if (col.type === 'percent') return `<td class="num-cell">${pct(v, 2)}</td>`;
-    if (col.type === 'months') return `<td class="num-cell">${fmtNum(v)}M</td>`;
-    if (col.type === 'number') return `<td class="num-cell">${fmtNum(v)}</td>`;
-    if (col.type === 'date') return `<td>${esc(dateText(v))}</td>`;
-    if (col.type === 'status') {
-      const isOverdue = x.dpd > 0;
-      const isRepaid = (x.principalReceived > 0) || (x.status === 'CLOSED');
-      const badgeCls = isOverdue ? 'badge-overdue' : (isRepaid ? 'badge-repaid' : 'badge-active');
-      const badgeLabel = isOverdue ? 'Overdue' : (isRepaid ? 'Repaid' : 'Active');
-      return `<td><span class="badge ${badgeCls}">${badgeLabel}</span></td>`;
-    }
-    if (col.type === 'progress') {
-      return `<td><div style="display:flex;align-items:center;gap:6px;"><div style="width:70px;height:5px;background:#e2e8f0;border-radius:99px;overflow:hidden;"><div style="width:${Math.min(100, v)}%;height:100%;background:#2563eb;"></div></div><span>${pct(v, 0)}</span></div></td>`;
-    }
-
-    return `<td class="${col.mono ? 'mono-cell' : ''}">${esc(v || '—')}</td>`;
-  }
-
   function renderTable() {
     if (!state.report) return;
 
     const visibleCols = COLS.filter(c => state.columnPrefs[c.k]);
-    const displayList = state.viewAllLoans ? state.filtered : state.filtered.slice(0, 10);
 
-    $('#tableTitle').textContent = state.viewAllLoans ? 'All Loans' : 'Recent Loans';
-    $('#viewAllToggleBtn').innerHTML = state.viewAllLoans
-      ? `<span>Show Recent Loans</span> <img src="assets/icons/arrow-right.svg" alt="" style="transform:rotate(180deg)">`
-      : `<span>View All Loans</span> <img src="assets/icons/arrow-right.svg" alt="">`;
-
-    $('#loanThead').innerHTML = `
+    $('#fullLoanThead').innerHTML = `
       <tr>
         ${visibleCols.map(c => `
           <th data-k="${c.k}">
@@ -908,14 +880,13 @@
       </tr>
     `;
 
-    $('#loanTbody').innerHTML = displayList.map((x, i) => `
+    $('#fullLoanTbody').innerHTML = state.filtered.map((x, i) => `
       <tr>${visibleCols.map(c => renderTableCell(c, x, i)).join('')}</tr>
     `).join('');
 
-    $('#tableCount').textContent = `Showing ${displayList.length} of ${state.loans.length} loans`;
+    $('#tableCount').textContent = `Showing ${state.filtered.length} of ${state.loans.length} loans`;
 
-    // Sort Click Handlers
-    $('#loanThead').querySelectorAll('th').forEach(th => {
+    $('#fullLoanThead').querySelectorAll('th').forEach(th => {
       th.onclick = () => {
         const k = th.dataset.k;
         if (!k || k === 'index') return;
@@ -945,7 +916,41 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  // Risk, Distributions & Meters
+  // Portfolio View Content
+  function renderPortfolioView() {
+    const r = state.report;
+    const d = r.derived;
+
+    $('#portfolioSummaryStats').innerHTML = `
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+        <div class="raw-item">
+          <span class="raw-item-label">Total Disbursed</span>
+          <div class="raw-item-val" style="color: var(--principal-blue);">${fmtMoney(r.summary.disbursed)}</div>
+        </div>
+        <div class="raw-item">
+          <span class="raw-item-label">Recovered Principal</span>
+          <div class="raw-item-val" style="color: var(--bank-green);">${fmtMoney(r.summary.principalReceived)}</div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="raw-item">
+          <span class="raw-item-label">Active Outstanding</span>
+          <div class="raw-item-val" style="color: var(--overdue-orange);">${fmtMoney(r.summary.outstanding)}</div>
+        </div>
+        <div class="raw-item">
+          <span class="raw-item-label">Recovery Rate</span>
+          <div class="raw-item-val">${pct(d.recovery)}</div>
+        </div>
+      </div>
+    `;
+
+    const sortedLoans = [...state.loans].sort((a, b) => b.progress - a.progress || b.totalReceived - a.totalReceived);
+    $('#loanProgress').innerHTML = sortedLoans.map(x =>
+      meter(x.loanId, x.progress, 100, `${pct(x.progress, 1)} • ${fmtMoney(x.principalReceived)}`, x.dpd > 0 ? 'red' : (x.progress >= 100 ? 'green' : ''))
+    ).join('');
+  }
+
+  // Analytics View Content
   function meter(label, value, max, display, cls = '') {
     const fillW = Math.min(100, max ? (value / max) * 100 : 0);
     return `
@@ -959,9 +964,80 @@
     `;
   }
 
-  function renderRisk() {
+  function renderAnalyticsView() {
+    const rates = state.loans.map(x => x.rate);
+    const scores = state.loans.map(x => x.score);
+    const total = state.loans.length || 1;
+
+    const rb = [
+      { label: '< 24%', test: v => v < 24 },
+      { label: '24% – 25.99%', test: v => v >= 24 && v < 26 },
+      { label: '26% – 28%', test: v => v >= 26 && v <= 28 },
+      { label: '> 28%', test: v => v > 28 }
+    ].map(b => ({ label: b.label, value: rates.filter(v => b.test(v)).length }));
+
+    const sb = [
+      { label: '< 750', test: v => v < 750 },
+      { label: '750 – 774', test: v => v >= 750 && v < 775 },
+      { label: '775 – 799', test: v => v >= 775 && v < 800 },
+      { label: '800+', test: v => v >= 800 }
+    ].map(b => ({ label: b.label, value: scores.filter(v => b.test(v)).length }));
+
+    $('#rateMeters').innerHTML = rb.map(x => meter(x.label, x.value, total, `${x.value} • ${pct((x.value / total) * 100, 1)}`)).join('');
+    $('#scoreMeters').innerHTML = sb.map(x => meter(x.label, x.value, total, `${x.value} • ${pct((x.value / total) * 100, 1)}`, 'green')).join('');
+
+    const r = state.report;
+    const d = r.derived;
+    const insights = [
+      { title: 'Bank Credited Capital', desc: `${fmtMoney(d.bankCredit)} has been credited to your bank account: ${fmtMoney(r.summary.principalReceived)} principal + ${fmtMoney(r.summary.interestReceived)} interest.`, cls: 'good' },
+      { title: 'Capital Recovery', desc: `${pct(d.recovery)} of disbursed principal has returned so far (${fmtMoney(r.summary.principalReceived)} of ${fmtMoney(r.summary.disbursed)}).`, cls: 'good' },
+      { title: 'Repayment Coverage', desc: `${d.paid} of ${d.total} borrowers (${pct((d.paid / d.total) * 100)}) have returned at least one payment.`, cls: d.pending ? '' : 'good' },
+      { title: 'Active Outstanding', desc: `${fmtMoney(r.summary.outstanding)} principal remains active in borrower loans.`, cls: r.summary.outstanding ? 'warn' : '' },
+      { title: 'Overdue Exposure', desc: `${d.overdue} loans past due, totaling approximately ${fmtMoney(d.overdueOutstanding)} of at-risk principal.`, cls: d.overdue ? 'warn' : 'good' },
+      { title: 'NPA Default Position', desc: r.summary.npa > 0 ? `${fmtMoney(r.summary.npa)} reported as NPA.` : 'The portfolio currently holds ₹0 in Non-Performing Assets.', cls: r.summary.npa > 0 ? 'bad' : 'good' }
+    ];
+
+    $('#insightsGrid').innerHTML = insights.map(x => `
+      <div class="insight-card ${x.cls}">
+        <h4 class="insight-title">${esc(x.title)}</h4>
+        <p class="insight-desc">${esc(x.desc)}</p>
+      </div>
+    `).join('');
+  }
+
+  // Repayments View Content
+  function renderRepaymentsView() {
+    const d = state.report.derived;
+    const total = d.total || 1;
+
+    $('#repaymentParticipationCard').innerHTML = `
+      <div class="meter-list">
+        ${meter('Paid / Started', d.paid, total, `${d.paid} (${pct((d.paid / total) * 100)})`, 'green')}
+        ${meter('No Repayment', d.pending, total, `${d.pending} (${pct((d.pending / total) * 100)})`, d.pending ? 'orange' : 'green')}
+      </div>
+    `;
+
+    $('#repaymentStateCard').innerHTML = `
+      <div class="meter-list">
+        ${meter('Active Loans', d.active, total, `${d.active} (${pct((d.active / total) * 100)})`)}
+        ${meter('Closed Loans', d.closed, total, `${d.closed} (${pct((d.closed / total) * 100)})`, 'green')}
+      </div>
+    `;
+
+    $('#repaymentCompletionCard').innerHTML = `
+      <div class="meter-list">
+        ${meter('Fully Returned', d.fully, total, `${d.fully} (${pct((d.fully / total) * 100)})`, 'green')}
+        ${meter('Still Returning', total - d.fully, total, `${total - d.fully} (${pct(((total - d.fully) / total) * 100)})`)}
+      </div>
+    `;
+  }
+
+  // Risk View Content
+  function renderRiskView() {
     const d = state.report.derived;
     const r = state.report;
+    const total = d.total || 1;
+
     const buckets = [
       ['0 DPD (On Time)', state.loans.filter(x => x.dpd === 0).length],
       ['1–7 days', state.loans.filter(x => x.dpd >= 1 && x.dpd <= 7).length],
@@ -970,7 +1046,7 @@
     ];
 
     $('#dpdMeters').innerHTML = buckets.map(([label, val], i) =>
-      meter(label, val, d.total, `${val} loan${val === 1 ? '' : 's'}`, i === 0 ? 'green' : (val ? 'orange' : ''))
+      meter(label, val, total, `${val} loan${val === 1 ? '' : 's'}`, i === 0 ? 'green' : (val ? 'orange' : ''))
     ).join('');
 
     const stats = [
@@ -988,65 +1064,25 @@
         <div class="risk-stat-title">${esc(label)}</div>
       </div>
     `).join('');
+
+    const overdueLoans = state.loans.filter(x => x.dpd > 0);
+    const visibleCols = COLS.filter(c => ['loanId', 'borrowerName', 'disbursed', 'principalReceived', 'status', 'dpd'].includes(c.k));
+
+    $('#riskThead').innerHTML = `
+      <tr>${visibleCols.map(c => `<th>${esc(c.l)}</th>`).join('')}</tr>
+    `;
+
+    $('#riskTbody').innerHTML = overdueLoans.length
+      ? overdueLoans.map((x, i) => `<tr>${visibleCols.map(c => renderTableCell(c, x, i)).join('')}</tr>`).join('')
+      : `<tr><td colspan="${visibleCols.length}" style="text-align: center; padding: 24px; color: var(--bank-green); font-weight: 700;">No overdue loan records! All borrowers are on time.</td></tr>`;
   }
 
-  function bucketize(values, buckets) {
-    return buckets.map(b => ({ label: b.label, value: values.filter(v => b.test(v)).length }));
-  }
-
-  function renderDistributions() {
-    const rates = state.loans.map(x => x.rate);
-    const scores = state.loans.map(x => x.score);
-    const total = state.loans.length;
-
-    const rb = bucketize(rates, [
-      { label: '< 24%', test: v => v < 24 },
-      { label: '24% – 25.99%', test: v => v >= 24 && v < 26 },
-      { label: '26% – 28%', test: v => v >= 26 && v <= 28 },
-      { label: '> 28%', test: v => v > 28 }
-    ]);
-
-    const sb = bucketize(scores, [
-      { label: '< 750', test: v => v < 750 },
-      { label: '750 – 774', test: v => v >= 750 && v < 775 },
-      { label: '775 – 799', test: v => v >= 775 && v < 800 },
-      { label: '800+', test: v => v >= 800 }
-    ]);
-
-    $('#rateMeters').innerHTML = rb.map(x => meter(x.label, x.value, total, `${x.value} • ${pct((x.value / total) * 100, 1)}`)).join('');
-    $('#scoreMeters').innerHTML = sb.map(x => meter(x.label, x.value, total, `${x.value} • ${pct((x.value / total) * 100, 1)}`, 'green')).join('');
-  }
-
-  function renderProgress() {
-    const loans = [...state.loans].sort((a, b) => b.progress - a.progress || b.totalReceived - a.totalReceived);
-    $('#loanProgress').innerHTML = loans.map(x =>
-      meter(x.loanId, x.progress, 100, `${pct(x.progress, 1)} • ${fmtMoney(x.principalReceived)}`, x.dpd > 0 ? 'red' : (x.progress >= 100 ? 'green' : ''))
-    ).join('');
-  }
-
-  function renderInsights() {
-    const r = state.report;
-    const d = r.derived;
-    const arr = [
-      { title: 'Bank Credited Money', desc: `${fmtMoney(d.bankCredit)} has been credited to your bank account: ${fmtMoney(r.summary.principalReceived)} principal + ${fmtMoney(r.summary.interestReceived)} interest. Platform fee is not deducted again.`, cls: 'good' },
-      { title: 'Principal Capital Recovered', desc: `${pct(d.recovery)} of original principal has been recovered so far (${fmtMoney(r.summary.principalReceived)} of ${fmtMoney(r.summary.disbursed)}).`, cls: 'good' },
-      { title: 'Portfolio Participation', desc: `${d.paid} out of ${d.total} borrowers (${pct((d.paid / d.total) * 100)}) have returned at least one payment.`, cls: d.pending ? '' : 'good' },
-      { title: 'Remaining Outstanding', desc: `${fmtMoney(r.summary.outstanding)} is currently invested across active borrower loans.`, cls: r.summary.outstanding ? 'warn' : '' },
-      { title: 'Overdue Exposure', desc: `${d.overdue} loans have payments past due, totaling roughly ${fmtMoney(d.overdueOutstanding)} unrecovered principal.`, cls: d.overdue ? 'warn' : 'good' },
-      { title: 'NPA Default Rate', desc: r.summary.npa > 0 ? `${fmtMoney(r.summary.npa)} reported as NPA.` : 'The portfolio currently holds ₹0 in Non-Performing Assets.', cls: r.summary.npa > 0 ? 'bad' : 'good' }
-    ];
-
-    $('#insightsGrid').innerHTML = arr.map(x => `
-      <div class="insight-card ${x.cls}">
-        <h4 class="insight-title">${esc(x.title)}</h4>
-        <p class="insight-desc">${esc(x.desc)}</p>
-      </div>
-    `).join('');
-  }
-
-  function renderRawSummary() {
+  // Report & Export View Content
+  function renderReportView() {
     const s = state.report.summary;
     const d = state.report.derived;
+    const l = state.report.lender;
+
     const items = [
       ['Report Start Date', dateText(state.report.from)],
       ['Report End Date', dateText(state.report.to)],
@@ -1066,34 +1102,27 @@
         <div class="raw-item-val">${esc(val)}</div>
       </div>
     `).join('');
-  }
 
-  function renderLenderDetails() {
-    const l = state.report.lender;
-    const items = [
+    $('#lenderGrid').innerHTML = [
       ['Lender Name', l.name || 'Private Lender'],
       ['User ID', l.userId || '—'],
       ['Registered Email', l.email || '—'],
       ['Registered Mobile', l.mobile || '—']
-    ];
-
-    $('#lenderGrid').innerHTML = items.map(([label, val]) => `
+    ].map(([label, val]) => `
       <div class="raw-item">
         <span class="raw-item-label">${esc(label)}</span>
         <div class="raw-item-val">${esc(val)}</div>
       </div>
     `).join('');
-  }
 
-  function renderDefinitions() {
     const defs = state.report.definitions.length ? state.report.definitions : [
       { term: 'No Glossary Parsed', desc: 'The source file did not contain a recognizable definitions block.' }
     ];
 
-    $('#definitionList').innerHTML = defs.map(d => `
+    $('#definitionList').innerHTML = defs.map(item => `
       <div class="glossary-item">
-        <h4 class="glossary-term">${esc(d.term)}</h4>
-        <p class="glossary-desc">${esc(d.desc)}</p>
+        <h4 class="glossary-term">${esc(item.term)}</h4>
+        <p class="glossary-desc">${esc(item.desc)}</p>
       </div>
     `).join('');
   }
@@ -1101,7 +1130,8 @@
   function showFileInfoModal() {
     const r = state.report;
     if (!r) return;
-    const body = `
+
+    $('#fileInfoModalBody').innerHTML = `
       <div style="display: grid; gap: 12px; font-size: 13px;">
         <div class="raw-item">
           <span class="raw-item-label">File Name</span>
@@ -1121,11 +1151,10 @@
         </div>
         <div class="raw-item">
           <span class="raw-item-label">Privacy Verification</span>
-          <div class="raw-item-val" style="color: var(--bank-green-dark);">Processed locally inside your web browser (0 external network calls).</div>
+          <div class="raw-item-val" style="color: var(--bank-green);">Processed locally inside your web browser (0 external network calls).</div>
         </div>
       </div>
     `;
-    $('#fileInfoModalBody').innerHTML = body;
     $('#fileInfoModal').classList.remove('hidden');
   }
 
@@ -1133,7 +1162,7 @@
     $('#fileInfoModal').classList.add('hidden');
   }
 
-  // Load File Workflow
+  // Load Report Workflow
   async function loadFile(file) {
     clearError();
     if (!file) return;
@@ -1158,49 +1187,32 @@
       state.fileName = file.name;
       state.loadedAt = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-      $('#welcomeSection').classList.add('hidden');
-      $('#dashboardContent').classList.remove('hidden');
-      $('#resetBtn').classList.remove('hidden');
-
-      setupToggles();
+      setupColumnToggles();
       applyFilters();
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      switchView('dashboard');
     } catch (err) {
       console.error(err);
       setError(err?.message || 'Could not parse this report. Please verify it is an official LenDenClub Manual Lending Excel file.');
     }
   }
 
-  function loadDemo() {
-    clearError();
-    const demo = createDemoData();
-    state.report = demo.report;
-    state.loans = demo.loans;
-    state.fileName = 'Manual_Lending_Report.xlsx';
-    state.loadedAt = '14 Sep 2026, 10:45 AM';
-
-    $('#welcomeSection').classList.add('hidden');
-    $('#dashboardContent').classList.remove('hidden');
-    $('#resetBtn').classList.remove('hidden');
-
-    setupToggles();
-    applyFilters();
-    renderAll();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function resetApp() {
+  // Complete Reset Function (Header Reset Button & Logo Reset)
+  function resetApp(fullReload = false) {
+    if (fullReload) {
+      window.location.reload();
+      return;
+    }
     state.report = null;
     state.loans = [];
     state.filtered = [];
     state.fileName = '';
-    $('#fileInput').value = '';
-    $('#dashboardContent').classList.add('hidden');
-    $('#welcomeSection').classList.remove('hidden');
-    $('#resetBtn').classList.add('hidden');
+    state.loadedAt = '';
+    const fileInput = $('#fileInput');
+    if (fileInput) fileInput.value = '';
     clearError();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderEmptyStates();
+    switchView('upload');
   }
 
   // Settings Drawer
@@ -1214,7 +1226,7 @@
     $('#drawerOverlay').classList.remove('open');
   }
 
-  // Sidebar Off-canvas Mobile Controls
+  // Mobile Sidebar Drawer
   function openSidebar() {
     $('#sidebar').classList.add('open');
     $('#sidebarBackdrop').classList.add('open');
@@ -1225,24 +1237,24 @@
     $('#sidebarBackdrop').classList.remove('open');
   }
 
-  // Event Listeners Initialization
-  function initEventListeners() {
+  // =========================================================================
+  // INITIALIZATION & EVENT LISTENERS
+  // =========================================================================
+  function init() {
     readPrefs();
     applyTheme(state.theme);
+    setupColumnToggles();
 
-    // File Input Handlers
+    // File Input
     const fileInput = $('#fileInput');
     fileInput.onchange = e => loadFile(e.target.files[0]);
 
-    // Browse Buttons
-    $('#mainBrowseBtn')?.addEventListener('click', () => fileInput.click());
-    $('#sidebarBrowseBtn')?.addEventListener('click', () => fileInput.click());
-    $('#loadDemoBtn')?.addEventListener('click', loadDemo);
-    $('#resetBtn')?.addEventListener('click', resetApp);
+    // Browse Button on Upload Hero
+    $('#browseBtn')?.addEventListener('click', () => fileInput.click());
 
-    // Dropzones
-    const setupDropzone = dz => {
-      if (!dz) return;
+    // Dropzone for drag & drop
+    const dz = $('#mainDropzone');
+    if (dz) {
       ['dragenter', 'dragover'].forEach(ev => {
         dz.addEventListener(ev, e => {
           e.preventDefault();
@@ -1260,10 +1272,7 @@
           loadFile(e.dataTransfer.files[0]);
         }
       });
-    };
-
-    setupDropzone($('#mainDropzone'));
-    setupDropzone($('#sidebarUploadWidget'));
+    }
 
     // Topbar & Actions
     $('#themeToggleBtn')?.addEventListener('click', toggleTheme);
@@ -1272,24 +1281,36 @@
     $('#closeFileInfoModal')?.addEventListener('click', closeFileInfoModal);
     $('#modalOkBtn')?.addEventListener('click', closeFileInfoModal);
 
+    // Requirement: Logo in top-left should fully refresh/reset the page
+    $('#brandLogoBtn')?.addEventListener('click', e => {
+      e.preventDefault();
+      resetApp(true);
+    });
+
+    // Requirement: Persistent Reset button on header
+    $('#resetBtn')?.addEventListener('click', () => resetApp(false));
+
     // Settings Drawer
     $('#settingsBtn')?.addEventListener('click', openDrawer);
-    $('#sidebarSettingsLink')?.addEventListener('click', e => {
-      e.preventDefault();
-      openDrawer();
-    });
     $('#closeDrawerBtn')?.addEventListener('click', closeDrawer);
     $('#drawerOverlay')?.addEventListener('click', closeDrawer);
 
-    // Mobile Sidebar
+    // Mobile Sidebar Drawer
     $('#hamburgerBtn')?.addEventListener('click', openSidebar);
     $('#closeSidebarBtn')?.addEventListener('click', closeSidebar);
     $('#sidebarBackdrop')?.addEventListener('click', closeSidebar);
 
-    // View All Loans Toggle
-    $('#viewAllToggleBtn')?.addEventListener('click', () => {
-      state.viewAllLoans = !state.viewAllLoans;
-      renderTable();
+    // View Navigation Buttons
+    $$('.sidebar-nav .nav-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.view;
+        switchView(view);
+      });
+    });
+
+    // Dashboard "View Full Data Table" link
+    $('#dashboardViewAllBtn')?.addEventListener('click', () => {
+      switchView('table');
     });
 
     // Table Filters & Search
@@ -1301,13 +1322,11 @@
     // CSV Export
     $('#csvBtn')?.addEventListener('click', exportCsv);
 
-    // Reset Display Defaults
+    // Column Defaults Reset
     $('#defaultsBtn')?.addEventListener('click', () => {
-      state.sectionPrefs = { ...DEFAULT_SECTIONS };
       state.columnPrefs = { ...DEFAULT_COLS };
       savePrefs();
-      setupToggles();
-      applyVisibility();
+      setupColumnToggles();
       renderTable();
     });
 
@@ -1320,32 +1339,15 @@
       }
     });
 
-    // Sidebar navigation active state sync on scroll
-    const navLinks = $$('.sidebar-nav .nav-link');
-    window.addEventListener('scroll', () => {
-      const sections = $$('[data-section]');
-      let current = 'overview';
-      const scrollPos = window.scrollY + 120;
-      sections.forEach(s => {
-        if (s.offsetTop <= scrollPos) {
-          current = s.dataset.section;
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.dataset.nav === current);
-      });
-    }, { passive: true });
-
-    // Auto-load demo on first visit if user hasn't uploaded a file yet,
-    // so the dashboard opens looking exactly like the reference image immediately!
-    loadDemo();
+    // Initial State: ZERO DEMO DATA. Render empty states and open 'upload' view!
+    renderEmptyStates();
+    switchView('upload');
   }
 
-  // Launch when DOM is ready
+  // Run on DOM ready
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initEventListeners);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    initEventListeners();
+    init();
   }
 })();
