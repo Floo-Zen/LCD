@@ -217,19 +217,49 @@
 }
 
 /* ==========================================================================
-   PRINT ENGINE OPTIMIZATION (Complete Full Dashboard & 100+ Records Output)
+   PRINT ENGINE OPTIMIZATION (High-Fidelity Graphs, Exact Colors & Full Output)
    ========================================================================== */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 8mm 10mm;
+  }
+
+  /* Force exact background colors, gradients, and graphic rendering across all browsers */
+  html,
+  body,
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Force high-contrast light theme palette for paper printing */
+  :root,
+  body,
+  body.theme-dark {
+    --bg-canvas: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-surface-subtle: #f8fafc !important;
+    --bg-card: #ffffff !important;
+    --bg-card-footer: #f8fafc !important;
+    --text-main: #0f172a !important;
+    --text-secondary: #334155 !important;
+    --text-muted: #64748b !important;
+    --text-subtle: #94a3b8 !important;
+    --border-light: #e2e8f0 !important;
+    --border-subtle: #f1f5f9 !important;
+    --border-medium: #cbd5e1 !important;
+    --bank-green-badge: #10b981 !important;
+    --overdue-orange-badge: #f59e0b !important;
+    --npa-red-badge: #ef4444 !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
   }
 
   *,
   *::before,
   *::after {
-    background: transparent !important;
-    color: #0f172a !important;
     box-shadow: none !important;
     text-shadow: none !important;
   }
@@ -259,7 +289,8 @@
   body {
     background: #ffffff !important;
     color: #0f172a !important;
-    font-size: 9.5pt !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
   }
 
   .app-layout {
@@ -282,13 +313,13 @@
   }
 
   .section {
-    margin-bottom: 24px !important;
+    margin-bottom: 18px !important;
     break-inside: auto;
     page-break-inside: auto;
   }
 
+  /* Base Card Borders in Print */
   .card,
-  .priority-card,
   .secondary-card,
   .status-banner,
   .credit-banner {
@@ -297,7 +328,90 @@
     background: #ffffff !important;
     break-inside: avoid;
     page-break-inside: avoid;
-    margin-bottom: 12px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .status-banner {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .credit-banner {
+    background: #eff6ff !important;
+    border: 1.5px solid #93c5fd !important;
+  }
+
+  /* Priority KPI Cards — Preserving Colors and Accents */
+  .priority-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .priority-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-radius: 8px !important;
+    padding: 10px 12px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .priority-card.card-bank {
+    border: 1.5px solid #059669 !important;
+    background: #ecfdf5 !important;
+  }
+  .priority-card.card-principal {
+    border: 1.5px solid #2563eb !important;
+    background: #eff6ff !important;
+  }
+  .priority-card.card-interest {
+    border: 1.5px solid #7c3aed !important;
+    background: #f5f3ff !important;
+  }
+  .priority-card.card-npa {
+    border: 1.5px solid #dc2626 !important;
+    background: #fef2f2 !important;
+  }
+  .priority-card.card-overdue {
+    border: 1.5px solid #d97706 !important;
+    background: #fffbeb !important;
+  }
+
+  .priority-card-value {
+    font-size: 14px !important;
+    font-weight: 800 !important;
+  }
+
+  .priority-card-sub {
+    font-size: 8pt !important;
+  }
+
+  .priority-icon-badge {
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Secondary KPI Grid */
+  .secondary-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .secondary-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 8px 10px !important;
+  }
+
+  .secondary-card-value {
+    font-size: 12px !important;
+    font-weight: 700 !important;
   }
 
   /* Always expand supplementary drawer in print */
@@ -310,42 +424,262 @@
     display: block !important;
     font-weight: 700 !important;
     border-bottom: 1px solid #cbd5e1 !important;
+    padding: 6px 12px !important;
   }
 
   details.more-metrics-details .supplementary-kpi-grid {
     display: grid !important;
-  }
-
-  .priority-kpi-grid {
-    display: grid !important;
-    grid-template-columns: repeat(5, 1fr) !important;
-    gap: 8px !important;
-  }
-
-  .priority-card-value {
-    font-size: 16px !important;
-  }
-
-  .secondary-kpi-grid {
-    display: grid !important;
-    grid-template-columns: repeat(6, 1fr) !important;
+    grid-template-columns: repeat(4, 1fr) !important;
     gap: 6px !important;
+    padding: 8px 12px !important;
   }
 
-  .secondary-card-value {
-    font-size: 13px !important;
-  }
-
+  /* ========================================================================
+     GRAPHS & CHARTS PRINT FIDELITY (DONUT, BARS, METERS)
+     ======================================================================== */
+  
   .charts-triad-grid {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 12px !important;
+    gap: 10px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
   }
 
   .two-column-grid {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 12px !important;
+    gap: 10px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chart-box {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10px !important;
+  }
+
+  /* 1. Donut Visuals (Conic Gradients & Holes) */
+  .donut-chart-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    min-height: auto !important;
+  }
+
+  .donut-visual {
+    display: block !important;
+    width: 110px !important;
+    height: 110px !important;
+    border-radius: 50% !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .donut-center-hole {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-radius: 50% !important;
+    inset: 16px !important;
+    box-shadow: inset 0 0 0 1px #cbd5e1 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .donut-stat-main {
+    color: #0f172a !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+  }
+
+  .donut-stat-sub {
+    color: #64748b !important;
+    font-size: 8pt !important;
+  }
+
+  .donut-legend-list {
+    width: 100% !important;
+    gap: 4px !important;
+  }
+
+  .donut-legend-item {
+    font-size: 8pt !important;
+    gap: 6px !important;
+  }
+
+  .legend-bullet {
+    display: inline-block !important;
+    border-radius: 50% !important;
+    width: 8px !important;
+    height: 8px !important;
+    flex-shrink: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 2. Bar Chart Stage & Columns */
+  .bar-chart-container {
+    height: 160px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .bar-chart-stage {
+    padding-left: 28px !important;
+    border-bottom: 1.5px solid #94a3b8 !important;
+  }
+
+  .bar-y-axis {
+    width: 24px !important;
+    font-size: 8pt !important;
+  }
+
+  .bar-y-gridline {
+    background: #e2e8f0 !important;
+    background-color: #e2e8f0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bar-column-item {
+    width: 55px !important;
+  }
+
+  .bar-value-pill {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    font-size: 7.5pt !important;
+    padding: 1px 4px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bar-fill {
+    display: block !important;
+    width: 32px !important;
+    border-radius: 4px 4px 0 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bar-fill.blue-bar {
+    background: #2563eb !important;
+    background-color: #2563eb !important;
+  }
+
+  .bar-fill.purple-bar {
+    background: #8b5cf6 !important;
+    background-color: #8b5cf6 !important;
+  }
+
+  /* 3. Meters & Progress Bars */
+  .meter-track {
+    background: #e2e8f0 !important;
+    background-color: #e2e8f0 !important;
+    height: 9px !important;
+    border-radius: 5px !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .meter-fill {
+    display: block !important;
+    height: 100% !important;
+    border-radius: 5px !important;
+    background: #2563eb !important;
+    background-color: #2563eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .meter-fill.green {
+    background: #059669 !important;
+    background-color: #059669 !important;
+  }
+
+  .meter-fill.orange {
+    background: #d97706 !important;
+    background-color: #d97706 !important;
+  }
+
+  .meter-fill.red {
+    background: #dc2626 !important;
+    background-color: #dc2626 !important;
+  }
+
+  .loan-progress-fill {
+    background: #2563eb !important;
+    background-color: #2563eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .loan-progress-fill.full {
+    background: #059669 !important;
+    background-color: #059669 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 4. Card Header Icons & Accents */
+  .card-header-icon {
+    border-radius: 8px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .card-header-icon.blue-bg { background: #dbeafe !important; background-color: #dbeafe !important; }
+  .card-header-icon.green-bg { background: #dcfce7 !important; background-color: #dcfce7 !important; }
+  .card-header-icon.orange-bg { background: #ffedd5 !important; background-color: #ffedd5 !important; }
+  .card-header-icon.red-bg { background: #fee2e2 !important; background-color: #fee2e2 !important; }
+  .card-header-icon.purple-bg { background: #f3e8ff !important; background-color: #f3e8ff !important; }
+
+  /* 5. Risk Stats & Insights Cards */
+  .risk-stat-item {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    break-inside: avoid !important;
+    padding: 8px !important;
+    border-radius: 6px !important;
+  }
+
+  .risk-stat-item.risk-good {
+    background: #ecfdf5 !important;
+    background-color: #ecfdf5 !important;
+    border: 1px solid #a7f3d0 !important;
+  }
+  .risk-stat-item.risk-good .risk-stat-value {
+    color: #059669 !important;
+  }
+
+  .risk-stat-item.risk-warn {
+    background: #fffbeb !important;
+    background-color: #fffbeb !important;
+    border: 1px solid #fde68a !important;
+  }
+  .risk-stat-item.risk-warn .risk-stat-value {
+    color: #d97706 !important;
+  }
+
+  .risk-stat-item.risk-danger {
+    background: #fef2f2 !important;
+    background-color: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+  }
+  .risk-stat-item.risk-danger .risk-stat-value {
+    color: #dc2626 !important;
   }
 
   .insights-compact-list {
@@ -354,7 +688,79 @@
     gap: 8px !important;
   }
 
-  /* CRITICAL: Expand all table wraps and progress lists to 100% height without scrolling clipping */
+  .insight-card {
+    background: #f8fafc !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 3.5px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 8px 10px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .insight-card.good {
+    border-left-color: #059669 !important;
+    background: #f0fdf4 !important;
+    background-color: #f0fdf4 !important;
+  }
+
+  .insight-card.warn {
+    border-left-color: #d97706 !important;
+    background: #fffbeb !important;
+    background-color: #fffbeb !important;
+  }
+
+  .insight-card.bad {
+    border-left-color: #dc2626 !important;
+    background: #fef2f2 !important;
+    background-color: #fef2f2 !important;
+  }
+
+  /* 6. Badges & Indicators */
+  .badge {
+    display: inline-block !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+    padding: 2px 6px !important;
+    font-size: 7pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .badge-green {
+    background: #dcfce7 !important;
+    background-color: #dcfce7 !important;
+    color: #15803d !important;
+    border: 1px solid #86efac !important;
+  }
+
+  .badge-orange,
+  .badge-warn {
+    background: #fef3c7 !important;
+    background-color: #fef3c7 !important;
+    color: #b45309 !important;
+    border: 1px solid #fcd34d !important;
+  }
+
+  .badge-red,
+  .badge-bad {
+    background: #fee2e2 !important;
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fca5a5 !important;
+  }
+
+  .badge-blue {
+    background: #dbeafe !important;
+    background-color: #dbeafe !important;
+    color: #1d4ed8 !important;
+    border: 1px solid #93c5fd !important;
+  }
+
+  /* 7. Tables Expansion (100+ Rows Output without Scroll Truncation) */
   .table-responsive-wrap,
   #fullTableWrap,
   .progress-meter-list {
@@ -365,17 +771,27 @@
     overflow-y: visible !important;
   }
 
-  /* Clean tabular print rules */
   table,
   .data-table {
     width: 100% !important;
     border-collapse: collapse !important;
     page-break-inside: auto !important;
-    font-size: 8pt !important;
+    font-size: 7.5pt !important;
   }
 
   thead {
     display: table-header-group !important;
+  }
+
+  thead th {
+    background: #f1f5f9 !important;
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 4px 6px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   tbody {
@@ -392,9 +808,13 @@
     border: 1px solid #e2e8f0 !important;
   }
 
-  .badge {
-    border: 1px solid #94a3b8 !important;
-    padding: 2px 4px !important;
-    font-size: 7.5pt !important;
+  /* Clean Footer in Print */
+  .app-footer {
+    display: flex !important;
+    justify-content: space-between !important;
+    border-top: 1px solid #cbd5e1 !important;
+    padding-top: 10px !important;
+    margin-top: 20px !important;
+    font-size: 8pt !important;
   }
 }

@@ -691,7 +691,7 @@
     const outPct = 100 - recPct;
 
     const html = `
-      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge) 0% ${recPct}%, #93c5fd ${recPct}% 100%);">
+      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge, #10b981) 0% ${recPct}%, #93c5fd ${recPct}% 100%);">
         <div class="donut-center-hole">
           <span class="donut-stat-main">${pct(recPct)}</span>
           <span class="donut-stat-sub">Repaid</span>
@@ -787,7 +787,7 @@
     const stop2 = repaidPct + overduePct;
 
     $('#loanStatusOverviewContainer').innerHTML = `
-      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge) 0% ${stop1}%, var(--overdue-orange-badge) ${stop1}% ${stop2}%, var(--npa-red-badge) ${stop2}% 100%);">
+      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge, #10b981) 0% ${stop1}%, var(--overdue-orange-badge, #f59e0b) ${stop1}% ${stop2}%, var(--npa-red-badge, #ef4444) ${stop2}% 100%);">
         <div class="donut-center-hole">
           <span class="donut-stat-main">${d.total}</span>
           <span class="donut-stat-sub">Total Loans</span>
