@@ -1,241 +1,292 @@
 <div align="center">
 
-  <img src="assets/icons/logo-mark.svg" alt="LenDenClub Analyzer Logo" width="80" height="80" style="margin-bottom: 12px;">
+  <img src="assets/icons/logo-mark.svg" alt="LenDenClub Analyzer Logo" width="88" height="88">
 
   # LenDenClub Lending Dashboard (LCD)
 
   <p align="center">
-    <strong>An executive-grade, 100% client-side financial analytics platform for LenDenClub Manual Lending reports.</strong>
+    <strong>An executive-grade, client-side financial analytics platform engineered for LenDenClub P2P manual lending investors.</strong>
   </p>
 
   <p align="center">
-    Transform raw P2P lending Excel workbooks into an interactive, institutional-quality portfolio dashboard — privately inside your web browser.
+    Transform raw Manual Lending Excel workbooks into an interactive, institutional-quality portfolio workstation — 100% private and computed entirely within your browser.
   </p>
 
-  <!-- Badges -->
   <p align="center">
-    <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE">
-      <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License: MIT">
+    <a href="https://github.com/Bishal-279/LCD/stargazers"><img src="https://img.shields.io/github/stars/Bishal-279/LCD?style=for-the-badge&color=2563EB&logo=star&logoColor=white" alt="Stars"></a>
+    <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
+    <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
+    <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
+    <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-0B1526?style=for-the-badge&logo=html5&logoColor=white" alt="Zero Backend">
+    <img src="https://img.shields.io/badge/Theme-Light%20%26%20Dark-8B5CF6?style=for-the-badge&logo=sublimetext&logoColor=white" alt="Theme">
+  </p>
+
+  <p align="center">
+    <a href="#-preview">Preview</a> •
+    <a href="#-key-features">Key Features</a> •
+    <a href="#-financial-calculation-engine">Financial Engine</a> •
+    <a href="#-view-architecture">View Architecture</a> •
+    <a href="#-data-pipeline--workflow">Data Pipeline</a> •
+    <a href="#-getting-started">Getting Started</a> •
+    <a href="#-security--privacy-guarantee">Security</a> •
+    <a href="#-author">Author</a>
+  </p>
+
+  <br>
+
+  <div id="-preview">
+    <a href="https://github.com/Bishal-279/LCD">
+      <img src="assets/preview.jpg" alt="LenDenClub Lending Dashboard Interface Preview" width="94%" style="border-radius: 14px; box-shadow: 0 20px 50px rgba(11, 21, 38, 0.25); border: 1px solid rgba(226, 232, 240, 0.8);">
     </a>
-    <img src="https://img.shields.io/badge/Privacy-100%25%20Client--Side-10B981?style=for-the-badge&logo=shield" alt="100% Client-Side">
-    <img src="https://img.shields.io/badge/Version-1.0.0-2563EB?style=for-the-badge" alt="Version 1.0.0">
-    <img src="https://img.shields.io/badge/Build-Passing-10B981?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build Status">
-    <img src="https://img.shields.io/badge/Theme-Light%20%2F%20Dark-8B5CF6?style=for-the-badge" alt="Theme Support">
-  </p>
-
-  <p align="center">
-    <a href="#overview">Overview</a> •
-    <a href="#key-features">Key Features</a> •
-    <a href="#financial-calculation-engine">Financial Engine</a> •
-    <a href="#modular-view-architecture">View Architecture</a> •
-    <a href="#quick-start">Quick Start</a> •
-    <a href="#privacy--security">Security</a> •
-    <a href="#deployment">Deployment</a>
-  </p>
+    <p><em>Executive Overview: 5 Priority KPIs, Donut Capital Recovery, Comparative Income Bars &amp; Interactive Table.</em></p>
+  </div>
 
 </div>
 
 ---
 
-## Overview
+## ⚡ Highlights at a Glance
 
-**LCD (LenDenClub Lending Dashboard)** is a client-side financial analytics engine built for investors participating in P2P manual lending on LenDenClub.
-
-Instead of manually deciphering thousands of raw spreadsheet cells across disjointed worksheets, LCD parses official **Manual Lending Reports** (`.xlsx`, `.xls`, `.xlsm`) on the fly, reconciling summary statements against individual loan transactions with zero backend dependencies.
-
-```text
-┌─────────────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
-│  LenDenClub Excel (.xlsx)│ ───► │  In-Browser SheetJS Engine│ ───► │ Modular Financial Views │
-│  (Manual Lending Export) │      │  (Zero Server Uploads)  │      │ (KPIs, Charts, Tables)  │
-└─────────────────────────┘      └─────────────────────────┘      └─────────────────────────┘
-```
-
-> [!IMPORTANT]
-> **Privacy First**: All calculations, parsing, and data manipulations occur purely in your browser's local memory. No financial records, borrower details, or account identifiers are ever transmitted across the network.
+| Feature | Description | Benefit |
+|:---|:---|:---|
+| 🛡️ **Air-Gapped Privacy** | All Excel parsing and formula executions occur purely inside your browser memory. | Zero risk of financial data leaking to external servers. |
+| 💎 **Financial Color Hierarchy** | Strict WCAG AAA color engineering across Emerald, Royal Blue, Violet, Amber, and Crimson. | Instant cognitive clarity on cash inflows, yield, and risk. |
+| 🗂️ **8 Modular Workspaces** | Dedicated single-page view router (Dashboard, Portfolio, Analytics, Risk, Data Table, etc.). | No endless scrolling; clean and purpose-driven views. |
+| ⚡ **Zero-Latency In-Browser Engine** | Powered by SheetJS and vanilla ES6+ with zero framework overhead. | Instant parsing of workbooks with thousands of rows in milliseconds. |
+| 🔄 **Instant Reset Controls** | Click top-left logo to reload/reset, or use the header "Reset Data" button. | Quick, clean slate for testing new reports or clearing data. |
+| 📱 **Adaptive Multi-Device UI** | Fluid breakpoint scaling across 4K, laptop, tablet, and mobile with off-canvas sidebar. | Seamless experience on iPhone, iPad, and desktop alike. |
 
 ---
 
-## Key Features
+## 📊 Key Features
 
-### 1. Executive Priority KPI Cards
-Strong visual emphasis using calibrated, WCAG AAA financial color engineering:
-- **Bank Credited**: Net cash credited to your bank account (`Principal Received + Interest Received`).
-- **Principal Received**: Capital successfully recovered from borrowers.
-- **Interest Received**: Interest yield earned and credited.
-- **Overdue Count**: Active loans with delinquency (`DPD > 0`).
-- **NPA Count**: Non-performing assets and defaulted exposure.
+### 1. Executive Priority Metric Cards
+Calibrated visual indicators with custom icon badges, color accents, and built-in contextual tooltips:
+- 🟢 **Bank Credited**: Exact net capital credited to your bank account (`Principal Received + Interest Received`).
+- 🔵 **Principal Received**: Disbursed capital recovered back from borrowers.
+- 🟣 **Interest Received**: Cumulative interest earnings credited to your balance.
+- 🟠 **Overdue Count**: Number of delinquent accounts with Days Past Due (`DPD > 0`).
+- 🔴 **NPA Count**: Total count of non-performing assets and default agreements.
 
 ### 2. Secondary Portfolio Indicators
-- **Total Invested Capital**: Disbursed principal across all participation agreements.
-- **Principal Outstanding**: Active unrecovered capital remaining in the market.
-- **Platform Fee**: Service and transaction charges accounted for transparently.
-- **Repayment Ratio**: Completed vs. active loans with recovery rates.
-- **Supplementary Metrics**: Weighted Average Interest Rate, Illustrative Gain, Report P&L, and Cashflow Gap checks.
+- **Total Invested Capital**: Total disbursed principal across all loans.
+- **Principal Outstanding**: Unrecovered capital actively deployed in borrower accounts.
+- **Platform Fee**: Explicit informational accounting of platform charges (already factored into net returns).
+- **Repayment Ratio**: Percentage and count of borrowers who have returned capital (`Paid vs. Pending`).
+- **Active & Closed Counts**: Live portfolio agreements vs. fully recovered agreements.
+- **Supplementary Drawer**: Instant access to Report P&L, Illustrative Returns, and Disbursed-Weighted Average Rates.
 
-### 3. Visual Analytics & Charts
-- **Principal Overview**: Donut chart tracking recovered capital percentage vs. active balance.
-- **Income Overview**: Comparative bar chart of principal vs. interest yield with scale markings (`15K`, `10K`, `5K`, `0`).
-- **Loan Status Donut**: Participation distribution across Repaid, Overdue, and NPA tiers.
+### 3. Dynamic Visual Charts
+```text
+  ┌────────────────────────┐  ┌────────────────────────┐  ┌────────────────────────┐
+  │   Principal Overview   │  │    Income Overview     │  │      Loan Status       │
+  │     (Donut Chart)      │  │      (Bar Chart)       │  │     (Donut Chart)      │
+  │   Recovered vs Active  │  │  Principal vs Interest │  │  Repaid / Overdue / NPA│
+  └────────────────────────┘  └────────────────────────┘  └────────────────────────┘
+```
+- **Principal Donut**: Real-time recovery percentage with inner metric readout and interactive legend.
+- **Income Comparison Bars**: Visual comparison of principal returned vs. interest yield with scale markings (`15K`, `10K`, `5K`, `0`).
+- **Loan Status Breakdown**: Segmented breakdown of Repaid, Delinquent, and Defaulted loans.
 - **DPD Aging Meters**: Risk distribution across `0 DPD`, `1–7 days`, `8–30 days`, and `31+ days`.
-- **Borrower Score Bands**: Distribution of loans grouped by LenDenClub credit rating scores.
+- **Borrower Score Bands**: Distribution curves across LenDenClub credit rating tiers (`<750`, `750–774`, `775–799`, `800+`).
 
-### 4. Searchable & Filterable Loan Table
-- Real-time search across **Loan ID**, **Order ID**, and **Borrower Name**.
-- Multi-dimensional filters:
-  - **Status**: All, Active, Closed
-  - **Repayment**: All, Has Repayment, No Repayment
-  - **Delinquency**: All, On Time (`0 DPD`), Overdue (`>0 DPD`)
-- Multi-column sort (ascending / descending) and one-click **CSV Export**.
-- Customizable column visibility drawer saved to `localStorage`.
-
-### 5. Production UI/UX Polish
-- **Single-Page View Router**: Modular views for Dashboard, Portfolio, Analytics, Repayments, Risk, Data Table, and Workbook Summary.
-- **Zero-State Experience**: On initial launch, all data initializes to `0` / empty placeholder rings until a file is provided.
-- **Instant Reset Actions**: Click the top-left logo to refresh/reset, or tap the header **Reset Data** button to clear loaded state.
-- **Fluid Responsiveness**: Engineered for 4K displays, laptops, iPads, and smartphones with an off-canvas drawer.
-- **Theme Switcher**: Instant light/dark theme toggle with persistent preference storage.
+### 4. Interactive Loan Records Table
+- **Instant Search**: Filter by Loan ID, Order ID, or Borrower Name.
+- **Multi-Filter Controls**: Filter by Status (`Active`/`Closed`), Repayment (`Has Repayment`/`No Repayment`), and DPD (`On Time`/`Overdue`).
+- **Sortable Columns**: Click any column header to toggle ascending or descending sorting.
+- **CSV Export**: Download filtered or complete portfolio records as structured `.csv` files.
+- **Column Customization**: Enable or disable specific columns via the Settings drawer, saved to `localStorage`.
 
 ---
 
-## Financial Calculation Engine
+## 🧮 Financial Calculation Engine
 
-The dashboard adheres strictly to the core accounting principles of P2P manual lending:
+The dashboard adheres strictly to the primary accounting principle of P2P manual lending:
 
-```text
-Bank Credited = Principal Received + Interest Received
-```
+$$\mathbf{\text{Bank Credited}} = \text{Principal Received} + \text{Interest Received}$$
 
-#### Example Calculation:
+#### Practical Example:
 
-$$\begin{aligned}
-\text{Principal Received} & : \text{₹11,848.33} \\
-\text{Interest Received} & : \text{₹1,073.20} \\
+$$\begin{array}{llr}
+\text{Principal Received (Returned Capital)} & : & \text{₹11,848.33} \\
+\text{Interest Received (Net Earnings)} & : & \text{₹1,073.20} \\
 \hline
-\mathbf{\text{Bank Credited}} & : \mathbf{\text{₹12,921.53}}
-\end{aligned}$$
+\mathbf{\text{Bank Credited (Total Inflow to Bank)}} & : & \mathbf{\text{₹12,921.53}}
+\end{array}$$
 
 > [!NOTE]
-> **Platform Fee Handling**: The platform fee reported by LenDenClub is displayed for informational transparency. It is **never subtracted again** from Principal Received or Interest Received because those received numbers represent the net credited amounts.
+> **Platform Fee Handling**: The Platform Fee reported in LenDenClub workbooks is displayed for transparent informational reconciliation. It is **never subtracted again** from Principal Received or Interest Received because those reported figures represent the net credited amounts after platform processing.
 
-### Discrepancy Reconciliation
-LCD cross-validates official **Manual Lending Summary** numbers against the bottom-up sum of all individual loan records. If discrepancies exceed $₹0.05$, an automated warning banner highlights the delta.
-
----
-
-## Modular View Architecture
-
-The platform operates as a fast, single-page application (SPA) with 8 dedicated view workspaces:
-
-| View | Identifier | Description |
-|---|---|---|
-| **Upload Report** | `#upload` | Default intake screen with drag-and-drop dropzone & privacy validation |
-| **Lending Dashboard** | `#dashboard` | Executive summary, 5 priority cards, chart triad, and 5 recent loans |
-| **Loan Portfolio** | `#portfolio` | Capital recovery donut, disbursed vs. outstanding split, and loan progress |
-| **Portfolio Analytics** | `#analytics` | Income breakdown, interest tier distribution, borrower score curves, insights |
-| **Repayment Health** | `#repayments` | Borrower participation (Paid vs. Pending), completion status |
-| **Borrower & Risk** | `#risk` | DPD distribution meters, default metrics, and at-risk overdue loans table |
-| **All Loans Table** | `#table` | Comprehensive data table with sorting, search, column toggles, and CSV export |
-| **Workbook Summary** | `#report` | Extracted summary values, lender identity verification, and source glossary |
+### Automated Reconciliation Engine
+The system performs an automated double-entry verification:
+1. It reads the official **Manual Lending Summary** numbers.
+2. It sums each column bottom-up from the individual loan rows.
+3. If a discrepancy greater than $₹0.05$ is detected, an automated **Reconciliation Warning Banner** identifies the variance.
 
 ---
 
-## Quick Start
+## 🗂️ View Architecture
 
-### 1. Clone the repository
+The platform is structured into **8 modular Single-Page Application (SPA) workspaces**:
 
-```bash
-git clone https://github.com/Bishal-279/LCD.git
-cd LCD
+```
+LCD Platform
+├── 1. Upload Report       [#upload]      -> Dedicated drag & drop workbook intake screen
+├── 2. Lending Dashboard   [#dashboard]   -> Executive overview, 5 priority KPIs, charts & recent loans
+├── 3. Loan Portfolio      [#portfolio]   -> Capital recovery split, balances & loan progress meters
+├── 4. Portfolio Analytics [#analytics]   -> Income comparison, interest tiers, score distribution & insights
+├── 5. Repayment Health    [#repayments]  -> Borrower participation, repayment status & completion
+├── 6. Borrower & Risk     [#risk]        -> DPD aging analysis, default exposure & at-risk accounts table
+├── 7. All Loans Table     [#table]       -> Full-screen searchable, sortable & exportable record table
+└── 8. Workbook Summary    [#report]      -> Official summary values, lender identity & workbook glossary
 ```
 
-### 2. Run locally
+---
 
-Because LCD is a pure static web application, you can simply double-click `index.html` to open it in any modern browser.
+## 🔄 Data Pipeline & Workflow
 
-Alternatively, run a lightweight local static server:
+```mermaid
+flowchart TD
+    A[📄 User selects .xlsx / .xls / .xlsm] --> B[⚙️ SheetJS Workbook Parser]
+    B --> C{Validation Check}
+    C -->|Invalid Structure| D[❌ Show Error Banner]
+    C -->|Valid Manual Lending Report| E[📊 Extract Summary Metadata & Loan Rows]
+    E --> F[🧮 Derive Portfolio Totals & Reconcile Delta]
+    F --> G[💾 In-Memory Reactive State]
+    G --> H[📈 Render Modular Workspaces & Charts]
+    H --> I[📱 Responsive Views: Desktop / Tablet / Mobile]
+```
+
+---
+
+## 🚀 Getting Started
+
+### Method 1: Instant Direct Launch
+Because LCD is built without build tools, package managers, or compilers, you can simply clone and open:
 
 ```bash
-# Using Python 3
+# 1. Clone repository
+git clone https://github.com/Bishal-279/LCD.git
+
+# 2. Enter directory
+cd LCD
+
+# 3. Open in your default browser
+open index.html        # On macOS
+start index.html       # On Windows
+xdg-open index.html    # On Linux
+```
+
+### Method 2: Local Static Server (Recommended)
+For the smoothest experience with local fonts and SheetJS loading:
+
+```bash
+# Python 3
 python -m http.server 8080
 
-# Using Node.js
+# Node.js
 npx serve .
 ```
 
-Then visit:
-```text
-http://localhost:8080
-```
+Open `http://localhost:8080` in your browser.
 
 ---
 
-## Supported Report Formats
+## 📋 Supported Excel Reports
 
-LCD is calibrated for official **LenDenClub Manual Lending Reports**. The parser detects workbooks containing:
+LCD is calibrated for official **LenDenClub Manual Lending Reports**. The parser detects:
 
-1. A sheet with a `Manual Lending Summary` metadata block.
-2. A loan transaction table containing required fields:
+1. A sheet containing the `Manual Lending Summary` metadata block.
+2. A loan-level data table containing:
    - `Loan ID`
    - `Disbursed Amount (₹)`
    - `Total Amount Received (₹)`
    - `Principal Received (₹)`
    - `Interest Received (₹)`
-   - `Loan Status`
+   - `Loan Status` (`ACTIVE`, `CLOSED`, etc.)
    - `DPD (days past due)`
    - `Interest Rate (%)`
    - `Tenure (months)`
+   - `LenDenClub Score`
 
 ---
 
-## Tech Stack
+## 🛠️ Tech Stack & Philosophy
 
-| Component | Technology | Rationale |
-|---|---|---|
-| **Structure** | Semantic HTML5 | Clean accessibility and SEO-ready layout |
-| **Styling** | Modern CSS3 (Grid / Flexbox / Custom Properties) | Zero framework bloat, sub-millisecond render |
-| **Logic** | Vanilla JavaScript (ES6+) | Native performance, reactive view router |
-| **Excel Parser** | SheetJS (xlsx.full.min.js) | Standard in-browser workbook parsing |
-| **Icons** | Custom Scalable SVGs | Crisp geometry on high-DPI displays |
-| **Storage** | LocalStorage API | Persists user theme, visible columns & preferences |
+```
+  HTML5 Semantic Web     Modern CSS3 (Grid/Flex)     Vanilla JS (ES6+)     SheetJS Parser
+      [Structure]             [Presentation]             [Logic]            [Engine]
+```
 
----
-
-## Privacy & Security
-
-- **Zero Telemetry**: No trackers, no analytics scripts, and no external API requests.
-- **Local Isolation**: Your financial statements reside strictly within your browser's execution thread.
-- **Air-Gap Compatible**: Can be run completely offline once the static files and dependencies are cached.
+- **Zero Framework Bloat**: No React, Angular, or heavy runtimes. Lightning fast 60fps rendering.
+- **Modern Color Tokens**: Custom CSS custom properties supporting dynamic Light and Dark mode switching.
+- **Crisp SVG Assets**: High-DPI scalable vector icons for sharp rendering on Retina / 4K monitors.
+- **State Persistence**: Uses browser `localStorage` for theme and column preferences.
 
 ---
 
-## Deployment
+## 📂 Project Structure
 
-LCD requires zero build steps and can be hosted seamlessly on any static host:
-
-### Deploying to GitHub Pages:
-1. Navigate to your repository on GitHub.
-2. Click **Settings** > **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Set branch to `main` and folder to `/(root)`.
-5. Click **Save** — your site will be live in seconds!
-
-Also deploys with zero configuration on **Cloudflare Pages**, **Vercel**, or **Netlify**.
+```text
+LCD/
+├── index.html            # Main application shell & modular view containers
+├── README.md             # Project documentation & guides
+├── LICENSE               # Open-source MIT License
+├── .gitignore            # Git exclusion rules
+│
+├── css/
+│   ├── styles.css        # Design tokens, financial color engineering & view styles
+│   └── responsive.css    # Fluid breakpoints, touch targets & off-canvas drawer
+│
+├── js/
+│   └── app.js            # SheetJS parser, financial calculations, SPA router & rendering
+│
+└── assets/
+    ├── preview.jpg       # Dashboard preview screenshot
+    └── icons/            # 33+ optimized scalable vector graphics (SVG)
+```
 
 ---
 
-## Author
+## 🛡️ Security & Privacy Guarantee
+
+- 🔒 **Zero Server Communication**: The application makes **zero network requests** containing your financial data.
+- 💻 **Client-Side Execution**: All processing is handled entirely inside the browser's V8 / JavaScriptCore engine.
+- 📦 **Air-Gap Capable**: Once opened or cached, you can disconnect your internet completely and process confidential spreadsheets safely offline.
+
+---
+
+## 🌐 Deployment
+
+Deploy instantly with zero build configuration to any static web hosting service:
+
+### GitHub Pages (Recommended)
+1. Go to repository **Settings** > **Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Choose branch `main` and folder `/(root)`.
+4. Click **Save** — live URL generated automatically.
+
+### Also compatible with:
+- **Cloudflare Pages**: Connect repo, set output directory to `/`.
+- **Vercel**: Import repository as a static site.
+- **Netlify**: Drag-and-drop the directory or link the Git repo.
+
+---
+
+## 👤 Author
 
 **Bishal Das**  
-GitHub: [@Bishal-279](https://github.com/Bishal-279)
+- GitHub: [@Bishal-279](https://github.com/Bishal-279)  
+- Repository: [https://github.com/Bishal-279/LCD](https://github.com/Bishal-279/LCD)
 
 ---
 
-## Disclaimer
+## ⚖️ Disclaimer
 
-This dashboard is an independent analytical tool and is **not officially affiliated with, endorsed by, or sponsored by LenDenClub or Innofin Solutions Private Limited**. This software does not provide financial or investment advice.
+This application is an independent personal financial analytics tool. It is **not affiliated with, endorsed by, sponsored by, or officially associated with LenDenClub or Innofin Solutions Private Limited**. This software is provided for analytical purposes only and does not constitute financial, investment, legal, or tax advice.
 
 ---
 
-## License
+## 📄 License
 
-Distributed under the [MIT License](LICENSE).
+This project is licensed under the terms of the [MIT License](LICENSE).
