@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B1526">
-  <meta name="description" content="LenDenClub Lending Dashboard — Executive-grade, private client-side P2P lending analytics.">
-  <title>LenDenClub Lending Dashboard</title>
+  <meta name="description" content="LenDenClub Manual Lending Document Analytics Dashboard by Ekatraya Technologies. 100% private, client-side P2P portfolio analysis.">
+  <meta name="author" content="Ekatraya Technologies (https://ekatraya.com)">
+  <title>LenDenClub Lending Dashboard — Ekatraya Technologies</title>
   <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
   <!-- Typography: Plus Jakarta Sans for UI, JetBrains Mono for numerals -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +16,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <!-- SheetJS for local Excel parsing -->
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script defer src="js/demo-data.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body class="theme-light">
@@ -140,7 +142,8 @@
               </div>
               <h2 class="upload-hero-title">Upload LenDenClub Excel Report</h2>
               <p class="upload-hero-subtitle">
-                Select or drag and drop your official <strong>Manual Lending Report</strong> (<code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code>).
+                Select or drag and drop your official <strong>Manual Lending Report</strong> (<code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code>).<br>
+                <span class="upload-hero-scope">Dedicated exclusively to LenDenClub App's Manual Lending Document Analytics</span>
               </p>
               <div class="upload-hero-cta">
                 <button class="btn btn-primary btn-lg" id="browseBtn" type="button">
@@ -160,6 +163,43 @@
                 <div class="spec-item">
                   <img src="assets/icons/table.svg" alt="">
                   <span>Pagination, PDF Export &amp; Full 100+ Borrower Printout</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Demo File Section (Positioned directly below Drag & Drop Hero Box) -->
+            <div class="demo-card-container">
+              <div class="demo-card-divider">
+                <span>or test instantly without your own file</span>
+              </div>
+              <div class="demo-file-card" id="demoFileCard" draggable="true" role="button" tabindex="0" title="Click to use/load demo or drag into the upload box above">
+                <div class="demo-file-left">
+                  <div class="demo-file-icon">
+                    <img src="assets/icons/excel.svg" alt="Excel Demo">
+                    <span class="demo-badge">DEMO</span>
+                  </div>
+                  <div class="demo-file-meta">
+                    <div class="demo-file-title-row">
+                      <span class="demo-file-name" id="demoFileName">MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx</span>
+                      <span class="demo-file-tag">Sample Report</span>
+                    </div>
+                    <p class="demo-file-desc">
+                      Realistic Manual Lending statement (30 loans • Active, Closed &amp; Overdue records • ₹30,500 portfolio).
+                    </p>
+                    <span class="demo-file-instruction">
+                      💡 <strong>Click to load</strong> or <strong>drag &amp; drop</strong> into the upload box above
+                    </span>
+                  </div>
+                </div>
+                <div class="demo-file-actions">
+                  <button class="btn btn-primary btn-sm" id="loadDemoBtn" type="button" title="Load Demo Report">
+                    <img src="assets/icons/trend.svg" alt="">
+                    <span>Load Demo</span>
+                  </button>
+                  <a class="btn btn-outline-sm" id="downloadDemoBtn" href="assets/demo/MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx" download="MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx" title="Download sample .xlsx file">
+                    <img src="assets/icons/download.svg" alt="">
+                    <span>Download</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -601,7 +641,11 @@
               <img src="assets/icons/shield.svg" alt="Security">
               <span><strong>100% Client-Side Privacy:</strong> All report parsing, calculations, and exports run locally inside your browser. No financial data ever leaves your device.</span>
             </div>
-            <div class="footer-version-tag">LenDenClub Analyzer v2.4.1</div>
+            <div class="footer-brand-credit">
+              <span>A product of <a href="https://ekatraya.com" target="_blank" rel="noopener noreferrer"><strong>Ekatraya Technologies</strong></a> • Contact: <a href="mailto:admin@ekatraya.com">admin@ekatraya.com</a></span>
+              <span class="footer-scope-note">Engineered exclusively for LenDenClub App's Manual Lending Document Analytics</span>
+            </div>
+            <div class="footer-version-tag">LenDenClub Analyzer v2.5.0</div>
           </footer>
         </div>
       </main>

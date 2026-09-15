@@ -1507,6 +1507,44 @@
     }
   }
 
+  // Load Demo Report Workflow (Click or Drag-and-Drop)
+  async function loadDemoFile() {
+    clearError();
+
+    // 1. Check embedded pre-generated demo data (100% offline & CORS-proof)
+    if (window.DEMO_WORKBOOK_DATA && window.DEMO_WORKBOOK_DATA.base64) {
+      try {
+        const binStr = atob(window.DEMO_WORKBOOK_DATA.base64);
+        const len = binStr.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binStr.charCodeAt(i);
+        }
+        const file = new File([bytes], window.DEMO_WORKBOOK_DATA.filename, {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+        await loadFile(file);
+        return;
+      } catch (err) {
+        console.warn('Embedded demo load exception, trying static fetch fallback:', err);
+      }
+    }
+
+    // 2. Fetch fallback from assets/demo/
+    try {
+      const resp = await fetch('assets/demo/MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx');
+      if (!resp.ok) throw new Error('Demo report could not be loaded from server.');
+      const blob = await resp.blob();
+      const file = new File([blob], 'MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx', {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+      await loadFile(file);
+    } catch (err) {
+      console.error(err);
+      setError('Could not load demo report: ' + (err.message || 'Network error'));
+    }
+  }
+
   // Complete Reset Function (Header Reset Button & Logo Reset)
   function resetApp(fullReload = false) {
     if (fullReload) {
@@ -1595,6 +1633,8 @@
         headerUploadZone.classList.remove('drag-active');
         if (e.dataTransfer?.files?.length) {
           loadFile(e.dataTransfer.files[0]);
+        } else if (e.dataTransfer?.getData('application/x-lcd-demo') === 'true') {
+          loadDemoFile();
         }
       });
     }
@@ -1615,8 +1655,54 @@
         });
       });
       dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
         if (e.dataTransfer?.files?.length) {
           loadFile(e.dataTransfer.files[0]);
+        } else if (e.dataTransfer?.getData('application/x-lcd-demo') === 'true') {
+          loadDemoFile();
+        }
+      });
+    }
+
+    // Demo File Card Click & Drag Events
+    const demoCard = $('#demoFileCard');
+    if (demoCard) {
+      // 1. Click on card or Load Demo button
+      demoCard.addEventListener('click', e => {
+        if (e.target.closest('#downloadDemoBtn')) return;
+        e.preventDefault();
+        loadDemoFile();
+      });
+
+      $('#loadDemoBtn')?.addEventListener('click', e => {
+        e.stopPropagation();
+        e.preventDefault();
+        loadDemoFile();
+      });
+
+      // 2. Drag & Drop support into upload zones
+      demoCard.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('application/x-lcd-demo', 'true');
+        e.dataTransfer.setData('text/plain', 'MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx');
+        e.dataTransfer.effectAllowed = 'copy';
+        demoCard.classList.add('demo-dragging');
+      });
+
+      demoCard.addEventListener('dragend', () => {
+        demoCard.classList.remove('demo-dragging');
+      });
+
+      // 3. Offline-capable download fallback for file:/// protocol
+      $('#downloadDemoBtn')?.addEventListener('click', e => {
+        if (window.location.protocol === 'file:' && window.DEMO_WORKBOOK_DATA?.base64) {
+          e.preventDefault();
+          const link = document.createElement('a');
+          link.href = 'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,' + window.DEMO_WORKBOOK_DATA.base64;
+          link.download = window.DEMO_WORKBOOK_DATA.filename || 'MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         }
       });
     }

@@ -243,6 +243,22 @@
   .upload-hero-title {
     font-size: 20px;
   }
+
+  .demo-file-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .demo-file-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .demo-file-actions .btn {
+    flex: 1;
+  }
 }
 
 /* Mobile Phones & Handhelds (under 480px) */

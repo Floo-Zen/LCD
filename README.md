@@ -13,22 +13,22 @@
   </p>
 
   <p align="center">
-    <a href="https://github.com/Bishal-279/LCD/stargazers"><img src="https://img.shields.io/github/stars/Bishal-279/LCD?style=for-the-badge&color=2563EB&logo=star&logoColor=white" alt="Stars"></a>
-    <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
-    <img src="https://img.shields.io/badge/Version-2.4.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.4.1">
-    <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
-    <a href="https://lcd.bishalpersonal279.workers.dev"><img src="https://img.shields.io/badge/Live%20Deploy-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
+    <img src="https://img.shields.io/badge/Version-2.5.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.5.0">
+    <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
+    <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
     <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-0B1526?style=for-the-badge&logo=html5&logoColor=white" alt="Zero Backend">
-    <img src="https://img.shields.io/badge/Theme-Light%20%26%20Dark-8B5CF6?style=for-the-badge&logo=sublimetext&logoColor=white" alt="Theme">
+    <img src="https://img.shields.io/badge/Theme-Light%20%26%20Dark-3B82F6?style=for-the-badge&logo=sublimetext&logoColor=white" alt="Theme">
   </p>
 
   <p align="center">
     <a href="#-key-features">Key Features</a> •
+    <a href="#-demo-feature">Demo Feature</a> •
     <a href="#-financial-calculation-engine">Financial Engine</a> •
     <a href="#-unified-dashboard-architecture">Architecture</a> •
     <a href="#-data-pipeline--workflow">Data Pipeline</a> •
     <a href="#-getting-started">Getting Started</a> •
+    <a href="#-deployment--roadmap">Deployment & Roadmap</a> •
     <a href="#-security--privacy-guarantee">Security</a> •
     <a href="#-version-changelog">Changelog</a> •
     <a href="#-author">Author</a>
@@ -38,16 +38,34 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDENCLUB LENDING DASHBOARD v2.4.0 — EXECUTIVE FINANCIAL WORKSTATION          │
+  │  LENDENCLUB LENDING DASHBOARD v2.5.0 — EXECUTIVE FINANCIAL WORKSTATION          │
   ├──────────────────────────────────────────────────────────────────────────────────┤
   │  • Bank Credited (Principal + Interest)       • 10 / 20 / 50 Row Pagination      │
   │  • 100% Client-Side Air-Gapped Privacy        • Standardized DD/MMM/YYYY Dates   │
-  │  • Automated Double-Entry Reconciliation      • Full 100+ Borrower Record Print  │
-  │  • Multi-Dataset CSV & PDF Exports            • Edge Hosted on Cloudflare        │
+  │  • Interactive Sample Demo Workbook           • Full 100+ Borrower Record Print  │
+  │  • Multi-Dataset CSV & PDF Exports            • Edge Hosted at lcd.ekatraya.com  │
   └──────────────────────────────────────────────────────────────────────────────────┘
   ```
 
 </div>
+
+---
+
+## 🏢 About Ekatraya Technologies
+
+> **"Together Towards Tomorrow"** — [Ekatraya](https://ekatraya.com) is an independent technology brand building focused digital products, software utilities, web platforms, and engineering experiments with an emphasis on usefulness, clarity, and long-term thinking.
+
+- **Company**: **Ekatraya Technologies**
+- **Official Website**: [https://ekatraya.com](https://ekatraya.com)
+- **Direct Contact**: [admin@ekatraya.com](mailto:admin@ekatraya.com)
+- **Core Engineering Principles**:
+  - *Useful before complicated.* (Focus on what helps, and keep the path to value clear)
+  - *Reliable before impressive.* (Stability and maintainability matter more than spectacle)
+  - *Learn through building.* (Understanding grows through thoughtful experimentation)
+  - *Improve through iteration.* (Real progress comes from reflection and steady refinement)
+
+> [!IMPORTANT]
+> **Document Compatibility Scope**: This workstation currently exclusively supports **LenDenClub App's Manual Lending Document Analytics**. It is specifically calibrated to ingest and parse official LenDenClub Manual Lending Excel workbooks (`MANUAL_LENDING_REPORT_*.xlsx`, `.xls`, `.xlsm`). Other report types or third-party formats are not supported in this release.
 
 ---
 
@@ -114,6 +132,23 @@ Calibrated visual indicators with custom icon badges, color accents, and built-i
   - ⚠️ **Overdue Accounts (CSV)**: Filtered list of loans currently with `DPD > 0`.
   - 📋 **Summary & Metrics (CSV)**: Executive summary, lender account details, portfolio totals, and yield stats.
 - **Full 100+ Record Printout**: When triggering Print / PDF, the engine automatically expands all paginated tables and borrower progress lists. All 100+ loan records are printed cleanly without truncation, scroll clipping, or missing data.
+
+---
+
+## 🧪 Interactive Demo Feature
+
+For instant testing, demonstrations, and exploration without requiring an actual confidential workbook, the dashboard provides a realistic sample **Manual Lending Demo Report**:
+
+- **Pre-Generated Realistic Workbook**: `MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx` crafted directly from authentic LenDenClub Manual Lending statements in `test docs/`.
+- **Realistic Portfolio Data**: 30 diverse loans totaling ₹30,500 disbursed capital with realistic distributions:
+  - Rates: `<35%`, `35–37.99%`, `38–40.99%`, `41%+`
+  - Statuses: Active, Closed, and Overdue accounts (`DPD > 0`)
+  - Scores: 650 to 840
+- **Flexible Interactions**:
+  1. **One-Click Instant Load**: Click the prominent Demo Card or the *"Load Demo"* button.
+  2. **Interactive Drag & Drop**: Drag the Demo Card directly into the main dropzone or header upload box.
+  3. **Direct File Download**: Download the raw `.xlsx` file via the *"Download"* action.
+- **100% In-Browser & Offline**: Built with embedded fallback data to run seamlessly across both `https://lcd.ekatraya.com` and local `file:///` offline browser environments.
 
 ---
 
@@ -184,11 +219,11 @@ flowchart TD
 ## 🚀 Getting Started
 
 ### Method 1: Instant Direct Launch
-Because LCD is built without build tools, package managers, or compilers, you can simply clone and open:
+Because LCD is built without build tools, package managers, or compilers, you can simply clone (authenticated access required for private repository) and open:
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/Bishal-279/LCD.git
+# 1. Clone private repository (authenticated via Floo-Zen)
+git clone https://github.com/Floo-Zen/LCD.git
 
 # 2. Enter directory
 cd LCD
@@ -279,21 +314,33 @@ LCD/
 
 ## 🌐 Deployment
 
-### ⚡ Cloudflare Workers (Primary Live Environment)
-The dashboard is continuously deployed at the edge via Cloudflare Workers:
-- **Live URL**: [https://lcd.bishalpersonal279.workers.dev](https://lcd.bishalpersonal279.workers.dev)
-- **Deployment**: Automatic continuous delivery synced with the `main` branch.
+## 🌐 Deployment & Commercial Roadmap
 
-### Static Host Compatibility:
-Because LCD has zero backend dependencies, it can also run on any static host:
-- **GitHub Pages**: Deploy from `main` branch `/(root)`.
-- **Vercel / Netlify / Cloudflare Pages**: Connect Git repository with zero build configuration needed.
+### ⚡ Current Edge Host (Work Environment)
+The dashboard is continuously deployed at the edge via Cloudflare Workers under the work account:
+- **Live Endpoint**: [https://lcd.ekatraya.com](https://lcd.ekatraya.com)
+- **Deployment**: Automated continuous delivery synced with the private `main` branch.
+
+### 🎯 Future Public Rollout & Commercial Monetization
+- **Dedicated Custom Domain**: Future migration to a branded, self-explanatory custom domain (e.g. `lendentracker.in` / `lendentracker.com` / `lendenlens.app`).
+- **Ad Network Monetization**: Prepared for non-intrusive financial ad placements (e.g., Google AdSense / privacy-compliant sponsor units).
+- **Uncompromised Privacy Guarantee**: Even upon public release, the 100% client-side, zero-backend, in-browser parsing architecture remains strictly preserved. No financial or loan data will ever touch external servers.
 
 ---
 
 ## 📜 Version Changelog
 
-### v2.4.1 (Current Release)
+### v2.5.0 (Current Release)
+- **Interactive Sample Demo Feature**: Introduced a realistic, pre-generated Manual Lending demo workbook (`MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx`) placed directly below the upload dropzone.
+- **Dual Load Mechanism**: Users can either **click** the Demo File card to immediately load full dashboard analytics, or **drag and drop** the demo card directly into the upload dropzone box.
+- **Zero-Network Offline Support**: Built with embedded base64 fallback data so the demo loads instantly even in offline or local `file:///` browser sessions.
+- **Dedicated Scope & Corporate Identity**: Explicitly clarified platform scope as dedicated to LenDenClub App's Manual Lending Document Analytics, developed and maintained by **Ekatraya Technologies** (`admin@ekatraya.com`).
+
+### v2.4.2
+- **Private Repository & Custom Host Migration**: Transferred codebase to private repository `https://github.com/Floo-Zen/LCD` and updated live edge endpoint to `https://lcd.ekatraya.com`.
+- **Commercial Roadmap Preparation**: Updated documentation and architecture specs for future public custom domain rollout and ad network monetization.
+
+### v2.4.1
 - **Official Microsoft Excel Vector Icon (`excel.svg`)**: Upgraded `excel.svg` to the official high-resolution vector emblem featuring pixel-accurate isometric perspective, spreadsheet table grid, and exact brand geometry (`#217346`).
 - **Branded Header Upload Dropzone**: Integrated the new vector Excel logo directly into the compact header upload dropzone and primary upload hero card for unmistakable file format recognition.
 
@@ -342,11 +389,12 @@ Because LCD has zero backend dependencies, it can also run on any static host:
 
 ---
 
-## 👤 Author
+## 👤 Author & Maintainer
 
-**Bishal Das**  
-- GitHub: [@Bishal-279](https://github.com/Bishal-279)  
-- Repository: [https://github.com/Bishal-279/LCD](https://github.com/Bishal-279/LCD)
+**Floo-Zen** (Bishal Das)  
+- GitHub Organization / Account: [@Floo-Zen](https://github.com/Floo-Zen)  
+- Repository: [https://github.com/Floo-Zen/LCD](https://github.com/Floo-Zen/LCD) *(Private)*  
+- Live Endpoint: [https://lcd.ekatraya.com](https://lcd.ekatraya.com)
 
 ---
 

@@ -2804,3 +2804,238 @@ body.theme-dark .footer-version-tag {
 body.theme-dark .app-footer {
   border-top-color: #1e293b;
 }
+
+.upload-hero-scope {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+body.theme-dark .upload-hero-scope {
+  color: #60a5fa;
+}
+
+.footer-brand-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 6px 0;
+}
+
+.footer-brand-credit a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-brand-credit a:hover {
+  text-decoration: underline;
+}
+
+body.theme-dark .footer-brand-credit a {
+  color: #60a5fa;
+}
+
+.footer-scope-note {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Demo File Card Component (Positioned Below Drag & Drop Upload Area) */
+.demo-card-container {
+  max-width: 640px;
+  width: 100%;
+  margin: 20px auto 0;
+}
+
+.demo-card-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.demo-card-divider::before,
+.demo-card-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px dashed var(--border-medium);
+}
+
+.demo-card-divider span {
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.demo-file-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1.5px dashed #2563eb;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.demo-file-card:hover {
+  background: rgba(37, 99, 235, 0.04);
+  border-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+}
+
+.demo-file-card.demo-dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+  border-style: solid;
+}
+
+.demo-file-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-file-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: rgba(33, 115, 70, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.demo-file-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.demo-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+}
+
+.demo-file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.demo-file-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.demo-file-name {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.demo-file-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  text-transform: uppercase;
+}
+
+.demo-file-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin: 2px 0 0;
+}
+
+.demo-file-instruction {
+  font-size: 11px;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.demo-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Dark Theme Adaptations for Demo File Card */
+body.theme-dark .demo-file-card {
+  background: #111a2e;
+  border-color: #3b82f6;
+}
+
+body.theme-dark .demo-file-card:hover {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: #60a5fa;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.theme-dark .demo-file-icon {
+  background: rgba(33, 115, 70, 0.2);
+}
+
+body.theme-dark .demo-card-divider::before,
+body.theme-dark .demo-card-divider::after {
+  border-bottom-color: #1e293b;
+}
+
+body.theme-dark .demo-file-name {
+  color: #f8fafc;
+}
+
+body.theme-dark .demo-file-tag {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+body.theme-dark .demo-file-instruction {
+  color: #60a5fa;
+}
+
+
