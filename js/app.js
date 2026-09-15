@@ -322,6 +322,7 @@
       $('#resetBtn')?.classList.add('hidden');
       $('#headerExportMenu')?.classList.add('hidden');
       $('#headerUploadZone')?.classList.add('hidden');
+      $('#settingsBtn')?.classList.add('hidden');
     } else {
       state.activeView = 'dashboard';
       $('#uploadSection')?.classList.add('hidden');
@@ -329,6 +330,7 @@
       $('#headerExportWrap')?.classList.remove('hidden');
       $('#resetBtn')?.classList.remove('hidden');
       $('#headerUploadZone')?.classList.remove('hidden');
+      $('#settingsBtn')?.classList.remove('hidden');
     }
   }
 
@@ -578,14 +580,14 @@
 
     // Zero Secondary Cards
     $('#kpiGrid').innerHTML = [
-      ['coins', 'Total Invested', '₹0.00', 'Across 0 loans'],
-      ['clock', 'Principal Outstanding', '₹0.00', '0.00% of total'],
-      ['briefcase', 'Platform Fee (Info)', '₹0.00', 'Already deducted'],
-      ['check-circle', 'Loans Repaid', '0 / 0', '0.00%'],
-      ['sync', 'Active Loans', '0', 'Total loans'],
-      ['flag', 'Closed Loans', '0', 'Fully repaid']
-    ].map(([icon, label, val, sub]) => `
-      <article class="secondary-card">
+      ['coins', 'Total Invested', '₹0.00', 'Across 0 loans', 'Total principal capital disbursed across all loans.'],
+      ['clock', 'Principal Outstanding', '₹0.00', '0.00% of total', 'Remaining unrecovered principal capital.'],
+      ['briefcase', 'Platform Fee (Info)', '₹0.00', 'Already deducted', 'Platform fees already accounted for.'],
+      ['check-circle', 'Loans Repaid', '0 / 0', '0.00%', 'Count of loans with principal recovered.'],
+      ['sync', 'Active Loans', '0', 'Total loans', 'Currently active loans.'],
+      ['flag', 'Closed Loans', '0', 'Fully repaid', 'Loans marked as closed.']
+    ].map(([icon, label, val, sub, tip]) => `
+      <article class="secondary-card" data-tooltip="${esc(tip)}">
         <div class="secondary-card-icon"><img src="assets/icons/${icon}.svg" alt=""></div>
         <div class="secondary-card-content">
           <span class="secondary-card-label">${esc(label)}</span>
@@ -727,16 +729,16 @@
     const d = r.derived;
 
     const cards = [
-      { icon: 'coins', label: 'Total Invested', value: fmtMoney(r.summary.disbursed), sub: `Across ${d.total} loans` },
-      { icon: 'clock', label: 'Principal Outstanding', value: fmtMoney(r.summary.outstanding), sub: `${pct(d.remaining)} of total` },
-      { icon: 'briefcase', label: 'Platform Fee (Info)', value: fmtMoney(r.summary.platformFee), sub: 'Already deducted' },
-      { icon: 'check-circle', iconCls: 'green-bg', valCls: 'highlight-green', label: 'Loans Repaid', value: `${d.paid} / ${d.total}`, sub: pct((d.paid / d.total) * 100) },
-      { icon: 'sync', iconCls: 'blue-bg', label: 'Active Loans', value: String(d.active), sub: 'Total loans' },
-      { icon: 'flag', label: 'Closed Loans', value: String(d.closed), sub: 'Fully repaid' }
+      { icon: 'coins', label: 'Total Invested', value: fmtMoney(r.summary.disbursed), sub: `Across ${d.total} loans`, tip: 'Total principal capital funded and disbursed across all portfolio loans.' },
+      { icon: 'clock', label: 'Principal Outstanding', value: fmtMoney(r.summary.outstanding), sub: `${pct(d.remaining)} of total`, tip: 'Remaining unrecovered principal capital still active in the market.' },
+      { icon: 'briefcase', label: 'Platform Fee (Info)', value: fmtMoney(r.summary.platformFee), sub: 'Already deducted', tip: 'LenDenClub platform and facilitation fees already accounted for in earnings.' },
+      { icon: 'check-circle', iconCls: 'green-bg', valCls: 'highlight-green', label: 'Loans Repaid', value: `${d.paid} / ${d.total}`, sub: pct((d.paid / d.total) * 100), tip: 'Count and percentage of loans with principal recovered or status closed.' },
+      { icon: 'sync', iconCls: 'blue-bg', label: 'Active Loans', value: String(d.active), sub: 'Total loans', tip: 'Currently ongoing loans not yet fully repaid or marked closed.' },
+      { icon: 'flag', label: 'Closed Loans', value: String(d.closed), sub: 'Fully repaid', tip: 'Loans marked as closed by LenDenClub with full principal recovered.' }
     ];
 
     $('#kpiGrid').innerHTML = cards.map(c => `
-      <article class="secondary-card">
+      <article class="secondary-card" ${c.tip ? `data-tooltip="${esc(c.tip)}"` : ''}>
         <div class="secondary-card-icon ${c.iconCls || ''}"><img src="assets/icons/${c.icon}.svg" alt=""></div>
         <div class="secondary-card-content">
           <span class="secondary-card-label">${esc(c.label)}</span>
@@ -846,8 +848,8 @@
         </div>
       </div>
       <div class="bar-x-labels">
-        <span>Principal Received</span>
-        <span>Interest Received</span>
+        <span class="bar-x-label" title="Principal Received">Principal</span>
+        <span class="bar-x-label" title="Interest Received">Interest</span>
       </div>
     `;
 
@@ -949,6 +951,14 @@
   }
 
   function compare(a, b, k) {
+    if (k === 'status') {
+      const getStat = x => {
+        if (x.dpd > 0) return 'Overdue';
+        if (x.principalReceived > 0 || x.status === 'CLOSED') return 'Repaid';
+        return 'Active';
+      };
+      return getStat(a).localeCompare(getStat(b));
+    }
     let x = a[k], y = b[k];
     if (['disbursementDate', 'repaymentStart', 'closureDate'].includes(k)) {
       x = parseDateMs(x);
@@ -971,7 +981,7 @@
     thead.innerHTML = `
       <tr>
         ${visibleCols.map(c => `
-          <th data-k="${c.k}">
+          <th data-k="${c.k}" data-tooltip="${esc(c.desc || c.l)}">
             ${esc(c.l)}
             ${state.sort.key === c.k ? (state.sort.dir > 0 ? ' ▲' : ' ▼') : ''}
           </th>
@@ -1375,18 +1385,18 @@
     }
 
     const stats = [
-      ['Overdue Loans', `${d.overdue} / ${d.total}`, d.overdue ? 'risk-warn' : 'risk-good'],
-      ['Overdue Capital', fmtMoney(d.overdueOutstanding), d.overdueOutstanding ? 'risk-warn' : 'risk-good'],
-      ['NPA Exposure', fmtMoney(r.summary.npa), r.summary.npa ? 'risk-danger' : 'risk-good'],
-      ['NPA Loan Count', String(d.npaLoans), d.npaLoans ? 'risk-danger' : 'risk-good'],
-      ['Max DPD Reported', `${Math.max(...state.loans.map(x => x.dpd), 0)} days`, d.overdue ? 'risk-warn' : 'risk-good'],
-      ['On-Time Participation', `${d.onTime} / ${d.total}`, 'risk-good']
+      ['Overdue Loans', `${d.overdue} / ${d.total}`, d.overdue ? 'risk-warn' : 'risk-good', 'Loans with payments delayed past due date (DPD > 0).'],
+      ['Overdue Capital', fmtMoney(d.overdueOutstanding), d.overdueOutstanding ? 'risk-warn' : 'risk-good', 'Outstanding principal balance tied up in overdue loans.'],
+      ['NPA Exposure', fmtMoney(r.summary.npa), r.summary.npa ? 'risk-danger' : 'risk-good', 'Total principal exposed to Non-Performing Assets (>90 DPD).'],
+      ['NPA Loan Count', String(d.npaLoans), d.npaLoans ? 'risk-danger' : 'risk-good', 'Number of loan accounts categorized as Non-Performing (>90 DPD).'],
+      ['Max DPD Reported', `${Math.max(...state.loans.map(x => x.dpd), 0)} days`, d.overdue ? 'risk-warn' : 'risk-good', 'Highest number of days past due recorded across all portfolio accounts.'],
+      ['On-Time Participation', `${d.onTime} / ${d.total}`, 'risk-good', 'Portion of loans currently servicing repayment schedules on time (0 DPD).']
     ];
 
     const statsEl = $('#riskStats');
     if (statsEl) {
-      statsEl.innerHTML = stats.map(([label, val, cls]) => `
-        <div class="risk-stat-item ${cls}">
+      statsEl.innerHTML = stats.map(([label, val, cls, tip]) => `
+        <div class="risk-stat-item ${cls}" data-tooltip="${esc(tip)}">
           <div class="risk-stat-value">${esc(val)}</div>
           <div class="risk-stat-title">${esc(label)}</div>
         </div>
@@ -1401,7 +1411,7 @@
     if (!thead || !tbody) return;
 
     thead.innerHTML = `
-      <tr>${visibleCols.map(c => `<th>${esc(c.l)}</th>`).join('')}</tr>
+      <tr>${visibleCols.map(c => `<th data-tooltip="${esc(c.desc || c.l)}">${esc(c.l)}</th>`).join('')}</tr>
     `;
 
     const totalOverdue = overdueLoans.length;
@@ -1520,7 +1530,35 @@
     $('#fileInfoModal').classList.add('hidden');
   }
 
-  // Load Report Workflow with Strict Security Checks
+  // Processing Progress Bar & Status Helpers
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  function showProcessingProgress(title, desc, step, pct) {
+    const overlay = $('#processingOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('hidden');
+    updateProcessingProgress(title, desc, step, pct);
+  }
+
+  function updateProcessingProgress(title, desc, step, pct) {
+    const titleEl = $('#processingTitle');
+    const descEl = $('#processingDesc');
+    const stepEl = $('#processingStep');
+    const pctEl = $('#processingPct');
+    const barEl = $('#processingBarFill');
+    if (titleEl && title) titleEl.textContent = title;
+    if (descEl && desc) descEl.textContent = desc;
+    if (stepEl && step) stepEl.textContent = step;
+    if (pctEl && pct != null) pctEl.textContent = `${pct}%`;
+    if (barEl && pct != null) barEl.style.width = `${pct}%`;
+  }
+
+  function hideProcessingProgress() {
+    const overlay = $('#processingOverlay');
+    if (overlay) overlay.classList.add('hidden');
+  }
+
+  // Load Report Workflow with Strict Security Checks & Visual Processing
   async function loadFile(file) {
     clearError();
     if (!file) return;
@@ -1547,13 +1585,30 @@
     }
 
     try {
+      showProcessingProgress(
+        'Processing Manual Lending Report',
+        'Inspecting binary magic byte signatures & container integrity...',
+        'Step 1 of 4: Inspecting binary signatures',
+        25
+      );
+      await sleep(220);
+
       const data = await file.arrayBuffer();
 
       // 3. Binary Magic Byte Signature Verification (Verify real ZIP / OLE2 container)
       if (!validateFileSignature(data, file.name)) {
+        hideProcessingProgress();
         setError('Invalid file format: File signature verification failed. The file contents do not match an authentic Excel spreadsheet archive.');
         return;
       }
+
+      updateProcessingProgress(
+        'Processing Manual Lending Report',
+        'Parsing worksheets with hardened SheetJS sandbox...',
+        'Step 2 of 4: SheetJS parsing & formula sanitization',
+        55
+      );
+      await sleep(280);
 
       // 4. Hardened SheetJS Parsing (Disable formula traps, HTML rendering & optimize memory)
       const wb = XLSX.read(data, {
@@ -1564,6 +1619,14 @@
         cellHTML: false
       });
       const parsed = parseWorkbook(wb);
+
+      updateProcessingProgress(
+        'Reconciling Loan Portfolio',
+        'Validating principal, interest & DPD risk parameters...',
+        'Step 3 of 4: Financial reconciliation & metric audit',
+        85
+      );
+      await sleep(260);
 
       state.report = parsed.report;
       state.loans = parsed.loans;
@@ -1580,8 +1643,19 @@
       setupColumnToggles();
       applyFilters();
       renderAll();
+
+      updateProcessingProgress(
+        'Rendering Analytics Dashboard',
+        'Generating interactive charts & verified loan views...',
+        'Step 4 of 4: Finalizing dashboard state',
+        100
+      );
+      await sleep(200);
+
       switchView('dashboard');
+      hideProcessingProgress();
     } catch (err) {
+      hideProcessingProgress();
       console.error('Report parse exception:', err);
       let message = 'Could not parse this report. Please verify it is an authentic LenDenClub Manual Lending Excel workbook.';
       if (err && typeof err.message === 'string') {
@@ -1623,6 +1697,12 @@
 
     // 2. Fetch fallback from assets/demo/
     try {
+      showProcessingProgress(
+        'Fetching Demo Report',
+        'Retrieving sample LenDenClub Manual Lending Excel workbook...',
+        'Step 1 of 4: Loading workbook asset',
+        15
+      );
       const resp = await fetch('assets/demo/MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx');
       if (!resp.ok) throw new Error('Demo report could not be loaded from server.');
       const blob = await resp.blob();
@@ -1631,6 +1711,7 @@
       });
       await loadFile(file);
     } catch (err) {
+      hideProcessingProgress();
       console.error(err);
       setError('Could not load demo report: ' + (err.message || 'Network error'));
     }
@@ -1828,6 +1909,16 @@
       const isHidden = exportMenu?.classList.contains('hidden');
       exportMenu?.classList.toggle('hidden', !isHidden);
       exportBtn.setAttribute('aria-expanded', String(isHidden));
+      if (isHidden && exportMenu) {
+        // Prevent mobile viewport cutoff
+        exportMenu.style.left = 'auto';
+        exportMenu.style.right = '0px';
+        const rect = exportMenu.getBoundingClientRect();
+        if (rect.left < 8) {
+          exportMenu.style.left = '0px';
+          exportMenu.style.right = 'auto';
+        }
+      }
     });
 
     document.addEventListener('click', e => {

@@ -555,3 +555,43 @@ body.theme-dark .footer-brand-credit a {
   color: var(--text-muted);
   font-style: italic;
 }
+
+body.theme-dark .footer-privacy-badge {
+  background: #111a2e;
+  border-color: #1e293b;
+}
+
+body.theme-dark .footer-brand-name {
+  color: #f8fafc;
+}
+
+body.theme-dark .footer-tagline {
+  color: #94a3b8;
+}
+
+body.theme-dark .footer-scope-badge {
+  background: #0e1628;
+  border-color: #1e293b;
+  color: #94a3b8;
+}
+
+body.theme-dark .processing-card {
+  background: #111a2e;
+  border-color: #1e293b;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+body.theme-dark .processing-title {
+  color: #f8fafc;
+}
+
+body.theme-dark .processing-bar-track {
+  background: #0b1322;
+  border-color: #1e293b;
+}
+
+body.theme-dark .credit-logic-tag {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #60a5fa;
+}

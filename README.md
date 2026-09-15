@@ -2,10 +2,10 @@
 
   <img src="assets/icons/logo-mark.svg" alt="LenDenClub Analyzer Logo" width="88" height="88">
 
-  # LenDenClub Lending Dashboard (LCD)
+  # LenDen Club Analytic Dashboard
 
   <p align="center">
-    <strong>An executive-grade, client-side financial analytics platform engineered for LenDenClub P2P manual lending investors.</strong>
+    <strong>LenDen Club App's Manual Lending Document Analytic Dashboard</strong>
   </p>
 
   <p align="center">
@@ -38,7 +38,7 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDENCLUB LENDING DASHBOARD v2.6.0 — EXECUTIVE FINANCIAL WORKSTATION          │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.6.0 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
   │  • Modular Component CSS Architecture         • 10 / 20 / 50 Row Pagination      │
   │  • Compact Interactive Demo Card              • Deep Mobile (<380px) & Touch     │

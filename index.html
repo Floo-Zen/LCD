@@ -7,9 +7,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="theme-color" content="#0B1526">
-  <meta name="description" content="LenDenClub Manual Lending Document Analytics Dashboard by Ekatraya Technologies. 100% private, client-side P2P portfolio analysis.">
+  <meta name="description" content="LenDen Club App's Manual Lending Document Analytic Dashboard by Ekatraya Technologies. 100% private, client-side P2P portfolio analysis.">
   <meta name="author" content="Ekatraya Technologies (https://ekatraya.com)">
-  <title>LenDenClub Lending Dashboard — Ekatraya Technologies</title>
+  <title>LenDen Club Analytic Dashboard — Ekatraya Technologies</title>
   <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
   <!-- Typography: Plus Jakarta Sans for UI, JetBrains Mono for numerals -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,29 +31,37 @@
           <a href="#" class="brand-link" id="brandLogoBtn" title="Reset &amp; Refresh Dashboard">
             <div class="brand-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-                <rect width="40" height="40" rx="12" fill="#2563EB"/>
-                <path d="M12 26V18M18 26V13M24 26V20M30 26V10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="hdrBg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0F172A"/>
+                    <stop offset="1" stop-color="#020617"/>
+                  </linearGradient>
+                  <linearGradient id="hdrBulb" x1="20" y1="5" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#76C437"/>
+                    <stop offset="1" stop-color="#5EAA28"/>
+                  </linearGradient>
+                  <linearGradient id="hdrHand" x1="10" y1="18" x2="32" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#0096E6"/>
+                    <stop offset="1" stop-color="#0072B5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="10" fill="url(#hdrBg)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <path d="M20 5 C16 5 13 8.2 13 12 C13 15 14.8 17 16.2 19.2 C17 20.3 17.5 21.6 17.7 23 C18.5 23.4 21.5 23.4 22.3 23 C22.5 21.6 23 20.3 23.8 19.2 C25.2 17 27 15 27 12 C27 8.2 24 5 20 5 Z" fill="url(#hdrBulb)"/>
+                <path d="M20 8.5 C18.2 8.5 16.8 9.9 16.8 11.8 C16.8 13.4 17.7 14.7 18.6 16 C19.2 16.9 19.7 18 19.8 19.2 C20.2 19.2 20.2 19.2 20.2 19.2 C20.3 18 20.8 16.9 21.4 16 C22.3 14.7 23.2 13.4 23.2 11.8 C23.2 9.9 21.8 8.5 20 8.5 Z" fill="#FFFFFF"/>
+                <circle cx="20" cy="12" r="1.6" fill="url(#hdrBulb)"/>
+                <path d="M9 21.5 C9 19.8 11 18.8 13 19.8 L16.8 21.4 C18.2 22 19.8 22.3 21.3 22.3 L27 20.7 C28.2 20.4 29.4 21.2 29.8 22.4 C30.2 23.6 29.4 24.8 28.2 25.2 L23.5 26.8 C21.5 27.5 19 27.3 17.2 26.4 L13.8 24.8 C13 24.4 12 24.8 11.8 25.6 C11.6 26.4 12.2 27.2 13 27.4 L18.5 28.8 C20.2 29.2 21.8 29 23.4 28.5 L29.5 26.3 C31.2 25.7 32.8 26.8 32.5 28.5 C32.3 30 30.8 31 29.2 31.6 L22.8 33.4 C20.3 34.2 17.6 33.9 15.3 32.7 L11.2 30.3 C9.4 29.2 8.5 27.2 8.7 25 L9 21.5 Z" fill="url(#hdrHand)"/>
+                <circle cx="31.5" cy="31.5" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+                <path d="M29 33.5 V31.5 M31.5 33.5 V29 M34 33.5 V30.5" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
               </svg>
             </div>
             <div class="brand-info">
-              <span class="brand-title">LenDenClub</span>
-              <span class="brand-subtitle">Lending Dashboard</span>
+              <span class="brand-title">LenDen Club</span>
+              <span class="brand-subtitle">Analytic Dashboard</span>
             </div>
           </a>
         </div>
 
         <div class="topbar-right">
-          <!-- Dynamic Report Date Chip (Standardized format: DD/MMM/YYYY) -->
-          <div class="date-chip" id="dateChip" title="Report Coverage Period">
-            <div class="date-chip-icon">
-              <img src="assets/icons/calendar.svg" alt="">
-            </div>
-            <div class="date-chip-content">
-              <span class="date-chip-title" id="dateChipDate">No Report Loaded</span>
-              <span class="date-chip-sub" id="dateChipStatus">Awaiting upload</span>
-            </div>
-          </div>
-
           <!-- Header Export Dropdown (Hidden until report is loaded) -->
           <div class="export-dropdown-wrap hidden" id="headerExportWrap">
             <button class="btn btn-header-export" id="headerExportBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Export Dashboard Datasets">
@@ -112,8 +120,8 @@
             <img src="assets/icons/moon.svg" alt="">
           </button>
 
-          <!-- Settings Button (Proper icon button) -->
-          <button class="icon-action-btn" id="settingsBtn" type="button" aria-label="Dashboard settings" data-tooltip="Table column settings">
+          <!-- Settings Button (Hidden until report is loaded) -->
+          <button class="icon-action-btn hidden" id="settingsBtn" type="button" aria-label="Dashboard settings" data-tooltip="Table column settings">
             <img src="assets/icons/settings.svg" alt="">
           </button>
 
@@ -142,10 +150,10 @@
               <div class="upload-hero-icon">
                 <img src="assets/icons/excel.svg" alt="Excel file">
               </div>
-              <h2 class="upload-hero-title">Upload LenDenClub Excel Report</h2>
+              <h2 class="upload-hero-title">Upload LenDen Club Excel Report</h2>
               <p class="upload-hero-subtitle">
                 Select or drag and drop your official <strong>Manual Lending Report</strong> (<code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code>).<br>
-                <span class="upload-hero-scope">Dedicated exclusively to LenDenClub App's Manual Lending Document Analytics</span>
+                <span class="upload-hero-scope">LenDen Club App's Manual Lending Document Analytic Dashboard</span>
               </p>
               <div class="upload-hero-cta">
                 <button class="btn btn-primary btn-lg" id="browseBtn" type="button">
@@ -222,6 +230,16 @@
               </div>
             </div>
             <div class="banner-right">
+              <!-- Report Coverage Period (Moved from topbar to page start) -->
+              <div class="date-chip" id="dateChip" title="Report Coverage Period">
+                <div class="date-chip-icon">
+                  <img src="assets/icons/calendar.svg" alt="">
+                </div>
+                <div class="date-chip-content">
+                  <span class="date-chip-title" id="dateChipDate">—</span>
+                  <span class="date-chip-sub" id="dateChipStatus">Report Coverage Period</span>
+                </div>
+              </div>
               <div class="banner-file-details">
                 <span class="file-name-tag">File: <strong id="bannerFileName">No file</strong></span>
                 <span class="file-time-tag">Loaded on: <span id="bannerFileTime">—</span></span>
@@ -236,19 +254,19 @@
           <!-- Reconcile Warning (If discrepancies found between summary and loan rows) -->
           <div class="warning-banner hidden" id="reconcileWarning" role="alert"></div>
 
-          <!-- Bank Credited Rule Callout -->
-          <div class="credit-banner">
-            <div class="credit-icon"><img src="assets/icons/wallet.svg" alt=""></div>
-            <div class="credit-text">
-              <strong>Bank-credit logic:</strong> <code>Principal Received + Interest Received</code> is treated as money credited to your bank/account. Platform Fee is informational and already accounted for.
-            </div>
-          </div>
-
           <!-- SECTION A: HERO PRIORITY METRICS (5 CARDS) -->
           <section class="section" id="overviewSection" data-section="overview">
             <div class="section-heading">
-              <h2 class="section-heading-title">Portfolio Overview</h2>
-              <p class="section-heading-sub">Most critical net credited capital, earnings, and default indicators.</p>
+              <div class="section-heading-row">
+                <div>
+                  <h2 class="section-heading-title">Portfolio Overview</h2>
+                  <p class="section-heading-sub">Most critical net credited capital, earnings, and default indicators.</p>
+                </div>
+                <div class="credit-logic-tag" title="Platform Fee is informational and already accounted for">
+                  <img src="assets/icons/wallet.svg" alt="">
+                  <span>Bank Credited = Principal + Interest</span>
+                </div>
+              </div>
             </div>
 
             <div class="priority-kpi-grid" id="priorityGrid">
@@ -632,20 +650,64 @@
             </div>
           </section>
 
-          <!-- Footer -->
-          <footer class="app-footer">
-            <div class="footer-privacy-chip">
-              <img src="assets/icons/shield.svg" alt="Security">
-              <span><strong>100% Client-Side Privacy:</strong> All report parsing, calculations, and exports run locally inside your browser. No financial data ever leaves your device.</span>
-            </div>
-            <div class="footer-brand-credit">
-              <span>A product of <a href="https://ekatraya.com" target="_blank" rel="noopener noreferrer"><strong>Ekatraya Technologies</strong></a> • Contact: <a href="mailto:admin@ekatraya.com">admin@ekatraya.com</a></span>
-              <span class="footer-scope-note">Engineered exclusively for LenDenClub App's Manual Lending Document Analytics</span>
-            </div>
-            <div class="footer-version-tag">LenDenClub Analyzer v2.5.1</div>
-          </footer>
         </div>
+
+        <!-- Global Refined Footer (Visible on both Upload & Dashboard views) -->
+        <footer class="app-footer">
+          <div class="footer-privacy-badge">
+            <div class="footer-privacy-icon">
+              <img src="assets/icons/shield.svg" alt="Security Shield">
+            </div>
+            <div class="footer-privacy-text">
+              <strong>100% Client-Side Air-Gapped Privacy:</strong>
+              <span>All report parsing, calculations, and exports execute locally within your browser. Zero financial data is ever transmitted to any external server.</span>
+            </div>
+          </div>
+
+          <div class="footer-bottom-row">
+            <div class="footer-brand-info">
+              <span class="footer-brand-name">Ekatraya Technologies</span>
+              <span class="footer-dot">•</span>
+              <span class="footer-tagline">Together Towards Tomorrow</span>
+              <span class="footer-dot">•</span>
+              <a href="https://ekatraya.com" target="_blank" rel="noopener noreferrer" class="footer-link">ekatraya.com</a>
+              <span class="footer-dot">•</span>
+              <a href="mailto:admin@ekatraya.com" class="footer-link">admin@ekatraya.com</a>
+            </div>
+            <div class="footer-pills-wrap">
+              <span class="footer-scope-badge">LenDen Club App's Manual Lending Document Analytic Dashboard</span>
+              <span class="footer-version-tag">v2.6.0</span>
+            </div>
+          </div>
+        </footer>
       </main>
+    </div>
+  <!-- Processing & Verification Overlay (Animated loading progress bar on upload) -->
+  <div class="processing-overlay hidden" id="processingOverlay" aria-live="polite" role="status">
+    <div class="processing-card">
+      <div class="processing-icon-wrap">
+        <div class="processing-spinner"></div>
+        <div class="processing-inner-icon">
+          <img src="assets/icons/shield.svg" alt="Security Shield">
+        </div>
+      </div>
+      <h3 class="processing-title" id="processingTitle">Processing Manual Lending Report</h3>
+      <p class="processing-desc" id="processingDesc">Verifying signatures and parsing workbook...</p>
+
+      <div class="processing-bar-wrap">
+        <div class="processing-bar-track">
+          <div class="processing-bar-fill" id="processingBarFill"></div>
+        </div>
+        <div class="processing-meta">
+          <span class="processing-step" id="processingStep">Step 1 of 4: Inspecting binary signatures</span>
+          <span class="processing-pct" id="processingPct">25%</span>
+        </div>
+      </div>
+
+      <div class="processing-trust-note">
+        <img src="assets/icons/check-circle.svg" alt="">
+        <span>100% Client-Side Local Verification (Zero network egress)</span>
+      </div>
     </div>
   </div>
 

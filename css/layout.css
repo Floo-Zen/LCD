@@ -438,20 +438,40 @@ body.theme-dark .topbar {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  z-index: 100;
+  z-index: 150;
   background: #0f172a;
   color: #ffffff;
   font-size: 11px;
-  font-weight: 600;
-  padding: 6px 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 7px 11px;
   border-radius: 6px;
-  white-space: nowrap;
+  width: max-content;
+  max-width: 250px;
+  white-space: normal;
+  text-align: left;
+  word-break: normal;
+  overflow-wrap: break-word;
   pointer-events: none;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   animation: fadeIn 0.15s var(--ease);
+}
+
+th[data-tooltip]:hover::after,
+.metric-info-btn[data-tooltip]:hover::after {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fadeInCenter 0.15s var(--ease);
 }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-3px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInCenter {
+  from { opacity: 0; transform: translate(-50%, -3px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
