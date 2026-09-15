@@ -15,7 +15,7 @@
   <p align="center">
     <a href="https://github.com/Bishal-279/LCD/stargazers"><img src="https://img.shields.io/github/stars/Bishal-279/LCD?style=for-the-badge&color=2563EB&logo=star&logoColor=white" alt="Stars"></a>
     <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
-    <img src="https://img.shields.io/badge/Version-2.4.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.4.0">
+    <img src="https://img.shields.io/badge/Version-2.4.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.4.1">
     <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
     <a href="https://lcd.bishalpersonal279.workers.dev"><img src="https://img.shields.io/badge/Live%20Deploy-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
@@ -293,7 +293,11 @@ Because LCD has zero backend dependencies, it can also run on any static host:
 
 ## 📜 Version Changelog
 
-### v2.4.0 (Current Release)
+### v2.4.1 (Current Release)
+- **Official Microsoft Excel Vector Icon (`excel.svg`)**: Upgraded `excel.svg` to the official high-resolution vector emblem featuring pixel-accurate isometric perspective, spreadsheet table grid, and exact brand geometry (`#217346`).
+- **Branded Header Upload Dropzone**: Integrated the new vector Excel logo directly into the compact header upload dropzone and primary upload hero card for unmistakable file format recognition.
+
+### v2.4.0
 - **Repositioned Header Upload Dropzone**: Moved the compact Upload Excel action into the topbar right section, immediately adjacent to the Export button, styled with an unmistakable dashed/dotted dropzone border.
 - **Context-Aware Header Upload Visibility**: Small header upload dropzone is automatically hidden when viewing the full-screen initial upload hero screen, and becomes active once a report is loaded.
 - **Streamlined Table Actions**: Removed redundant Export PDF button from All Loan Records table, standardizing institutional report printing via the main Export menu.
