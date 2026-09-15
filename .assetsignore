@@ -1,0 +1,11 @@
+﻿.git
+.gitignore
+.wrangler
+.wranglerignore
+.assetsignore
+README.md
+LICENSE
+test docs
+*.log
+worker.js
+wrangler.json
