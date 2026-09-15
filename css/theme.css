@@ -674,3 +674,25 @@ body.theme-dark .inspector-panel {
 body.theme-dark .timeline-track {
   background: #1e293b;
 }
+
+body.theme-dark .badge-fully-paid {
+  background: rgba(37, 99, 235, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+}
+body.theme-dark .badge-fully-paid::before {
+  background: #60a5fa;
+}
+
+body.theme-dark .badge-active {
+  background: #1e293b;
+  color: #94a3b8;
+}
+body.theme-dark .badge-active::before {
+  background: #64748b;
+}
+
+/* Dark Theme SVG Icon Inversion: Makes dark monochrome utility icons render in crisp light tone */
+body.theme-dark img[src*="assets/icons/"]:not([src*="excel.svg"]):not([src*="logo"]):not(.no-invert) {
+  filter: brightness(0) invert(1) opacity(0.88);
+}

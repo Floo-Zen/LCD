@@ -930,9 +930,23 @@
     if (col.type === 'date') return `<td>${esc(dateText(v))}</td>`;
     if (col.type === 'status') {
       const isOverdue = x.dpd > 0;
-      const isRepaid = (x.principalReceived > 0) || (x.status === 'CLOSED');
-      const badgeCls = isOverdue ? 'badge-overdue' : (isRepaid ? 'badge-repaid' : 'badge-active');
-      const badgeLabel = isOverdue ? 'Overdue' : (isRepaid ? 'Repaid' : 'Active');
+      const isFullyPaid = (x.status === 'CLOSED') || (x.disbursed > 0 && x.principalReceived >= x.disbursed);
+      const isRepaying = !isFullyPaid && (x.principalReceived > 0 || x.totalReceived > 0);
+
+      let badgeCls = 'badge-active';
+      let badgeLabel = 'Active';
+
+      if (isOverdue) {
+        badgeCls = 'badge-overdue';
+        badgeLabel = 'Overdue';
+      } else if (isFullyPaid) {
+        badgeCls = 'badge-fully-paid';
+        badgeLabel = 'Fully Paid';
+      } else if (isRepaying) {
+        badgeCls = 'badge-repaid';
+        badgeLabel = 'Repaying';
+      }
+
       return `<td><span class="badge ${badgeCls}">${badgeLabel}</span></td>`;
     }
     if (col.type === 'progress') {
@@ -971,7 +985,8 @@
     if (k === 'status') {
       const getStat = x => {
         if (x.dpd > 0) return 'Overdue';
-        if (x.principalReceived > 0 || x.status === 'CLOSED') return 'Repaid';
+        if (x.status === 'CLOSED' || (x.disbursed > 0 && x.principalReceived >= x.disbursed)) return 'Fully Paid';
+        if (x.principalReceived > 0 || x.totalReceived > 0) return 'Repaying';
         return 'Active';
       };
       return getStat(a).localeCompare(getStat(b));
@@ -1037,7 +1052,11 @@
     }
 
     tbody.innerHTML = itemsToRender.length
-      ? itemsToRender.map((x, i) => `<tr data-loan-id="${esc(x.loanId)}" class="table-loan-row" style="cursor: pointer;" title="Click to inspect this loan below">${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`).join('')
+      ? itemsToRender.map((x, i) => {
+          const isSelected = state.selectedLoanId && x.loanId === state.selectedLoanId;
+          const selectedCls = isSelected ? ' loan-row-selected' : '';
+          return `<tr data-loan-id="${esc(x.loanId)}" class="table-loan-row${selectedCls}" style="cursor: pointer;" title="Click to inspect this loan below">${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`;
+        }).join('')
       : `<tr><td colspan="${visibleCols.length}" style="text-align: center; padding: 24px; color: var(--text-muted);">No matching loan records found.</td></tr>`;
 
     tbody.querySelectorAll('tr[data-loan-id]').forEach(row => {
@@ -1045,6 +1064,9 @@
         const id = row.dataset.loanId;
         if (!id) return;
         state.selectedLoanId = id;
+        tbody.querySelectorAll('tr[data-loan-id]').forEach(r => {
+          r.classList.toggle('loan-row-selected', r.dataset.loanId === id);
+        });
         const dd = $('#loanSelectDropdown');
         if (dd) dd.value = id;
         renderLoanInspector();
@@ -1321,7 +1343,7 @@
     const fillW = Math.min(100, max ? (value / max) * 100 : 0);
     return `
       <div class="meter-row">
-        <span class="meter-label" title="${esc(label)}">${esc(label)}</span>
+        <span class="meter-label">${esc(label)}</span>
         <div class="meter-track">
           <div class="meter-fill ${cls}" style="width: ${fillW}%"></div>
         </div>
@@ -1551,7 +1573,8 @@
 
     // Populate dropdown with loan records
     dropdown.innerHTML = state.loans.map(x => {
-      const statusBadge = x.dpd > 0 ? ' [Overdue]' : (x.principalReceived > 0 || x.status === 'CLOSED' ? ' [Repaid]' : ' [Active]');
+      const isCl = x.status === 'CLOSED' || (x.disbursed > 0 && x.principalReceived >= x.disbursed);
+      const statusBadge = x.dpd > 0 ? ' [Overdue]' : (isCl ? ' [Fully Paid]' : (x.principalReceived > 0 ? ' [Repaying]' : ' [Active]'));
       return `<option value="${esc(x.loanId)}" ${x.loanId === state.selectedLoanId ? 'selected' : ''}>
         ${esc(x.loanId)} — ${esc(x.borrowerName || 'Borrower')} (${fmtMoney(x.disbursed)})${statusBadge}
       </option>`;
@@ -1591,9 +1614,10 @@
     const monthsRemaining = Math.max(0, tenure - estMonthsCompleted);
 
     const isOverdue = dpd > 0;
-    const isRepaid = princRec >= disbursed || loan.status === 'CLOSED';
-    const statusBadgeClass = isOverdue ? 'badge-overdue' : (isRepaid ? 'badge-repaid' : 'badge-active');
-    const statusLabel = isOverdue ? 'Overdue' : (isRepaid ? 'Repaid' : 'Active');
+    const isFullyPaid = loan.status === 'CLOSED' || (disbursed > 0 && princRec >= disbursed);
+    const isRepaying = !isFullyPaid && (princRec > 0 || totalRec > 0);
+    const statusBadgeClass = isOverdue ? 'badge-overdue' : (isFullyPaid ? 'badge-fully-paid' : (isRepaying ? 'badge-repaid' : 'badge-active'));
+    const statusLabel = isOverdue ? 'Overdue' : (isFullyPaid ? 'Fully Paid' : (isRepaying ? 'Repaying' : 'Active'));
 
     // Cards data based on isMonthly toggle
     const cards = isMonthly ? [
@@ -1786,13 +1810,21 @@
 
     function getTooltipText(el) {
       if (!el || el === document.body) return null;
+      let text = null;
       if (el.hasAttribute('data-tooltip') && el.getAttribute('data-tooltip').trim()) {
-        return el.getAttribute('data-tooltip').trim();
-      }
-      if (el.hasAttribute('title') && el.getAttribute('title').trim()) {
-        const text = el.getAttribute('title').trim();
+        text = el.getAttribute('data-tooltip').trim();
+      } else if (el.hasAttribute('title') && el.getAttribute('title').trim()) {
+        text = el.getAttribute('title').trim();
         el.setAttribute('data-tooltip', text);
         el.removeAttribute('title');
+      }
+
+      if (text) {
+        // Redundancy check: never show a tooltip if it just duplicates the visible text
+        const visibleText = (el.innerText || el.textContent || '').trim();
+        if (visibleText && text.trim().toLowerCase() === visibleText.toLowerCase()) {
+          return null;
+        }
         return text;
       }
       return getTooltipText(el.parentElement);
@@ -2382,6 +2414,9 @@
     $('#loanSelectDropdown')?.addEventListener('change', e => {
       state.selectedLoanId = e.target.value;
       renderLoanInspector();
+      $('#fullLoanTbody')?.querySelectorAll('tr[data-loan-id]').forEach(r => {
+        r.classList.toggle('loan-row-selected', r.dataset.loanId === state.selectedLoanId);
+      });
     });
 
     $('#viewModeTenureBtn')?.addEventListener('click', () => {
