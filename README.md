@@ -1,7 +1,7 @@
 # LCD — LenDenClub Lending Dashboard
 
 <p align="center">
-  <strong>A privacy-focused lending analytics dashboard for LenDenClub Manual Lending reports.</strong>
+  <strong>A modern, premium, privacy-focused lending analytics dashboard for LenDenClub Manual Lending reports.</strong>
 </p>
 
 <p align="center">
@@ -10,93 +10,71 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/HTML5-Frontend-E34F26?logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-Styling-1572B6?logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/CSS3-Modern_Design-1572B6?logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/Excel-SheetJS-217346?logo=microsoftexcel&logoColor=white" alt="SheetJS">
-  <img src="https://img.shields.io/badge/Backend-None-111827" alt="No Backend">
+  <img src="https://img.shields.io/badge/Theme-Light%20%2F%20Dark-8B5CF6" alt="Light/Dark Mode">
+  <img src="https://img.shields.io/badge/Privacy-100%25%20Client--Side-10B981" alt="100% Client-Side">
 </p>
 
 ---
 
 ## Overview
 
-**LCD** is a client-side financial dashboard built to analyze **LenDenClub Manual Lending Excel reports**.
+**LCD** is an executive-grade financial dashboard built to analyze **LenDenClub Manual Lending Excel reports**.
 
-Instead of manually inspecting rows inside an Excel workbook, LCD parses the report and converts it into a structured dashboard containing portfolio metrics, repayment analytics, loan-level information, overdue tracking, NPA indicators, charts, filters, and derived insights.
+Instead of manually inspecting rows inside an Excel workbook, LCD parses the report and converts it into a structured, responsive dashboard containing portfolio metrics, repayment analytics, loan-level information, overdue tracking, NPA indicators, interactive charts, and derived smart insights.
 
-The dashboard remains empty until a compatible LenDenClub report is uploaded.
-
-> **Privacy-first:** lending data is processed locally in the browser. This project does not intentionally upload report data to an application backend.
+> **Privacy-first:** lending data is processed 100% locally in your browser. Your financial information is never uploaded to any remote server or backend.
 
 ---
 
 ## Key Features
 
-### Portfolio Dashboard
+### 1. Executive Priority Metrics
+Strong visual emphasis with custom badges, color coding, and informative tooltips for the core portfolio indicators:
+- **Bank Credited** (`Principal Received + Interest Received` credited to your account)
+- **Principal Received** (Capital returned)
+- **Interest Received** (Earnings credited)
+- **Overdue Count** (Loans past due)
+- **NPA Count** (Non-performing assets)
 
-View important lending metrics at a glance:
-
-- **Bank Credited**
-- **Principal Received**
-- **Interest Received**
-- **Total Disbursed**
+### 2. Secondary KPI Metrics
+- **Total Invested Capital**
 - **Principal Outstanding**
-- **Platform Fee**
-- **Overdue Count**
-- **NPA Count**
-- Active and closed loans
-- Paid and pending loans
-- Recovery and outstanding percentages
+- **Platform Fee** (Handled & informational)
+- **Loans Repaid** (Count and percentage)
+- **Active Loans**
+- **Closed Loans**
+- Supplementary metrics: Report P&L, Illustrative Repayments, Weighted Average Rate
 
-### Repayment Analytics
+### 3. Visual Charts & Analytics
+- **Principal Overview**: Donut chart displaying repaid capital share versus outstanding balance.
+- **Income Overview**: Comparative bar chart of Principal Received vs. Interest Received with clean gridlines.
+- **Loan Status**: Donut breakdown of Repaid, Overdue, and NPA distribution.
+- **DPD & Risk Analysis**: Categorized days-past-due meters and risk snapshot cards.
+- **Rate & Score Distribution**: Tiered pricing and LenDenClub borrower credit score distributions.
+- **Repayment Progress**: Loan-by-loan visual progress bars.
 
-Interactive visualizations help understand:
+### 4. Interactive Data Table
+- Search by Loan ID, Order ID, or Borrower Name
+- Filter by Loan Status (Active / Closed), Repayment Status (Paid / Pending), or DPD (On Time / Overdue)
+- Sortable column headers (ascending / descending)
+- CSV export for filtered records
+- Configurable column visibility
 
-- Principal recovered vs outstanding
-- Principal vs interest received
-- Paid vs pending loans
-- Loan status distribution
-- DPD / overdue distribution
-- Interest-rate distribution
-- LenDenClub score distribution
-- Loan-wise repayment progress
-- Available repayment trends
-
-### Loan-Level Analysis
-
-Every supported loan record can be inspected using a detailed table with:
-
-- Search
-- Filters
-- Sorting
-- Configurable columns
-- Loan status
-- DPD
-- Principal received
-- Interest received
-- Platform fee
-- Interest rate
-- Tenure
-- LenDenClub score
-- Closure / NPA information
-
-### Customizable Dashboard
-
-Dashboard sections and table columns can be individually enabled or disabled.
-
-Preferences are stored using browser `localStorage`, allowing the dashboard layout to remain consistent between sessions.
-
-### Data Validation
-
-LCD compares the official **Manual Lending Summary** against calculations derived from individual loan rows.
-
-If the values do not reconcile, the dashboard displays a warning instead of silently presenting inconsistent data.
+### 5. UI/UX & Experience Enhancements
+- **Dark Obsidian Sidebar**: Fixed desktop navigation with smooth anchor scrolling and docked Excel upload card.
+- **Mobile Responsive**: Smooth off-canvas drawer navigation for tablets and smartphones.
+- **Light / Dark Theme**: Built-in theme switcher with instant persistence via `localStorage`.
+- **Demo Mode**: Built-in 36-loan realistic sample portfolio for immediate testing and verification.
+- **Customization Settings Drawer**: Toggle visible sections and table columns to personalize your view.
 
 ---
 
 ## Financial Calculation Logic
 
-One important rule used by this dashboard is:
+A central principle of this dashboard is:
 
 ```text
 Bank Credited = Principal Received + Interest Received
@@ -111,42 +89,33 @@ Interest Received  : ₹1,073.20
 Bank Credited      : ₹12,921.53
 ```
 
-### Platform Fee
+### Platform Fee Handling
 
-The **Platform Fee** reported by LenDenClub is displayed separately for informational purposes.
-
-It is **not deducted again** from Principal Received or Interest Received because those received values are treated as the amounts already credited after the platform's applicable processing.
+The **Platform Fee** reported by LenDenClub is displayed separately for reference. It is **not deducted again** from Principal Received or Interest Received because those received figures represent the net credited amounts.
 
 ---
 
 ## Supported Excel Reports
 
-LCD is designed primarily for **LenDenClub Manual Lending Reports**.
+LCD is designed for **LenDenClub Manual Lending Reports**.
 
-The parser identifies workbooks containing:
+The parser automatically detects workbooks containing:
 
 ```text
 Manual Lending Summary
 ```
 
-and a loan-level table containing fields such as:
-
-```text
-Loan ID
-Disbursed Amount
-Total Amount Received
-Principal Received
-Interest Received
-Loan Status
-DPD
-Interest Rate
-Tenure
-LenDenClub Score
-```
-
-The parser tolerates supported column-order changes and several common header variations.
-
-> A completely different LenDenClub export format may require parser updates.
+and a loan table with standard fields:
+- Loan ID
+- Disbursed Amount
+- Total Amount Received
+- Principal Received
+- Interest Received
+- Loan Status
+- DPD
+- Interest Rate
+- Tenure
+- LenDenClub Score
 
 ---
 
@@ -155,24 +124,21 @@ The parser tolerates supported column-order changes and several common header va
 ```text
 LCD/
 │
-├── index.html
-├── README.md
-├── LICENSE
+├── index.html          # Main HTML structure, layout & semantic templates
+├── README.md           # Documentation
+├── LICENSE             # Open-source license
 ├── .gitignore
 │
 ├── css/
-│   ├── styles.css
-│   └── responsive.css
+│   ├── styles.css      # Design system, color themes, charts & component styling
+│   └── responsive.css  # Mobile off-canvas drawer and breakpoint adjustments
 │
 ├── js/
-│   └── app.js
+│   └── app.js          # Client-side parser, reactive state, demo mode & charts
 │
 └── assets/
-    └── icons/
-        └── *.svg
+    └── icons/          # Optimized SVG icons for navigation, metrics, and actions
 ```
-
-The project intentionally keeps the architecture lightweight and does not require a framework, backend, database, or build pipeline.
 
 ---
 
@@ -182,94 +148,27 @@ The project intentionally keeps the architecture lightweight and does not requir
 
 ```bash
 git clone https://github.com/Bishal-279/LCD.git
-```
-
-> This repository may require GitHub authentication if it is private.
-
-### 2. Open the project
-
-```bash
 cd LCD
 ```
 
-### 3. Run locally
+### 2. Run locally
 
-The simplest method is to open:
+You can directly open `index.html` in any modern browser.
 
-```text
-index.html
-```
-
-directly in a modern browser.
-
-For development, using a local static server is recommended.
-
-With Python:
+Or start a local static server:
 
 ```bash
+# Using Python
 python -m http.server 8080
+
+# Or using Node.js
+npx serve .
 ```
 
-Then open:
-
+Then visit:
 ```text
 http://localhost:8080
 ```
-
-VS Code **Live Server** can also be used.
-
----
-
-## How to Use
-
-1. Open the dashboard.
-2. Select **Choose Excel File**.
-3. Upload a compatible LenDenClub Manual Lending `.xlsx`, `.xls`, or `.xlsm` report.
-4. The report is validated and parsed.
-5. Portfolio metrics and analytics are generated automatically.
-6. Use dashboard settings, filters, and table controls to customize the analysis.
-7. Upload a newer report whenever you want to refresh the dashboard with updated lending data.
-
----
-
-## Excel Processing
-
-LCD uses **SheetJS** to parse Excel workbooks.
-
-SheetJS is currently loaded through a CDN from `index.html`.
-
-Because of this, an internet connection may be required when loading the application unless the SheetJS library is bundled locally in a future version.
-
-The uploaded workbook itself is processed using browser-side JavaScript.
-
----
-
-## Data Flow
-
-```text
-LenDenClub Excel Report
-        │
-        ▼
-Browser File Upload
-        │
-        ▼
-SheetJS Workbook Parser
-        │
-        ▼
-Report Validation
-        │
-        ├── Manual Lending Summary
-        │
-        └── Individual Loan Records
-        │
-        ▼
-Normalization & Calculations
-        │
-        ▼
-Dashboard / Charts / Tables / Insights
-```
-
-No application backend is required.
 
 ---
 
@@ -277,101 +176,47 @@ No application backend is required.
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Application structure |
-| CSS3 | Dashboard design and responsive layout |
-| JavaScript | Parsing, calculations and interactions |
-| SheetJS | Excel workbook processing |
-| SVG | Lightweight interface icons |
-| LocalStorage | Dashboard preferences |
-
----
-
-## Privacy
-
-The project is designed around local browser processing.
-
-Uploaded lending reports are not intentionally transmitted to an application backend.
-
-However, the application currently loads third-party frontend dependencies from a CDN. If this project is used in an environment with stricter privacy, security, or regulatory requirements, dependencies should be self-hosted and the deployment environment should be reviewed accordingly.
+| **HTML5** | Semantic, accessible application structure |
+| **CSS3** | Modern design system, grid, flexbox, custom properties, and dark mode |
+| **JavaScript (ES6+)** | SheetJS parsing, reactive filters, financial calculations & DOM rendering |
+| **SheetJS** | In-browser Excel workbook processing |
+| **SVGs** | Crisp, scalable iconography |
+| **LocalStorage** | Persistence for theme, visible sections, and column preferences |
 
 ---
 
 ## Browser Compatibility
 
-Recommended modern browsers:
-
-- Google Chrome
+- Google Chrome / Chromium
 - Microsoft Edge
 - Mozilla Firefox
-- Safari
-
-JavaScript and File API support must be enabled.
+- Apple Safari
 
 ---
 
 ## Deployment
 
-LCD is a static frontend project and therefore does not require server-side infrastructure.
+LCD is a zero-build, purely static web app. It can be hosted on:
+- **GitHub Pages**
+- **Cloudflare Pages**
+- **Vercel**
+- **Netlify**
 
-It can be deployed using:
-
-- GitHub Pages
-- Cloudflare Pages
-- Netlify
-- Vercel
-- Any static web server
-
-No build command is currently required.
-
-### GitHub Pages
-
-```text
-Repository
-→ Settings
-→ Pages
-→ Deploy from a branch
-→ main
-→ / (root)
-```
-
----
-
-## Roadmap
-
-Possible future improvements:
-
-- Local SheetJS bundling for fully self-contained deployment
-- Multi-report historical comparison
-- Monthly repayment history
-- Portfolio performance timeline
-- Improved export options
-- Additional risk analytics
-- Advanced report-format compatibility
-- Optional dark mode
-- Progressive Web App support
-
----
-
-## Disclaimer
-
-This project is an independent personal analytics tool.
-
-It is **not affiliated with, endorsed by, sponsored by, or officially connected with LenDenClub or Innofin Solutions Private Limited**.
-
-All financial values displayed by the dashboard depend on the information contained in the uploaded report and the interpretation implemented by the application.
-
-This software should not be treated as financial, investment, tax, or legal advice.
+### Deploy to GitHub Pages:
+1. Go to repository **Settings** &gt; **Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Set branch to `main` and folder to `/(root)`.
+4. Click **Save**.
 
 ---
 
 ## Author
 
-**Bishal Das**
-
+**Bishal Das**  
 GitHub: [@Bishal-279](https://github.com/Bishal-279)
 
 ---
 
 ## License
 
-This project is distributed under the terms specified in the [`LICENSE`](LICENSE) file.
+This project is licensed under the terms specified in the [`LICENSE`](LICENSE) file.

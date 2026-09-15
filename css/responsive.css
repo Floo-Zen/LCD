@@ -1,4 +1,274 @@
-@media(max-width:1250px){.priority-grid{grid-template-columns:repeat(3,1fr)}.kpi-grid{grid-template-columns:repeat(3,1fr)}.insights{grid-template-columns:1fr 1fr}.upload-layout{gap:36px}}
-@media(max-width:980px){.main{padding:24px 20px 34px}.upload-layout{grid-template-columns:1fr;gap:24px;max-width:760px}.upload-copy{text-align:center;padding-top:8px}.upload-copy h1{margin-inline:auto}.upload-copy>p{margin-inline:auto}.feature-row{justify-content:center}.upload-card{max-width:620px;width:100%;margin-inline:auto}.three-col{grid-template-columns:1fr 1fr}.raw-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.topbar{height:64px;padding:0 14px}.brand-copy small{display:none}.brand-mark{width:34px;height:34px}.main{padding:18px 12px 30px}.desktop-label,.file-chip{display:none!important}.toolbar{gap:6px}.btn{padding:8px 10px;min-height:37px}.btn span:not(.desktop-label){display:none}.priority-grid{grid-template-columns:1fr 1fr}.kpi-grid{grid-template-columns:1fr 1fr}.two-col,.three-col,.insights{grid-template-columns:1fr}.report-head{flex-direction:column}.health-pills{justify-content:flex-start}.report-title h1{font-size:27px}.donut-wrap{gap:16px}.donut{width:145px;height:145px}.priority-value{font-size:23px}.table-tools{align-items:stretch}.search{min-width:100%;flex-basis:100%}.select{flex:1;min-width:0}.section{margin:22px 0 28px}}
-@media(max-width:500px){.priority-grid,.kpi-grid,.raw-grid{grid-template-columns:1fr}.upload-card{padding:18px}.upload-copy h1{font-size:38px}.dropzone{padding:28px 14px}.donut-wrap{flex-direction:column;height:auto;padding:10px 0}.chart-card{min-height:unset}.meter-row{grid-template-columns:82px 1fr 62px}.table-foot{gap:10px;flex-direction:column}.feature-row{gap:9px 14px}.priority-metric{min-height:135px}}
+/* ==========================================================================
+   Responsive & Adaptive Media Queries
+   ========================================================================== */
+
+/* Large Laptops / Screens under 1400px */
+@media (max-width: 1360px) {
+  .priority-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .secondary-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .charts-triad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts-triad-grid > article:nth-child(3) {
+    grid-column: span 2;
+  }
+}
+
+/* Tablets / Medium Screens under 1080px */
+@media (max-width: 1080px) {
+  .charts-triad-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-triad-grid > article:nth-child(3) {
+    grid-column: span 1;
+  }
+
+  .two-column-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .raw-data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile & Small Tablets under 920px (Off-canvas sidebar) */
+@media (max-width: 920px) {
+  :root {
+    --sidebar-w: 280px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s var(--ease);
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.25);
+    z-index: 80;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-close-btn {
+    display: block;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 75;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease);
+  }
+
+  .sidebar-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .topbar {
+    height: 68px;
+    padding: 0 18px;
+  }
+
+  .page-title {
+    font-size: 18px;
+  }
+
+  .page-subtitle {
+    display: none;
+  }
+
+  .main-body {
+    padding: 18px 16px 40px;
+  }
+
+  .priority-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .secondary-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Smartphones under 640px */
+@media (max-width: 640px) {
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .date-chip {
+    padding: 4px 8px;
+  }
+
+  .date-chip-content {
+    display: none;
+  }
+
+  .user-pill .user-label {
+    display: none;
+  }
+
+  .user-pill .dropdown-arrow {
+    display: none;
+  }
+
+  .user-pill {
+    padding: 4px;
+  }
+
+  .print-action-btn {
+    display: none;
+  }
+
+  .status-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .banner-right {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .banner-file-details {
+    text-align: left;
+  }
+
+  .priority-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .secondary-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .supplementary-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .raw-data-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donut-chart-container {
+    flex-direction: column;
+  }
+
+  .donut-legend-list {
+    width: 100%;
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .custom-select, .btn-export-csv {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table-footer {
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .meter-row {
+    grid-template-columns: 85px 1fr 65px;
+    font-size: 10.5px;
+  }
+}
+
+/* Print Optimization */
+@media print {
+  .sidebar,
+  .topbar,
+  .table-toolbar,
+  .table-footer,
+  .settings-drawer,
+  .drawer-overlay,
+  .modal-overlay,
+  .sidebar-backdrop,
+  .btn-upload-cta,
+  .welcome-section {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .app-layout {
+    display: block !important;
+  }
+
+  .main-wrapper {
+    margin: 0 !important;
+  }
+
+  .main-body {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .card, .priority-card, .secondary-card {
+    box-shadow: none !important;
+    border: 1px solid #cccccc !important;
+    break-inside: avoid;
+  }
+
+  .priority-kpi-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+
+  .secondary-kpi-grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  .data-table {
+    font-size: 8.5px !important;
+  }
+}
