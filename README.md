@@ -15,7 +15,7 @@
   <p align="center">
     <a href="https://github.com/Bishal-279/LCD/stargazers"><img src="https://img.shields.io/github/stars/Bishal-279/LCD?style=for-the-badge&color=2563EB&logo=star&logoColor=white" alt="Stars"></a>
     <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
-    <img src="https://img.shields.io/badge/Version-2.1.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.1.0">
+    <img src="https://img.shields.io/badge/Version-2.1.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.1.1">
     <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
     <a href="https://lcd.bishalpersonal279.workers.dev"><img src="https://img.shields.io/badge/Live%20Deploy-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
@@ -292,7 +292,11 @@ Because LCD has zero backend dependencies, it can also run on any static host:
 
 ## 📜 Version Changelog
 
-### v2.1.0 (Current Release)
+### v2.1.1 (Current Release)
+- **Upload Bugfix**: Resolved `renderRecentLoans is not defined` runtime exception when parsing manual lending workbooks.
+- **Multi-Workbook Verification**: Tested and verified against real multi-sheet LenDenClub manual lending statements (`MANUAL_LENDING_REPORT_*.xlsx`).
+
+### v2.1.0
 - **Unified Main Dashboard**: Consolidated all A–Z sections into a single continuous dashboard with smooth-scroll section jumping.
 - **Date Format Standardization**: Enforced strict `DD/MMM/YYYY` (e.g. `14/Sep/2026`) formatting across all chips, cards, tables, and reports.
 - **10 / 20 / 50 Rows Pagination**: Added row controls for All Loans Table, Overdue Accounts Table, and Loan Progress List.

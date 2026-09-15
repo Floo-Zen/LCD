@@ -477,7 +477,6 @@
     renderPrincipalOverview();
     renderIncomeOverview();
     renderLoanStatusOverview();
-    renderRecentLoans();
     renderPortfolioView();
     renderAnalyticsView();
     renderRepaymentsView();
