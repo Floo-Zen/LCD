@@ -236,6 +236,27 @@
     font-size: 10.5px;
   }
 
+  .progress-meter-list .meter-row {
+    grid-template-columns: 105px 1fr 140px;
+    gap: 10px;
+  }
+
+  .progress-meter-list .meter-value {
+    width: 140px;
+    gap: 8px;
+  }
+
+  .progress-meter-list .meter-pct-badge {
+    width: 52px;
+    min-width: 52px;
+    font-size: 10.5px;
+  }
+
+  .progress-meter-list .meter-amount {
+    font-size: 11px;
+    min-width: 70px;
+  }
+
   .upload-hero-card {
     padding: 32px 18px;
   }
@@ -407,6 +428,27 @@
     grid-template-columns: 75px 1fr 60px;
     font-size: 10px;
     gap: 8px;
+  }
+
+  .progress-meter-list .meter-row {
+    grid-template-columns: 85px 1fr 130px;
+    gap: 8px;
+  }
+
+  .progress-meter-list .meter-value {
+    width: 130px;
+    gap: 6px;
+  }
+
+  .progress-meter-list .meter-pct-badge {
+    width: 48px;
+    min-width: 48px;
+    font-size: 10px;
+  }
+
+  .progress-meter-list .meter-amount {
+    font-size: 10px;
+    min-width: 65px;
   }
 
   .risk-stats-grid {

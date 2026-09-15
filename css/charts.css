@@ -384,8 +384,17 @@
 }
 
 .progress-meter-list .meter-row {
-  grid-template-columns: 130px 1fr auto;
-  gap: 14px;
+  grid-template-columns: 130px 1fr 165px;
+  gap: 16px;
+  align-items: center;
+}
+
+.progress-meter-list .meter-value {
+  width: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 /* Distinct Financial Styling for % vs ₹ in Progress Meters */
@@ -393,7 +402,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 7px;
+  width: 58px;
+  min-width: 58px;
+  padding: 2px 0;
+  box-sizing: border-box;
   border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 700;
@@ -432,6 +444,9 @@
   letter-spacing: -0.01em;
   font-family: var(--font-sans);
   white-space: nowrap;
+  text-align: right;
+  flex: 1;
+  min-width: 82px;
 }
 
 body.theme-dark .meter-pct-badge.pct-complete {
