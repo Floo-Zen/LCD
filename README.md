@@ -17,30 +17,35 @@
     <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
     <img src="https://img.shields.io/badge/Version-2.1.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.1.0">
     <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
+    <a href="https://lcd.bishalpersonal279.workers.dev"><img src="https://img.shields.io/badge/Live%20Deploy-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
     <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-0B1526?style=for-the-badge&logo=html5&logoColor=white" alt="Zero Backend">
     <img src="https://img.shields.io/badge/Theme-Light%20%26%20Dark-8B5CF6?style=for-the-badge&logo=sublimetext&logoColor=white" alt="Theme">
   </p>
 
   <p align="center">
-    <a href="#-preview">Preview</a> •
     <a href="#-key-features">Key Features</a> •
     <a href="#-financial-calculation-engine">Financial Engine</a> •
     <a href="#-unified-dashboard-architecture">Architecture</a> •
     <a href="#-data-pipeline--workflow">Data Pipeline</a> •
     <a href="#-getting-started">Getting Started</a> •
     <a href="#-security--privacy-guarantee">Security</a> •
+    <a href="#-version-changelog">Changelog</a> •
     <a href="#-author">Author</a>
   </p>
 
   <br>
 
-  <div id="-preview">
-    <a href="https://github.com/Bishal-279/LCD">
-      <img src="assets/preview.jpg" alt="LenDenClub Lending Dashboard Interface Preview" width="94%" style="border-radius: 14px; box-shadow: 0 20px 50px rgba(11, 21, 38, 0.25); border: 1px solid rgba(226, 232, 240, 0.8);">
-    </a>
-    <p><em>Executive Overview: Unified Main Dashboard, 5 Priority KPIs, Donut Capital Recovery, Comparative Income Bars &amp; Paginated Data Tables.</em></p>
-  </div>
+  ```text
+  ┌──────────────────────────────────────────────────────────────────────────────────┐
+  │  LENDENCLUB LENDING DASHBOARD v2.1.0 — EXECUTIVE FINANCIAL WORKSTATION          │
+  ├──────────────────────────────────────────────────────────────────────────────────┤
+  │  • Bank Credited (Principal + Interest)       • 10 / 20 / 50 Row Pagination      │
+  │  • 100% Client-Side Air-Gapped Privacy        • Standardized DD/MMM/YYYY Dates   │
+  │  • Automated Double-Entry Reconciliation      • Full 100+ Borrower Record Print  │
+  │  • Multi-Dataset CSV & PDF Exports            • Edge Hosted on Cloudflare        │
+  └──────────────────────────────────────────────────────────────────────────────────┘
+  ```
 
 </div>
 
@@ -258,7 +263,6 @@ LCD/
 │   └── app.js            # SheetJS parser, financial calculations, SPA router & rendering
 │
 └── assets/
-    ├── preview.jpg       # Dashboard preview screenshot
     └── icons/            # 33+ optimized scalable vector graphics (SVG)
 ```
 
@@ -274,18 +278,15 @@ LCD/
 
 ## 🌐 Deployment
 
-Deploy instantly with zero build configuration to any static web hosting service:
+### ⚡ Cloudflare Workers (Primary Live Environment)
+The dashboard is continuously deployed at the edge via Cloudflare Workers:
+- **Live URL**: [https://lcd.bishalpersonal279.workers.dev](https://lcd.bishalpersonal279.workers.dev)
+- **Deployment**: Automatic continuous delivery synced with the `main` branch.
 
-### GitHub Pages (Recommended)
-1. Go to repository **Settings** > **Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose branch `main` and folder `/(root)`.
-4. Click **Save** — live URL generated automatically.
-
-### Also compatible with:
-- **Cloudflare Pages**: Connect repo, set output directory to `/`.
-- **Vercel**: Import repository as a static site.
-- **Netlify**: Drag-and-drop the directory or link the Git repo.
+### Static Host Compatibility:
+Because LCD has zero backend dependencies, it can also run on any static host:
+- **GitHub Pages**: Deploy from `main` branch `/(root)`.
+- **Vercel / Netlify / Cloudflare Pages**: Connect Git repository with zero build configuration needed.
 
 ---
 
