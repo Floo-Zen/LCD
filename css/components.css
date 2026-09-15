@@ -587,6 +587,10 @@
   gap: 3px;
 }
 
+.modal-dossier-item-full {
+  grid-column: 1 / -1;
+}
+
 .modal-dossier-label {
   font-size: 11px;
   font-weight: 600;
@@ -598,6 +602,13 @@
   font-weight: 650;
   color: var(--text-main);
   word-break: break-word;
+}
+
+.modal-file-name {
+  word-break: break-all;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .modal-footer {

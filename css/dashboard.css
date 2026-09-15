@@ -144,7 +144,7 @@ body.theme-dark .banner-pill-value {
 }
 
 .filename-truncated {
-  max-width: 180px;
+  max-width: clamp(200px, 30vw, 360px);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -1929,9 +1929,9 @@
           <span>Workbook Specifications &amp; Privacy Audit</span>
         </div>
         <div class="modal-dossier-grid">
-          <div class="modal-dossier-item">
+          <div class="modal-dossier-item modal-dossier-item-full">
             <span class="modal-dossier-label">Source File Name</span>
-            <span class="modal-dossier-value filename-truncated" title="${esc(state.fileName)}">${esc(state.fileName)}</span>
+            <span class="modal-dossier-value modal-file-name" title="${esc(state.fileName)}" style="word-break: break-all; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text-main); user-select: all;">${esc(state.fileName)}</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Primary Sheet Tab</span>
