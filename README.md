@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.6.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.6.1">
+    <img src="https://img.shields.io/badge/Version-2.6.2-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.6.2">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -369,7 +369,14 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.6.1 (Current Release — Typography Overhaul, Alignment Perfection & Dark Theme Preservation)
+### v2.6.2 (Current Release — Buttery Smooth Loading Animation)
+- **Ultra-Smooth Progress Bar & Percentage Counter Animation**:
+  - Upgraded CSS transition on `.processing-bar-fill` from `0.4s` to `1s` with a refined `cubic-bezier(0.25, 0.46, 0.45, 0.94)` ease-out curve for visually fluid, non-jerky bar width progression across all 4 processing steps (0% → 25% → 55% → 85% → 100%).
+  - Implemented `requestAnimationFrame`-driven percentage counter interpolation that smoothly counts up between discrete step targets (e.g., 0 → 25 → 55 → 85 → 100) using a cubic ease-out function (`1 - (1 - t)³`), synchronized with the CSS bar transition at 900ms duration.
+  - Both the visual bar fill and the numeric percentage text now animate in perfect lockstep — no more abrupt jumps between steps.
+  - Added graceful Node.js fallback (`typeof requestAnimationFrame` guard) ensuring all automated test suites continue to pass in non-browser environments.
+
+### v2.6.1 (Typography Overhaul, Alignment Perfection & Dark Theme Preservation)
 - **Monospace Font Elimination & High-Precision Financial Typography**:
   - Completely purged terminal-style monospace fonts (`Roboto Mono` and `Red Hat Mono`) from the entire workstation.
   - Standardized on institutional, executive-grade **Inter** and **Plus Jakarta Sans** with tabular numbers (`font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1;`) across all loan references, order IDs, disbursement dates, credit scores, balances, tables, modals, and inspector cards.

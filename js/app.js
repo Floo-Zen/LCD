@@ -1965,6 +1965,10 @@
     updateProcessingProgress(title, desc, step, pct);
   }
 
+  // Track animated percentage counter state
+  let _pctAnimFrame = null;
+  let _pctCurrentValue = 0;
+
   function updateProcessingProgress(title, desc, step, pct) {
     const titleEl = $('#processingTitle');
     const descEl = $('#processingDesc');
@@ -1974,13 +1978,49 @@
     if (titleEl && title) titleEl.textContent = title;
     if (descEl && desc) descEl.textContent = desc;
     if (stepEl && step) stepEl.textContent = step;
-    if (pctEl && pct != null) pctEl.textContent = `${pct}%`;
     if (barEl && pct != null) barEl.style.width = `${pct}%`;
+    if (pctEl && pct != null) {
+      // Animate the percentage number smoothly from current to target
+      if (_pctAnimFrame && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(_pctAnimFrame);
+      const from = _pctCurrentValue;
+      const to = pct;
+      if (from === to) {
+        pctEl.textContent = `${to}%`;
+        return;
+      }
+      // Graceful fallback for non-browser environments (Node.js tests)
+      if (typeof requestAnimationFrame === 'undefined') {
+        pctEl.textContent = `${to}%`;
+        _pctCurrentValue = to;
+        return;
+      }
+      const duration = 900; // ms — slightly less than CSS transition (1s) for natural feel
+      const startTime = performance.now();
+      function animatePct(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Smooth ease-out curve matching the CSS bezier
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(from + (to - from) * eased);
+        pctEl.textContent = `${current}%`;
+        if (progress < 1) {
+          _pctAnimFrame = requestAnimationFrame(animatePct);
+        } else {
+          _pctCurrentValue = to;
+          _pctAnimFrame = null;
+        }
+      }
+      _pctAnimFrame = requestAnimationFrame(animatePct);
+    }
   }
 
   function hideProcessingProgress() {
     const overlay = $('#processingOverlay');
     if (overlay) overlay.classList.add('hidden');
+    // Reset counter state for next use
+    if (_pctAnimFrame && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(_pctAnimFrame);
+    _pctAnimFrame = null;
+    _pctCurrentValue = 0;
   }
 
   // Load Report Workflow with Strict Security Checks & Visual Processing

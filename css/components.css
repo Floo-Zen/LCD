@@ -449,7 +449,7 @@
   width: 0%;
   background: linear-gradient(90deg, #2563eb, #38bdf8);
   border-radius: 999px;
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .processing-meta {
