@@ -369,12 +369,16 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.6.2 (Current Release — Buttery Smooth Loading Animation)
+### v2.6.2 (Current Release — Buttery Smooth Loading Animation & Search UX)
 - **Ultra-Smooth Progress Bar & Percentage Counter Animation**:
   - Upgraded CSS transition on `.processing-bar-fill` from `0.4s` to `1s` with a refined `cubic-bezier(0.25, 0.46, 0.45, 0.94)` ease-out curve for visually fluid, non-jerky bar width progression across all 4 processing steps (0% → 25% → 55% → 85% → 100%).
   - Implemented `requestAnimationFrame`-driven percentage counter interpolation that smoothly counts up between discrete step targets (e.g., 0 → 25 → 55 → 85 → 100) using a cubic ease-out function (`1 - (1 - t)³`), synchronized with the CSS bar transition at 900ms duration.
   - Both the visual bar fill and the numeric percentage text now animate in perfect lockstep — no more abrupt jumps between steps.
   - Added graceful Node.js fallback (`typeof requestAnimationFrame` guard) ensuring all automated test suites continue to pass in non-browser environments.
+- **Search Clear (✕) Button in All Loan Records**:
+  - Added an inline clear/cross button inside the loan search bar that appears only when the search field has text.
+  - Click to instantly clear the search query, re-apply filters, and return focus to the input for seamless continued use.
+  - Styled with smooth hover effects in both light and dark themes — circular hover highlight with proper contrast.
 
 ### v2.6.1 (Typography Overhaul, Alignment Perfection & Dark Theme Preservation)
 - **Monospace Font Elimination & High-Precision Financial Typography**:

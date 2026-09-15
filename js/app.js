@@ -2489,7 +2489,17 @@
     });
 
     // 6. Table Filters & Search
-    $('#loanSearch')?.addEventListener('input', applyFilters);
+    const loanSearchEl = $('#loanSearch');
+    const searchClearBtn = $('#searchClearBtn');
+    loanSearchEl?.addEventListener('input', () => {
+      applyFilters();
+      if (searchClearBtn) searchClearBtn.classList.toggle('hidden', !loanSearchEl.value.trim());
+    });
+    searchClearBtn?.addEventListener('click', () => {
+      if (loanSearchEl) { loanSearchEl.value = ''; loanSearchEl.focus(); }
+      searchClearBtn.classList.add('hidden');
+      applyFilters();
+    });
     ['#statusFilter', '#paymentFilter', '#dpdFilter'].forEach(id => {
       $(id)?.addEventListener('change', applyFilters);
     });
