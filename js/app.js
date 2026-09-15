@@ -1725,17 +1725,17 @@
         <div class="inspector-panel">
           <div class="inspector-panel-title">
             <span>Contract &amp; Account Identity</span>
-            <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">Ref: ${esc(loan.orderId || 'Direct')}</span>
+            <span style="font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums;">Ref: ${esc(loan.orderId || 'Direct')}</span>
           </div>
 
           <div class="dossier-items-list" style="margin-top: 4px;">
             <div class="dossier-item" data-tooltip="Unique loan identifier registered on LenDenClub">
               <span class="dossier-item-label">Loan Reference</span>
-              <span class="dossier-item-val" style="font-family: var(--font-mono); font-size: 12px;">${esc(loan.loanId)}</span>
+              <span class="dossier-item-val" style="font-size: 13px;">${esc(loan.loanId)}</span>
             </div>
             <div class="dossier-item" data-tooltip="Original lending purchase order identifier">
               <span class="dossier-item-label">Order Reference</span>
-              <span class="dossier-item-val" style="font-family: var(--font-mono); font-size: 12px;">${esc(loan.orderId || 'N/A')}</span>
+              <span class="dossier-item-val" style="font-size: 13px;">${esc(loan.orderId || 'N/A')}</span>
             </div>
             <div class="dossier-item" data-tooltip="Date when loan capital was transferred to borrower">
               <span class="dossier-item-label">Disbursed Date</span>
@@ -1871,7 +1871,7 @@
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">User / Investor ID</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono);">${esc(r.lender.userId || 'N/A')}</span>
+            <span class="modal-dossier-value">${esc(r.lender.userId || 'N/A')}</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Registered Email</span>
@@ -1879,11 +1879,11 @@
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Registered Mobile</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono);">${esc(r.lender.mobile || 'N/A')}</span>
+            <span class="modal-dossier-value">${esc(r.lender.mobile || 'N/A')}</span>
           </div>
           <div class="modal-dossier-item" style="grid-column: 1 / -1;">
             <span class="modal-dossier-label">Statement Coverage Period</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--principal-blue-badge);">${esc(dateText(r.from))} → ${esc(dateText(r.to))}</span>
+            <span class="modal-dossier-value" style="color: var(--principal-blue-badge);">${esc(dateText(r.from))} → ${esc(dateText(r.to))}</span>
           </div>
         </div>
       </div>
@@ -1897,27 +1897,27 @@
         <div class="modal-dossier-grid">
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Total Amount Lended (Disbursed)</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono); font-weight: 700;">${fmtMoney(r.summary.disbursed)}</span>
+            <span class="modal-dossier-value" style="font-weight: 700;">${fmtMoney(r.summary.disbursed)}</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Total Borrowers Count</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono);">${uniqueBorrowers} Borrowers (${state.loans.length} Loans)</span>
+            <span class="modal-dossier-value">${uniqueBorrowers} Borrowers (${state.loans.length} Loans)</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Principal Recovered</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--bank-green-badge);">${fmtMoney(r.summary.principalReceived)}</span>
+            <span class="modal-dossier-value" style="color: var(--bank-green-badge);">${fmtMoney(r.summary.principalReceived)}</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Interest Received</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--interest-purple-badge);">${fmtMoney(r.summary.interestReceived)}</span>
+            <span class="modal-dossier-value" style="color: var(--interest-purple-badge);">${fmtMoney(r.summary.interestReceived)}</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Active Outstanding Capital</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: ${r.summary.outstanding > 0 ? 'var(--overdue-orange-badge)' : 'var(--text-main)'};">${fmtMoney(r.summary.outstanding)}</span>
+            <span class="modal-dossier-value" style="color: ${r.summary.outstanding > 0 ? 'var(--overdue-orange-badge)' : 'var(--text-main)'};">${fmtMoney(r.summary.outstanding)}</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Capital Recovery Rate</span>
-            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--bank-green-badge);">${pct(d.recovery)}</span>
+            <span class="modal-dossier-value" style="color: var(--bank-green-badge);">${pct(d.recovery)}</span>
           </div>
         </div>
       </div>
@@ -1931,7 +1931,7 @@
         <div class="modal-dossier-grid">
           <div class="modal-dossier-item modal-dossier-item-full">
             <span class="modal-dossier-label">Source File Name</span>
-            <span class="modal-dossier-value modal-file-name" title="${esc(state.fileName)}" style="word-break: break-all; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text-main); user-select: all;">${esc(state.fileName)}</span>
+            <span class="modal-dossier-value modal-file-name" title="${esc(state.fileName)}" style="word-break: break-all; font-size: 13px; font-weight: 700; color: var(--text-main); user-select: all;">${esc(state.fileName)}</span>
           </div>
           <div class="modal-dossier-item">
             <span class="modal-dossier-label">Primary Sheet Tab</span>

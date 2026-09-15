@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.6.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.6.0">
+    <img src="https://img.shields.io/badge/Version-2.6.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.6.1">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -38,7 +38,7 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.6.0 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.6.1 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
   │  • Modular Component CSS Architecture         • 10 / 20 / 50 Row Pagination      │
   │  • Compact Interactive Demo Card              • Deep Mobile (<380px) & Touch     │
@@ -369,7 +369,32 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.6.0 (Current Release — Modularization, Mobile & Universal Architecture)
+### v2.6.1 (Current Release — Typography Overhaul, Alignment Perfection & Dark Theme Preservation)
+- **Monospace Font Elimination & High-Precision Financial Typography**:
+  - Completely purged terminal-style monospace fonts (`Roboto Mono` and `Red Hat Mono`) from the entire workstation.
+  - Standardized on institutional, executive-grade **Inter** and **Plus Jakarta Sans** with tabular numbers (`font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1;`) across all loan references, order IDs, disbursement dates, credit scores, balances, tables, modals, and inspector cards.
+  - Guaranteed clean, rounded, open `0` digits without center dots or code-slashes across all screens.
+- **Loan Progress Meter Grid Alignment & Precision Lengths**:
+  - Eliminated uneven progress bar track lengths across borrower rows. Enforced a fixed 165px 3rd column in the grid layout (`grid-template-columns: 130px 1fr 165px;`) so every single progress track begins and ends at identical pixel coordinates.
+  - Standardized `.meter-pct-badge` to a uniform 58px centered pill badge across all states (`100.0%`, `25.0%`, `0.0%`) and right-aligned `.meter-amount` (`flex: 1; text-align: right;`) for accounting-grade vertical alignment.
+  - Added responsive grid rules for tablet (`140px` column) and mobile (`130px` column).
+- **Full Source File Name Display in File Details Modal**:
+  - Removed restrictive `.filename-truncated` class (`max-width: 180px; text-overflow: ellipsis;`) from the file specifications and privacy audit modal.
+  - Configured full-width row layout (`grid-column: 1 / -1;`) with `word-break: break-all;` and `user-select: all;`. Entire 50+ character file names (e.g. `MANUAL_LENDING_REPORT_M8GFXIXM7Z_17894266799506.xlsx`) are now 100% visible and selectable without truncation.
+  - Enhanced dashboard banner file pill responsiveness with `max-width: clamp(200px, 30vw, 360px)`.
+- **Permanent Excel SVG Brand Color Integrity in Dark Theme**:
+  - Removed `.header-upload-icon img` from dark-theme inversion rules and added universal `filter: none !important; opacity: 1 !important;` overrides alongside `class="no-invert"` on all Excel icons.
+  - Microsoft Excel brand green (`#217346`) and white (`#FFFFFF`) are strictly preserved across both light and dark themes in all dropzones, hero cards, and header actions.
+- **Human-Centric Information Architecture & Category Repositioning**:
+  - Consolidated disconnected Repayment Health metrics directly into Category 2 (**Capital Recovery & Repayment Health**) alongside the full-width horizontal anchor card, performance triad, and borrower repayment tracker.
+  - Positioned the Loan Deep-Dive Inspector directly underneath the All Loan Records Table for immediate, fluid row drill-downs.
+- **Loading Screen 0% Initialization & Logo Stroke Removal**:
+  - Enforced strict 0% starting point for report parsing with smooth 4-step progress animation to 100% over ~4 seconds.
+  - Removed dark navy/black background container from loading screen logo, eliminating the perimeter stroke on the white loading card.
+- **Footer Privacy Divider Relocation**:
+  - Removed top border from footer and placed a dedicated `.footer-divider` directly below the "100% Client-Side Air-Gapped Financial Privacy" badge to cleanly separate the guarantee from brand metadata.
+
+### v2.6.0 (Modularization, Mobile & Universal Architecture)
 - **Modular Component CSS Architecture**: Divided the 3,042-line monolithic stylesheet into 8 clean, focused stylesheets (`variables.css`, `layout.css`, `upload.css`, `dashboard.css`, `charts.css`, `tables.css`, `components.css`, `theme.css`) plus `responsive.css` for effortless editing and analysis.
 - **Vertical Centered Demo Card Placement**: Refactored the upload hero container to a dedicated column flex layout (`flex-direction: column; align-items: center;`), guaranteeing that the sample demo card is positioned cleanly directly *underneath* the drag-and-drop box across all viewports (desktop, laptop, tablet, and mobile) rather than side-by-side.
 - **Ultra-Compact Demo Card Design**: Redesigned the demo file card into an elegant, space-efficient component with concise loan counts, portfolio metrics, `.xlsx` badge, and compact action buttons.
