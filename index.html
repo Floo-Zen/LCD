@@ -10,7 +10,7 @@
   <meta name="description" content="LenDen Club App's Manual Lending Document Analytic Dashboard by Ekatraya Technologies. 100% private, client-side P2P portfolio analysis.">
   <meta name="author" content="Ekatraya Technologies (https://ekatraya.com)">
   <title>LenDen Club Analytic Dashboard — Ekatraya Technologies</title>
-  <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
   <!-- Typography: Plus Jakarta Sans for UI, JetBrains Mono for numerals -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,29 +30,7 @@
         <div class="topbar-left">
           <a href="#" class="brand-link" id="brandLogoBtn" title="Reset &amp; Refresh Dashboard">
             <div class="brand-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-                <defs>
-                  <linearGradient id="hdrBg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#0F172A"/>
-                    <stop offset="1" stop-color="#020617"/>
-                  </linearGradient>
-                  <linearGradient id="hdrBulb" x1="20" y1="5" x2="20" y2="23" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#76C437"/>
-                    <stop offset="1" stop-color="#5EAA28"/>
-                  </linearGradient>
-                  <linearGradient id="hdrHand" x1="10" y1="18" x2="32" y2="30" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#0096E6"/>
-                    <stop offset="1" stop-color="#0072B5"/>
-                  </linearGradient>
-                </defs>
-                <rect width="40" height="40" rx="10" fill="url(#hdrBg)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-                <path d="M20 5 C16 5 13 8.2 13 12 C13 15 14.8 17 16.2 19.2 C17 20.3 17.5 21.6 17.7 23 C18.5 23.4 21.5 23.4 22.3 23 C22.5 21.6 23 20.3 23.8 19.2 C25.2 17 27 15 27 12 C27 8.2 24 5 20 5 Z" fill="url(#hdrBulb)"/>
-                <path d="M20 8.5 C18.2 8.5 16.8 9.9 16.8 11.8 C16.8 13.4 17.7 14.7 18.6 16 C19.2 16.9 19.7 18 19.8 19.2 C20.2 19.2 20.2 19.2 20.2 19.2 C20.3 18 20.8 16.9 21.4 16 C22.3 14.7 23.2 13.4 23.2 11.8 C23.2 9.9 21.8 8.5 20 8.5 Z" fill="#FFFFFF"/>
-                <circle cx="20" cy="12" r="1.6" fill="url(#hdrBulb)"/>
-                <path d="M9 21.5 C9 19.8 11 18.8 13 19.8 L16.8 21.4 C18.2 22 19.8 22.3 21.3 22.3 L27 20.7 C28.2 20.4 29.4 21.2 29.8 22.4 C30.2 23.6 29.4 24.8 28.2 25.2 L23.5 26.8 C21.5 27.5 19 27.3 17.2 26.4 L13.8 24.8 C13 24.4 12 24.8 11.8 25.6 C11.6 26.4 12.2 27.2 13 27.4 L18.5 28.8 C20.2 29.2 21.8 29 23.4 28.5 L29.5 26.3 C31.2 25.7 32.8 26.8 32.5 28.5 C32.3 30 30.8 31 29.2 31.6 L22.8 33.4 C20.3 34.2 17.6 33.9 15.3 32.7 L11.2 30.3 C9.4 29.2 8.5 27.2 8.7 25 L9 21.5 Z" fill="url(#hdrHand)"/>
-                <circle cx="31.5" cy="31.5" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
-                <path d="M29 33.5 V31.5 M31.5 33.5 V29 M34 33.5 V30.5" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
-              </svg>
+              <img src="assets/logo/logo.svg" alt="LenDen Club Logo" width="38" height="38" class="brand-logo-img">
             </div>
             <div class="brand-info">
               <span class="brand-title">LenDen Club</span>
@@ -225,28 +203,37 @@
                 </svg>
               </div>
               <div class="banner-text">
-                <h3 class="banner-title">Report Loaded Successfully!</h3>
-                <p class="banner-desc">LenDenClub report has been processed. All metrics are reconciled below.</p>
+                <div class="banner-title-row">
+                  <h3 class="banner-title">Report Loaded Successfully!</h3>
+                  <span class="banner-verified-tag">100% Reconciled</span>
+                </div>
+                <p class="banner-desc">Official LenDenClub manual lending workbook processed and verified locally.</p>
               </div>
             </div>
-            <div class="banner-right">
-              <!-- Report Coverage Period (Moved from topbar to page start) -->
-              <div class="date-chip" id="dateChip" title="Report Coverage Period">
-                <div class="date-chip-icon">
-                  <img src="assets/icons/calendar.svg" alt="">
-                </div>
-                <div class="date-chip-content">
-                  <span class="date-chip-title" id="dateChipDate">—</span>
-                  <span class="date-chip-sub" id="dateChipStatus">Report Coverage Period</span>
+
+            <div class="banner-meta-cluster">
+              <!-- Coverage Period Pill -->
+              <div class="banner-pill banner-date-pill" id="dateChip" data-tooltip="Report Coverage Period (Disbursed to Closure Range)">
+                <img src="assets/icons/calendar.svg" alt="" class="banner-pill-icon">
+                <div class="banner-pill-content">
+                  <span class="banner-pill-label">Coverage Period</span>
+                  <span class="banner-pill-value" id="dateChipDate">—</span>
                 </div>
               </div>
-              <div class="banner-file-details">
-                <span class="file-name-tag">File: <strong id="bannerFileName">No file</strong></span>
-                <span class="file-time-tag">Loaded on: <span id="bannerFileTime">—</span></span>
+
+              <!-- File Name Pill -->
+              <div class="banner-pill banner-file-pill" data-tooltip="Click 'File Details' to view complete report metadata">
+                <img src="assets/icons/excel.svg" alt="" class="banner-pill-icon">
+                <div class="banner-pill-content">
+                  <span class="banner-pill-label">Source Workbook</span>
+                  <span class="banner-pill-value filename-truncated" id="bannerFileName">No file</span>
+                </div>
               </div>
-              <button class="btn btn-outline-sm btn-info-pill" id="viewFileInfoBtn" type="button">
+
+              <!-- File Info Action Button -->
+              <button class="banner-action-btn" id="viewFileInfoBtn" type="button" data-tooltip="View technical file specifications and local privacy audit">
                 <img src="assets/icons/info.svg" alt="">
-                <span>View File Info</span>
+                <span>File Details</span>
               </button>
             </div>
           </div>
@@ -604,7 +591,42 @@
                   <span class="pagination-info" id="tablePageInfo">Page 1 of 1</span>
                   <button class="page-btn" id="tableNextBtn" type="button" aria-label="Next page">&rsaquo;</button>
                 </div>
-                <span class="table-hint">Click any column header to sort</span>
+                <span class="table-hint">Click any loan row to inspect details below</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION F2: SPECIFIC LOAN DEEP-DIVE INSPECTOR (MONTHLY VS FULL TENURE) -->
+          <section class="section" id="loanInspectorSection" data-section="inspector">
+            <div class="section-heading">
+              <div class="section-heading-row">
+                <div>
+                  <h2 class="section-heading-title">Loan Deep-Dive Inspector</h2>
+                  <p class="section-heading-sub">Inspect individual loan metrics, borrower repayment schedule, and monthly system vs. full-tenure performance.</p>
+                </div>
+                <div class="inspector-controls-bar">
+                  <div class="inspector-select-wrap">
+                    <label for="loanSelectDropdown" class="inspector-select-label">Select Loan ID:</label>
+                    <select class="custom-select inspector-select" id="loanSelectDropdown" aria-label="Select loan ID to inspect">
+                      <option value="">Awaiting report upload...</option>
+                    </select>
+                  </div>
+                  <div class="inspector-toggle-group">
+                    <button class="view-toggle-btn active" id="viewModeTenureBtn" type="button" data-tooltip="Show cumulative metrics across the complete loan tenure">Full Tenure View</button>
+                    <button class="view-toggle-btn" id="viewModeMonthlyBtn" type="button" data-tooltip="Show metrics calculated on a monthly installment basis">Monthly-Wise View</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="loan-inspector-card" id="loanInspectorCard">
+              <div class="inspector-empty-state" id="loanInspectorEmpty">
+                <img src="assets/icons/search.svg" alt="" class="inspector-empty-icon">
+                <h4>No Loan Selected</h4>
+                <p>Upload a report or select a specific Loan ID from the dropdown or All Loans table above.</p>
+              </div>
+              <div class="inspector-details-wrap hidden" id="loanInspectorDetails">
+                <!-- Rendered dynamically by renderLoanInspector() -->
               </div>
             </div>
           </section>
@@ -652,30 +674,73 @@
 
         </div>
 
-        <!-- Global Refined Footer (Visible on both Upload & Dashboard views) -->
+        <!-- Global Refined Footer (Inspired by Ekatraya.com) -->
         <footer class="app-footer">
+          <!-- Top Trust Guarantee Card -->
           <div class="footer-privacy-badge">
             <div class="footer-privacy-icon">
-              <img src="assets/icons/shield.svg" alt="Security Shield">
+              <img src="assets/icons/shield.svg" alt="Air-Gapped Privacy Shield">
             </div>
             <div class="footer-privacy-text">
-              <strong>100% Client-Side Air-Gapped Privacy:</strong>
-              <span>All report parsing, calculations, and exports execute locally within your browser. Zero financial data is ever transmitted to any external server.</span>
+              <strong>100% Client-Side Air-Gapped Financial Privacy</strong>
+              <span>Every calculation, SheetJS parsing step, and chart visualization is computed locally in your web browser memory. Zero financial rows, loan records, or borrower identities ever leave your machine.</span>
+            </div>
+            <div class="footer-privacy-status">
+              <span class="privacy-status-dot"></span>
+              <span>Zero Network Egress</span>
             </div>
           </div>
 
+          <!-- Main Brand & Links Grid -->
+          <div class="footer-main-grid">
+            <div class="footer-brand-column">
+              <div class="footer-brand-header">
+                <img src="assets/logo/logo.svg" alt="LenDen Club Logo" class="footer-mini-logo">
+                <div>
+                  <h4 class="footer-brand-title">Ekatraya Technologies</h4>
+                  <span class="footer-brand-tagline">Together Towards Tomorrow</span>
+                </div>
+              </div>
+              <p class="footer-brand-description">
+                An independent technology brand building focused digital products, software utilities, and modern web experiences with an emphasis on usefulness, clarity, and long-term thinking.
+              </p>
+              <div class="footer-principles-list">
+                <span>Useful before complicated</span>
+                <span class="footer-dot">•</span>
+                <span>Reliable before impressive</span>
+                <span class="footer-dot">•</span>
+                <span>Improve through iteration</span>
+              </div>
+            </div>
+
+            <div class="footer-links-column">
+              <h5 class="footer-col-title">Ekatraya Platforms</h5>
+              <ul class="footer-nav-list">
+                <li><a href="https://ekatraya.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Ekatraya Home ↗</a></li>
+                <li><a href="https://astro.ekatraya.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Ekatraya Astrology ↗</a></li>
+                <li><a href="https://github.com/Floo-Zen/LCD" target="_blank" rel="noopener noreferrer" class="footer-nav-link">GitHub Repository ↗</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links-column">
+              <h5 class="footer-col-title">Governance &amp; Trust</h5>
+              <ul class="footer-nav-list">
+                <li><a href="https://ekatraya.com/privacy.html" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Privacy Policy</a></li>
+                <li><a href="https://ekatraya.com/terms.html" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Terms of Service</a></li>
+                <li><a href="mailto:admin@ekatraya.com" class="footer-nav-link">admin@ekatraya.com</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom Micro-Bar -->
           <div class="footer-bottom-row">
-            <div class="footer-brand-info">
-              <span class="footer-brand-name">Ekatraya Technologies</span>
+            <div class="footer-copy-left">
+              <span>&copy; 2026 <strong>Ekatraya Technologies</strong>. All rights reserved.</span>
               <span class="footer-dot">•</span>
-              <span class="footer-tagline">Together Towards Tomorrow</span>
-              <span class="footer-dot">•</span>
-              <a href="https://ekatraya.com" target="_blank" rel="noopener noreferrer" class="footer-link">ekatraya.com</a>
-              <span class="footer-dot">•</span>
-              <a href="mailto:admin@ekatraya.com" class="footer-link">admin@ekatraya.com</a>
+              <span class="footer-scope-badge">LenDen Club App's Manual Lending Document Analytic Dashboard</span>
             </div>
             <div class="footer-pills-wrap">
-              <span class="footer-scope-badge">LenDen Club App's Manual Lending Document Analytic Dashboard</span>
+              <span class="footer-pill-item">Client-Side Architecture</span>
               <span class="footer-version-tag">v2.6.0</span>
             </div>
           </div>
@@ -687,8 +752,8 @@
     <div class="processing-card">
       <div class="processing-icon-wrap">
         <div class="processing-spinner"></div>
-        <div class="processing-inner-icon">
-          <img src="assets/icons/shield.svg" alt="Security Shield">
+        <div class="processing-inner-logo">
+          <img src="assets/logo/logo.svg" alt="LenDen Club Logo">
         </div>
       </div>
       <h3 class="processing-title" id="processingTitle">Processing Manual Lending Report</h3>
@@ -705,7 +770,7 @@
       </div>
 
       <div class="processing-trust-note">
-        <img src="assets/icons/check-circle.svg" alt="">
+        <img src="assets/icons/shield.svg" alt="">
         <span>100% Client-Side Local Verification (Zero network egress)</span>
       </div>
     </div>
@@ -748,5 +813,8 @@
       </div>
     </div>
   </aside>
+
+  <!-- Floating Cursor-Following Dynamic Tooltip (Collision-Free & Auto-Flipping) -->
+  <div class="dynamic-cursor-tooltip hidden" id="cursorTooltip" role="tooltip" aria-hidden="true"></div>
 </body>
 </html>

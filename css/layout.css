@@ -31,6 +31,16 @@
   border-radius: 11px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 .brand-info {
@@ -428,50 +438,45 @@ body.theme-dark .topbar {
   height: 14px;
 }
 
-/* Tooltips */
-[data-tooltip] {
-  position: relative;
-}
+/* ==========================================================================
+   DYNAMIC CURSOR-FOLLOWING TOOLTIP ENGINE
+   ========================================================================== */
 
-[data-tooltip]:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 150;
+.dynamic-cursor-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
   background: #0f172a;
   color: #ffffff;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-  padding: 7px 11px;
-  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.45;
+  padding: 8px 13px;
+  border-radius: 8px;
   width: max-content;
-  max-width: 250px;
+  max-width: 280px;
   white-space: normal;
   text-align: left;
   word-break: normal;
   overflow-wrap: break-word;
   pointer-events: none;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  animation: fadeIn 0.15s var(--ease);
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.45), 0 6px 12px -3px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.12s ease-out, transform 0.12s ease-out;
+  will-change: transform, left, top;
 }
 
-th[data-tooltip]:hover::after,
-.metric-info-btn[data-tooltip]:hover::after {
-  right: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: fadeInCenter 0.15s var(--ease);
+.dynamic-cursor-tooltip.visible {
+  opacity: 1;
+  transform: scale(1);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-3px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInCenter {
-  from { opacity: 0; transform: translate(-50%, -3px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+body.theme-dark .dynamic-cursor-tooltip {
+  background: #090e17;
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #f8fafc;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.85);
 }

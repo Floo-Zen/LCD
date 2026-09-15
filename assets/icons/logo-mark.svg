@@ -1,38 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Insight Hand Analytics Logo</title>
+  <desc id="desc">Dark blue rounded square with a blue supporting hand and a green lightbulb containing three white analytics bars.</desc>
+
   <defs>
-    <linearGradient id="bgGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0F172A"/>
-      <stop offset="1" stop-color="#020617"/>
+    <linearGradient id="bg" x1="0.12" y1="0.08" x2="0.88" y2="0.92">
+      <stop offset="0" stop-color="#0B78EE"/>
+      <stop offset="0.28" stop-color="#0D3E82"/>
+      <stop offset="0.58" stop-color="#062452"/>
+      <stop offset="1" stop-color="#031635"/>
     </linearGradient>
-    <linearGradient id="bulbGrad" x1="32" y1="8" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#76C437"/>
-      <stop offset="1" stop-color="#5EAA28"/>
+
+    <radialGradient id="bgGlow" cx="0.2" cy="0.08" r="0.88">
+      <stop offset="0" stop-color="#22A3FF" stop-opacity="0.55"/>
+      <stop offset="0.42" stop-color="#1275E7" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#07142B" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="hand" x1="0.18" y1="0.16" x2="0.82" y2="0.9">
+      <stop offset="0" stop-color="#39CCFF"/>
+      <stop offset="0.42" stop-color="#1297FF"/>
+      <stop offset="0.78" stop-color="#0870F2"/>
+      <stop offset="1" stop-color="#004EE8"/>
     </linearGradient>
-    <linearGradient id="handGrad" x1="16" y1="28" x2="48" y2="44" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0096E6"/>
-      <stop offset="1" stop-color="#0072B5"/>
+
+    <linearGradient id="handHighlight" x1="0.16" y1="0.22" x2="0.86" y2="0.68">
+      <stop offset="0" stop-color="#73E0FF" stop-opacity="0.72"/>
+      <stop offset="0.45" stop-color="#2DB6FF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#158CFF" stop-opacity="0"/>
     </linearGradient>
-    <filter id="softGlow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.2"/>
+
+    <radialGradient id="bulb" cx="0.34" cy="0.18" r="0.9">
+      <stop offset="0" stop-color="#B7FF3F"/>
+      <stop offset="0.42" stop-color="#7FEA27"/>
+      <stop offset="0.78" stop-color="#3BBE21"/>
+      <stop offset="1" stop-color="#209B1F"/>
+    </radialGradient>
+
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C0FF50"/>
+      <stop offset="1" stop-color="#6BE220"/>
+    </linearGradient>
+
+    <linearGradient id="whiteMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E5EDF7"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000814" flood-opacity="0.38"/>
     </filter>
+
+    <filter id="smallShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#00122F" flood-opacity="0.28"/>
+    </filter>
+
+    <clipPath id="rounded">
+      <rect x="72" y="72" width="880" height="880" rx="208" ry="208"/>
+    </clipPath>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
-  <g opacity="0.12" stroke="#38BDF8" stroke-width="0.8">
-    <line x1="12" y1="48" x2="52" y2="48"/>
-    <line x1="12" y1="40" x2="52" y2="40"/>
-    <line x1="12" y1="32" x2="52" y2="32"/>
+
+  <!-- App tile -->
+  <g filter="url(#softShadow)">
+    <rect x="72" y="72" width="880" height="880" rx="208" fill="url(#bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="208" fill="url(#bgGlow)"/>
   </g>
-  <g filter="url(#softGlow)">
-    <path d="M32 7.5 C25.8 7.5 21.2 12.2 21.2 18.2 C21.2 22.8 23.8 25.8 26.2 29.2 C27.4 30.9 28.2 33 28.5 35.2 C29.8 35.8 34.2 35.8 35.5 35.2 C35.8 33 36.6 30.9 37.8 29.2 C40.2 25.8 42.8 22.8 42.8 18.2 C42.8 12.2 38.2 7.5 32 7.5 Z" fill="url(#bulbGrad)"/>
-    <path d="M32 13 C29 13 26.8 15.2 26.8 18.2 C26.8 20.8 28.2 22.8 29.6 24.8 C30.6 26.2 31.4 28 31.6 29.8 C32.4 29.8 32.6 29.8 32.4 29.8 C32.6 28 33.4 26.2 34.4 24.8 C35.8 22.8 37.2 20.8 37.2 18.2 C37.2 15.2 35 13 32 13 Z" fill="#FFFFFF"/>
-    <circle cx="32" cy="18.5" r="2.8" fill="url(#bulbGrad)"/>
+
+  <!-- subtle edge gloss -->
+  <path d="M274 73H750C861 73 951 163 951 274V299C898 176 812 114 673 95C537 76 407 87 274 73Z"
+        fill="#2BA9FF" opacity="0.10" clip-path="url(#rounded)"/>
+
+  <!-- light rays -->
+  <g fill="url(#ray)" filter="url(#smallShadow)">
+    <rect x="497" y="149" width="28" height="64" rx="14"/>
+    <rect x="654" y="215" width="28" height="64" rx="14" transform="rotate(45 668 247)"/>
+    <rect x="699" y="353" width="66" height="28" rx="14"/>
+    <rect x="359" y="215" width="28" height="64" rx="14" transform="rotate(-45 373 247)"/>
+    <rect x="277" y="353" width="66" height="28" rx="14"/>
   </g>
-  <g filter="url(#softGlow)">
-    <path d="M16.5 32.5 C16.5 29.8 19.5 28.5 22.5 29.8 L28.2 32.2 C30.2 33.1 32.5 33.5 34.8 33.5 L43.5 31.2 C45.2 30.7 47 31.8 47.5 33.5 C48 35.2 47 37 45.2 37.6 L38.2 40 C35.2 41 31.8 40.8 29 39.5 L24.2 37.2 C23.2 36.8 21.8 37.2 21.5 38.2 C21.2 39.2 22 40.5 23.2 40.8 L30.5 42.8 C32.8 43.4 35.2 43.2 37.5 42.4 L46.5 39.2 C48.8 38.4 51.2 40 50.8 42.5 C50.5 44.5 48.5 46 46.2 46.8 L36.5 49.5 C32.8 50.6 28.8 50.2 25.4 48.4 L19.2 45 C16.5 43.5 15.2 40.5 15.5 37.5 L16.5 32.5 Z" fill="url(#handGrad)"/>
+
+  <!-- bulb -->
+  <g filter="url(#smallShadow)">
+    <path d="M512 225
+             C430 225 364 290 364 371
+             C364 424 389 463 425 500
+             C448 524 456 548 466 571
+             H558
+             C568 548 576 524 599 500
+             C635 463 660 424 660 371
+             C660 290 594 225 512 225Z"
+          fill="url(#bulb)"/>
+
+    <!-- bulb gloss -->
+    <path d="M404 372C404 316 441 269 492 252"
+          fill="none" stroke="#D9FF95" stroke-width="16" stroke-linecap="round" opacity="0.46"/>
+
+    <!-- analytics bars -->
+    <rect x="438" y="394" width="34" height="76" rx="17" fill="#FFFFFF"/>
+    <rect x="497" y="356" width="34" height="114" rx="17" fill="#FFFFFF"/>
+    <rect x="556" y="310" width="34" height="160" rx="17" fill="#FFFFFF"/>
+
+    <!-- bulb base -->
+    <rect x="444" y="581" width="136" height="26" rx="13" fill="url(#whiteMetal)"/>
+    <rect x="460" y="619" width="104" height="31" rx="15.5" fill="url(#whiteMetal)"/>
   </g>
-  <g transform="translate(42, 42)">
-    <circle cx="9" cy="9" r="9" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
-    <path d="M5.5 13.5 V10.5 M9 13.5 V7 M12.5 13.5 V8.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- hand -->
+  <g filter="url(#smallShadow)">
+    <path d="M251 585
+             C290 551 338 554 381 574
+             L463 613
+             C500 631 530 636 575 634
+             L613 632
+             C633 631 648 643 649 660
+             C650 680 634 698 608 709
+             C567 727 526 727 483 713
+             L376 678
+             C360 673 346 674 337 684
+             C329 693 333 706 347 714
+             C406 748 469 769 530 774
+             C589 779 637 765 681 723
+             L735 670
+             C757 649 782 632 806 618
+             C831 604 854 606 871 620
+             C892 638 889 664 867 687
+             L751 805
+             C706 850 655 878 597 890
+             C515 907 424 889 348 855
+             C297 832 259 804 235 771
+             C205 730 203 667 226 620
+             C233 607 242 595 251 585Z"
+          fill="url(#hand)"/>
+
+    <path d="M260 590
+             C298 563 337 565 380 585
+             L461 623
+             C497 640 534 646 578 644
+             C598 643 613 641 626 644
+             C634 646 640 650 645 655
+             C639 646 629 640 613 639
+             L575 641
+             C530 643 497 638 461 620
+             L380 581
+             C336 560 294 557 260 590Z"
+          fill="url(#handHighlight)"/>
   </g>
 </svg>
-

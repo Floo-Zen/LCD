@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="assets/icons/logo-mark.svg" alt="LenDenClub Analyzer Logo" width="88" height="88">
+  <img src="assets/logo/logo.svg" alt="LenDen Club Analytic Dashboard Logo" width="88" height="88">
 
   # LenDen Club Analytic Dashboard
 

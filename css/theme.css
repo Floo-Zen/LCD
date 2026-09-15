@@ -557,41 +557,120 @@ body.theme-dark .footer-brand-credit a {
 }
 
 body.theme-dark .footer-privacy-badge {
-  background: #111a2e;
-  border-color: #1e293b;
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.2) 0%, rgba(15, 23, 42, 0.5) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
 }
 
-body.theme-dark .footer-brand-name {
+body.theme-dark .footer-brand-title {
   color: #f8fafc;
 }
 
-body.theme-dark .footer-tagline {
+body.theme-dark .footer-brand-tagline {
+  color: #60a5fa;
+}
+
+body.theme-dark .footer-brand-description {
   color: #94a3b8;
 }
 
+body.theme-dark .footer-principles-list {
+  color: #cbd5e1;
+}
+
+body.theme-dark .footer-col-title {
+  color: #f8fafc;
+}
+
+body.theme-dark .footer-nav-link {
+  color: #94a3b8;
+}
+
+body.theme-dark .footer-nav-link:hover {
+  color: #60a5fa;
+}
+
+body.theme-dark .footer-copy-left strong {
+  color: #f8fafc;
+}
+
+body.theme-dark .footer-pill-item,
 body.theme-dark .footer-scope-badge {
   background: #0e1628;
   border-color: #1e293b;
   color: #94a3b8;
 }
 
+body.theme-dark .processing-overlay {
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 body.theme-dark .processing-card {
-  background: #111a2e;
+  background: #0f172a;
   border-color: #1e293b;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .processing-spinner {
+  border-color: #1e293b;
+  border-top-color: #3b82f6;
+  border-right-color: #38bdf8;
 }
 
 body.theme-dark .processing-title {
   color: #f8fafc;
 }
 
+body.theme-dark .processing-desc {
+  color: #94a3b8;
+}
+
 body.theme-dark .processing-bar-track {
-  background: #0b1322;
-  border-color: #1e293b;
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.theme-dark .processing-meta {
+  color: #94a3b8;
+}
+
+body.theme-dark .processing-pct {
+  color: #60a5fa;
+}
+
+body.theme-dark .processing-trust-note {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #34d399;
 }
 
 body.theme-dark .credit-logic-tag {
   background: rgba(37, 99, 235, 0.15);
   border-color: rgba(59, 130, 246, 0.35);
   color: #60a5fa;
+}
+
+body.theme-dark .view-toggle-btn.active {
+  background: #1e293b;
+  color: #60a5fa;
+}
+
+body.theme-dark .loan-inspector-card {
+  background: #10192d;
+  border-color: #1e293b;
+}
+
+body.theme-dark .inspector-metric-card {
+  background: #0b1322;
+  border-color: #1e293b;
+}
+
+body.theme-dark .inspector-panel {
+  background: #0b1322;
+  border-color: #1e293b;
+}
+
+body.theme-dark .timeline-track {
+  background: #1e293b;
 }

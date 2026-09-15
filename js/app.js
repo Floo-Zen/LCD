@@ -29,7 +29,10 @@
     progressPage: 1,
     progressPageSize: 10,
     // Print expansion flag
-    isPrinting: false
+    isPrinting: false,
+    // Loan Inspector state
+    selectedLoanId: null,
+    inspectorViewMode: 'tenure' // 'tenure' | 'monthly'
   };
 
   // View Metadata for Header Title/Subtitle synchronization
@@ -534,10 +537,14 @@
     const r = state.report;
 
     // Date Chip & Status
-    $('#dateChipDate').textContent = `${dateText(r.from)} → ${dateText(r.to)}`;
-    $('#dateChipStatus').textContent = 'Report Loaded';
-    $('#bannerFileName').textContent = state.fileName;
-    $('#bannerFileTime').textContent = state.loadedAt;
+    const dateChipDate = $('#dateChipDate');
+    if (dateChipDate) dateChipDate.textContent = `${dateText(r.from)} → ${dateText(r.to)}`;
+    const dateChipStatus = $('#dateChipStatus');
+    if (dateChipStatus) dateChipStatus.textContent = 'Report Loaded';
+    const bannerFileName = $('#bannerFileName');
+    if (bannerFileName) bannerFileName.textContent = state.fileName;
+    const bannerFileTime = $('#bannerFileTime');
+    if (bannerFileTime) bannerFileTime.textContent = state.loadedAt;
 
     renderReconciliation();
     renderPriorityGrid();
@@ -550,12 +557,22 @@
     renderRepaymentsView();
     renderRiskView();
     renderTable();
+    renderLoanInspector();
     renderReportView();
   }
 
   function renderEmptyStates() {
-    $('#dateChipDate').textContent = 'No Report Loaded';
-    $('#dateChipStatus').textContent = 'Awaiting upload';
+    const dateChipDate = $('#dateChipDate');
+    if (dateChipDate) dateChipDate.textContent = 'No Report Loaded';
+    const dateChipStatus = $('#dateChipStatus');
+    if (dateChipStatus) dateChipStatus.textContent = 'Awaiting upload';
+    const bannerFileName = $('#bannerFileName');
+    if (bannerFileName) bannerFileName.textContent = 'No file';
+
+    const dd = $('#loanSelectDropdown');
+    if (dd) dd.innerHTML = '<option value="">Awaiting report upload...</option>';
+    $('#loanInspectorEmpty')?.classList.remove('hidden');
+    $('#loanInspectorDetails')?.classList.add('hidden');
 
     // Zero Priority Cards
     $('#priorityGrid').innerHTML = [
@@ -814,9 +831,9 @@
     const r = state.report;
     const princ = r.summary.principalReceived;
     const interest = r.summary.interestReceived;
-    const maxVal = Math.max(princ, interest, 15000);
-    const princHeight = Math.max(6, (princ / maxVal) * 125);
-    const intHeight = Math.max(6, (interest / maxVal) * 125);
+    const maxVal = Math.max(princ, interest, 1000);
+    const princHeight = Math.max(14, Math.min(115, (princ / maxVal) * 110));
+    const intHeight = Math.max(14, Math.min(115, (interest / maxVal) * 110));
 
     const html = `
       <div class="bar-chart-legend">
@@ -838,18 +855,18 @@
         </div>
         <div class="bar-columns-row">
           <div class="bar-column-item">
-            <span class="bar-value-pill">${fmtMoney(princ)}</span>
+            <span class="bar-value-pill" data-tooltip="Total Principal Credited: ${fmtMoney(princ)}">${fmtMoney(princ)}</span>
             <div class="bar-fill blue-bar" style="height: ${princHeight}px;"></div>
           </div>
           <div class="bar-column-item">
-            <span class="bar-value-pill">${fmtMoney(interest)}</span>
+            <span class="bar-value-pill" data-tooltip="Total Interest Credited: ${fmtMoney(interest)}">${fmtMoney(interest)}</span>
             <div class="bar-fill purple-bar" style="height: ${intHeight}px;"></div>
           </div>
         </div>
       </div>
       <div class="bar-x-labels">
-        <span class="bar-x-label" title="Principal Received">Principal</span>
-        <span class="bar-x-label" title="Interest Received">Interest</span>
+        <span class="bar-x-label" data-tooltip="Total Principal Capital Recovered">Principal</span>
+        <span class="bar-x-label" data-tooltip="Net Interest Earnings Collected">Interest</span>
       </div>
     `;
 
@@ -1020,8 +1037,25 @@
     }
 
     tbody.innerHTML = itemsToRender.length
-      ? itemsToRender.map((x, i) => `<tr>${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`).join('')
+      ? itemsToRender.map((x, i) => `<tr data-loan-id="${esc(x.loanId)}" class="table-loan-row" style="cursor: pointer;" title="Click to inspect this loan below">${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`).join('')
       : `<tr><td colspan="${visibleCols.length}" style="text-align: center; padding: 24px; color: var(--text-muted);">No matching loan records found.</td></tr>`;
+
+    tbody.querySelectorAll('tr[data-loan-id]').forEach(row => {
+      row.onclick = () => {
+        const id = row.dataset.loanId;
+        if (!id) return;
+        state.selectedLoanId = id;
+        const dd = $('#loanSelectDropdown');
+        if (dd) dd.value = id;
+        renderLoanInspector();
+        const card = $('#loanInspectorCard');
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('inspector-highlight');
+          setTimeout(() => card.classList.remove('inspector-highlight'), 1600);
+        }
+      };
+    });
 
     thead.querySelectorAll('th').forEach(th => {
       th.onclick = () => {
@@ -1495,6 +1529,328 @@
     `).join('');
   }
 
+  // =========================================================================
+  // SPECIFIC LOAN DEEP-DIVE INSPECTOR (MONTHLY VS FULL TENURE)
+  // =========================================================================
+  function renderLoanInspector() {
+    const dropdown = $('#loanSelectDropdown');
+    const emptyEl = $('#loanInspectorEmpty');
+    const detailsEl = $('#loanInspectorDetails');
+    if (!dropdown || !detailsEl) return;
+
+    if (!state.loans || state.loans.length === 0) {
+      dropdown.innerHTML = '<option value="">Awaiting report upload...</option>';
+      emptyEl?.classList.remove('hidden');
+      detailsEl?.classList.add('hidden');
+      return;
+    }
+
+    if (!state.selectedLoanId || !state.loans.some(x => x.loanId === state.selectedLoanId)) {
+      state.selectedLoanId = state.loans[0].loanId;
+    }
+
+    // Populate dropdown with loan records
+    dropdown.innerHTML = state.loans.map(x => {
+      const statusBadge = x.dpd > 0 ? ' [Overdue]' : (x.principalReceived > 0 || x.status === 'CLOSED' ? ' [Repaid]' : ' [Active]');
+      return `<option value="${esc(x.loanId)}" ${x.loanId === state.selectedLoanId ? 'selected' : ''}>
+        ${esc(x.loanId)} — ${esc(x.borrowerName || 'Borrower')} (${fmtMoney(x.disbursed)})${statusBadge}
+      </option>`;
+    }).join('');
+
+    const loan = state.loans.find(x => x.loanId === state.selectedLoanId) || state.loans[0];
+    if (!loan) return;
+
+    emptyEl?.classList.add('hidden');
+    detailsEl?.classList.remove('hidden');
+
+    const isMonthly = state.inspectorViewMode === 'monthly';
+    const tenure = Math.max(1, Number(loan.tenure) || 12);
+    const rate = Number(loan.rate) || 0;
+    const disbursed = Number(loan.disbursed) || 0;
+    const princRec = Number(loan.principalReceived) || 0;
+    const intRec = Number(loan.interestReceived) || 0;
+    const totalRec = princRec + intRec;
+    const outstanding = Math.max(0, disbursed - princRec);
+    const dpd = Number(loan.dpd) || 0;
+    const pnl = loan.pnl != null ? Number(loan.pnl) : (totalRec - disbursed);
+
+    // Monthly calculations
+    const r_m = (rate / 100) / 12;
+    let emi = 0;
+    if (r_m > 0 && tenure > 0) {
+      emi = disbursed * r_m * Math.pow(1 + r_m, tenure) / (Math.pow(1 + r_m, tenure) - 1);
+    } else {
+      emi = disbursed / tenure;
+    }
+    const monthlyPrincipal = disbursed / tenure;
+    const monthlyInterest = Math.max(0, emi - monthlyPrincipal);
+
+    // Progress
+    const recoveryPct = disbursed > 0 ? Math.min(100, (princRec / disbursed) * 100) : 0;
+    const estMonthsCompleted = Math.min(tenure, Math.round((princRec / (disbursed || 1)) * tenure)) || (princRec > 0 ? 1 : 0);
+    const monthsRemaining = Math.max(0, tenure - estMonthsCompleted);
+
+    const isOverdue = dpd > 0;
+    const isRepaid = princRec >= disbursed || loan.status === 'CLOSED';
+    const statusBadgeClass = isOverdue ? 'badge-overdue' : (isRepaid ? 'badge-repaid' : 'badge-active');
+    const statusLabel = isOverdue ? 'Overdue' : (isRepaid ? 'Repaid' : 'Active');
+
+    // Cards data based on isMonthly toggle
+    const cards = isMonthly ? [
+      {
+        label: 'Monthly EMI Installment',
+        scopeTag: 'Monthly-Wise',
+        scopeCls: 'tag-monthly',
+        val: fmtMoney(emi) + ' / mo',
+        sub: 'Scheduled monthly installment (Principal + Interest)',
+        tip: 'Monthly-Wise: Fixed monthly repayment obligation (EMI) calculated using standard amortization.'
+      },
+      {
+        label: 'Monthly Principal Portion',
+        scopeTag: 'Monthly-Wise',
+        scopeCls: 'tag-monthly',
+        val: fmtMoney(monthlyPrincipal) + ' / mo',
+        sub: `${pct((monthlyPrincipal / (emi || 1)) * 100)} of monthly EMI`,
+        tip: 'Monthly-Wise: Monthly capital recovery portion credited back to your account.'
+      },
+      {
+        label: 'Monthly Interest Yield',
+        scopeTag: 'Monthly-Wise',
+        scopeCls: 'tag-monthly',
+        val: fmtMoney(monthlyInterest) + ' / mo',
+        sub: `${pct(rate / 12, 2)} monthly interest rate`,
+        tip: 'Monthly-Wise: Net interest profit earned each month at contractual rate.'
+      },
+      {
+        label: 'Tenure Pace & Schedule',
+        scopeTag: 'Monthly-Wise',
+        scopeCls: 'tag-monthly',
+        val: `Month ${estMonthsCompleted} of ${tenure}`,
+        sub: `${monthsRemaining} monthly cycles remaining`,
+        tip: 'Monthly-Wise: Estimated progress of monthly installments servicing this loan.'
+      }
+    ] : [
+      {
+        label: 'Disbursed Principal',
+        scopeTag: 'Full Tenure-Wise',
+        scopeCls: 'tag-tenure',
+        val: fmtMoney(disbursed),
+        sub: `Funded across ${tenure} months contract`,
+        tip: 'Full Tenure-Wise: Total initial principal capital disbursed to the borrower.'
+      },
+      {
+        label: 'Principal Recovered',
+        scopeTag: 'Full Tenure-Wise',
+        scopeCls: 'tag-tenure',
+        val: fmtMoney(princRec),
+        sub: `${pct(recoveryPct)} of total loan amount`,
+        tip: 'Full Tenure-Wise: Cumulative principal returned to your account to date.'
+      },
+      {
+        label: 'Total Interest Received',
+        scopeTag: 'Full Tenure-Wise',
+        scopeCls: 'tag-tenure',
+        val: fmtMoney(intRec),
+        sub: `${pct(rate, 2)} Annualized ROI (p.a.)`,
+        tip: 'Full Tenure-Wise: Cumulative interest earnings collected across this loan contract.'
+      },
+      {
+        label: 'Outstanding Principal',
+        scopeTag: 'Full Tenure-Wise',
+        scopeCls: 'tag-tenure',
+        val: fmtMoney(outstanding),
+        sub: outstanding === 0 ? 'Fully recovered' : `${pct((outstanding / (disbursed || 1)) * 100)} balance remaining`,
+        tip: 'Full Tenure-Wise: Remaining unrecovered principal capital active in the borrower account.'
+      }
+    ];
+
+    detailsEl.innerHTML = `
+      <div class="inspector-header-bar">
+        <div class="inspector-title-group">
+          <span class="inspector-loan-id">${esc(loan.loanId)}</span>
+          <span class="inspector-borrower-name">• ${esc(loan.borrowerName || 'Individual Borrower')}</span>
+          <span class="badge ${statusBadgeClass}">${statusLabel}</span>
+          ${isOverdue ? `<span class="badge badge-overdue">${dpd} Days Past Due</span>` : `<span class="badge badge-active">0 DPD (On Time)</span>`}
+        </div>
+        <div class="inspector-badges-row">
+          <span class="scope-indicator-badge ${isMonthly ? 'monthly-scope' : 'tenure-scope'}">
+            ${isMonthly ? 'Showing: Monthly-Wise Calculations' : 'Showing: Full Tenure-Wise Totals'}
+          </span>
+        </div>
+      </div>
+
+      <div class="inspector-metrics-grid">
+        ${cards.map(c => `
+          <div class="inspector-metric-card" data-tooltip="${esc(c.tip)}">
+            <div class="inspector-card-top">
+              <span class="inspector-card-label">${esc(c.label)}</span>
+              <span class="metric-scope-tag ${c.scopeCls}">${c.scopeTag}</span>
+            </div>
+            <div class="inspector-card-val">${c.val}</div>
+            <div class="inspector-card-sub">${esc(c.sub)}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="inspector-details-columns">
+        <!-- Repayment Timeline & Amortization Progress -->
+        <div class="inspector-panel">
+          <div class="inspector-panel-title">
+            <span>Repayment Amortization Timeline</span>
+            <span class="badge ${recoveryPct >= 100 ? 'badge-repaid' : 'badge-active'}">${pct(recoveryPct)} Repaid</span>
+          </div>
+
+          <div class="timeline-track">
+            <div class="timeline-fill" style="width: ${recoveryPct}%;"></div>
+          </div>
+
+          <div class="timeline-meta-row">
+            <span>Start: ${esc(dateText(loan.disbursementDate))}</span>
+            <span>Elapsed: ~${estMonthsCompleted} / ${tenure} Mos</span>
+            <span>Est. End: ${esc(dateText(loan.closureDate || loan.disbursementDate))}</span>
+          </div>
+
+          <div class="dossier-items-list">
+            <div class="dossier-item" data-tooltip="Agreed annual percentage return for funding this loan">
+              <span class="dossier-item-label">Annualized Interest (p.a.)</span>
+              <span class="dossier-item-val" style="color: var(--principal-blue-badge);">${pct(rate, 2)}</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Total contract duration in months">
+              <span class="dossier-item-label">Total Tenure</span>
+              <span class="dossier-item-val">${tenure} Months</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Expected monthly cash inflow from borrower (EMI)">
+              <span class="dossier-item-label">Estimated Monthly EMI</span>
+              <span class="dossier-item-val" style="color: var(--bank-green-badge);">${fmtMoney(emi)}</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Net cumulative profit & loss generated from this loan">
+              <span class="dossier-item-label">Realized Net P&amp;L</span>
+              <span class="dossier-item-val" style="color: ${pnl >= 0 ? 'var(--bank-green-badge)' : 'var(--npa-red-badge)'};">${fmtMoney(pnl)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loan Specification Dossier -->
+        <div class="inspector-panel">
+          <div class="inspector-panel-title">
+            <span>Contract &amp; Account Identity</span>
+            <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">Ref: ${esc(loan.orderId || 'Direct')}</span>
+          </div>
+
+          <div class="dossier-items-list" style="margin-top: 4px;">
+            <div class="dossier-item" data-tooltip="Unique loan identifier registered on LenDenClub">
+              <span class="dossier-item-label">Loan Reference</span>
+              <span class="dossier-item-val" style="font-family: var(--font-mono); font-size: 12px;">${esc(loan.loanId)}</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Original lending purchase order identifier">
+              <span class="dossier-item-label">Order Reference</span>
+              <span class="dossier-item-val" style="font-family: var(--font-mono); font-size: 12px;">${esc(loan.orderId || 'N/A')}</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Date when loan capital was transferred to borrower">
+              <span class="dossier-item-label">Disbursed Date</span>
+              <span class="dossier-item-val">${esc(dateText(loan.disbursementDate))}</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Underwriting credit score assigned at loan inception">
+              <span class="dossier-item-label">Borrower Credit Score</span>
+              <span class="dossier-item-val">${loan.score || 'Standard'}</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Total cash credited across principal and interest">
+              <span class="dossier-item-label">Total Credited to Account</span>
+              <span class="dossier-item-val" style="color: var(--bank-green-badge);">${fmtMoney(totalRec)}</span>
+            </div>
+            <div class="dossier-item" data-tooltip="Platform facilitation fee already deducted">
+              <span class="dossier-item-label">Platform Fee (Info)</span>
+              <span class="dossier-item-val">${fmtMoney(loan.platformFee || 0)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // DYNAMIC CURSOR-FOLLOWING TOOLTIP ENGINE (COLLISION-FREE & AUTO-FLIPPING)
+  // =========================================================================
+  function initDynamicTooltip() {
+    let tooltipEl = $('#cursorTooltip');
+    if (!tooltipEl) {
+      tooltipEl = document.createElement('div');
+      tooltipEl.id = 'cursorTooltip';
+      tooltipEl.className = 'dynamic-cursor-tooltip hidden';
+      tooltipEl.setAttribute('role', 'tooltip');
+      tooltipEl.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(tooltipEl);
+    }
+
+    let activeTarget = null;
+
+    function getTooltipText(el) {
+      if (!el || el === document.body) return null;
+      if (el.hasAttribute('data-tooltip') && el.getAttribute('data-tooltip').trim()) {
+        return el.getAttribute('data-tooltip').trim();
+      }
+      if (el.hasAttribute('title') && el.getAttribute('title').trim()) {
+        const text = el.getAttribute('title').trim();
+        el.setAttribute('data-tooltip', text);
+        el.removeAttribute('title');
+        return text;
+      }
+      return getTooltipText(el.parentElement);
+    }
+
+    document.addEventListener('mouseover', e => {
+      const target = e.target.closest('[data-tooltip], [title]');
+      if (!target) return;
+      const text = getTooltipText(target);
+      if (!text) return;
+      activeTarget = target;
+      tooltipEl.textContent = text;
+      tooltipEl.classList.remove('hidden');
+      requestAnimationFrame(() => tooltipEl.classList.add('visible'));
+      updatePos(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (!activeTarget) return;
+      updatePos(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('mouseout', e => {
+      if (activeTarget && (!e.relatedTarget || !activeTarget.contains(e.relatedTarget))) {
+        activeTarget = null;
+        tooltipEl.classList.remove('visible');
+        setTimeout(() => {
+          if (!activeTarget) tooltipEl.classList.add('hidden');
+        }, 120);
+      }
+    });
+
+    function updatePos(x, y) {
+      const tw = tooltipEl.offsetWidth || 200;
+      const th = tooltipEl.offsetHeight || 38;
+      const pad = 14;
+
+      // Position to the right by default, flip to left if near right edge
+      let left = x + pad;
+      if (left + tw + pad > window.innerWidth) {
+        left = x - tw - pad;
+      }
+
+      // Position below cursor by default, flip above if near bottom edge
+      let top = y + pad;
+      if (top + th + pad > window.innerHeight) {
+        top = y - th - pad;
+      }
+
+      // Keep strictly within screen viewport boundaries
+      left = Math.max(8, Math.min(window.innerWidth - tw - 8, left));
+      top = Math.max(8, Math.min(window.innerHeight - th - 8, top));
+
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    }
+  }
+
   function showFileInfoModal() {
     const r = state.report;
     if (!r) return;
@@ -1731,6 +2087,10 @@
     state.tablePage = 1;
     state.riskPage = 1;
     state.progressPage = 1;
+    state.selectedLoanId = null;
+    state.inspectorViewMode = 'tenure';
+    $('#viewModeTenureBtn')?.classList.add('active');
+    $('#viewModeMonthlyBtn')?.classList.remove('active');
     const fileInput = $('#fileInput');
     if (fileInput) fileInput.value = '';
     const headerFileInput = $('#headerFileInput');
@@ -2018,7 +2378,27 @@
       renderTable();
     });
 
-    // 8. Keyboard Shortcuts
+    // 8. Loan Deep-Dive Inspector Controls
+    $('#loanSelectDropdown')?.addEventListener('change', e => {
+      state.selectedLoanId = e.target.value;
+      renderLoanInspector();
+    });
+
+    $('#viewModeTenureBtn')?.addEventListener('click', () => {
+      state.inspectorViewMode = 'tenure';
+      $('#viewModeTenureBtn')?.classList.add('active');
+      $('#viewModeMonthlyBtn')?.classList.remove('active');
+      renderLoanInspector();
+    });
+
+    $('#viewModeMonthlyBtn')?.addEventListener('click', () => {
+      state.inspectorViewMode = 'monthly';
+      $('#viewModeMonthlyBtn')?.classList.add('active');
+      $('#viewModeTenureBtn')?.classList.remove('active');
+      renderLoanInspector();
+    });
+
+    // 9. Keyboard Shortcuts
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeDrawer();
@@ -2026,6 +2406,9 @@
         exportMenu?.classList.add('hidden');
       }
     });
+
+    // 10. Dynamic Cursor Tooltip Engine (Collision-free mouse-following)
+    initDynamicTooltip();
 
     // Initial State: ZERO DEMO DATA. Initial upload screen visible; Print, Export, Reset hidden!
     renderEmptyStates();
