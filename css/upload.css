@@ -38,7 +38,9 @@
 .upload-hero {
   padding: 40px 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .upload-hero-card {
@@ -184,6 +186,35 @@
   margin-bottom: 20px;
 }
 
+/* Demo Card Container (Positioned directly below Drag & Drop Hero Box across all screens) */
+.demo-card-container {
+  max-width: 680px;
+  width: 100%;
+  margin: 20px auto 0;
+}
+
+.demo-card-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.demo-card-divider::before,
+.demo-card-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px dashed var(--border-medium);
+}
+
+.demo-card-divider span {
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
 
 .demo-file-card {
   display: flex;

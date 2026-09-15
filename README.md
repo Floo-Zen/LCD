@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.5.1">
+    <img src="https://img.shields.io/badge/Version-2.6.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.6.0">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -38,12 +38,13 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDENCLUB LENDING DASHBOARD v2.5.1 — EXECUTIVE FINANCIAL WORKSTATION          │
+  │  LENDENCLUB LENDING DASHBOARD v2.6.0 — EXECUTIVE FINANCIAL WORKSTATION          │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • Bank Credited (Principal + Interest)       • 10 / 20 / 50 Row Pagination      │
-  │  • 100% Client-Side Air-Gapped Privacy        • Standardized DD/MMM/YYYY Dates   │
+  │  • Modular Component CSS Architecture         • 10 / 20 / 50 Row Pagination      │
+  │  • Compact Interactive Demo Card              • Deep Mobile (<380px) & Touch     │
+  │  • Bank Credited (Principal + Interest)       • Standardized DD/MMM/YYYY Dates   │
   │  • Binary Magic Byte Signature Validation     • CSV Formula Injection Escaped    │
-  │  • 25MB DoS File Size Limit                   • SRI & Strict CSP Meta + Headers  │
+  │  • 100% Client-Side Air-Gapped Privacy        • Universal Static & Cloud Host    │
   └──────────────────────────────────────────────────────────────────────────────────┘
   ```
 
@@ -292,14 +293,24 @@ LCD/
 ├── .gitignore            # Git exclusion rules
 │
 ├── css/
-│   ├── styles.css        # Design tokens, financial color engineering & view styles
-│   └── responsive.css    # Fluid breakpoints, touch targets & off-canvas drawer
+│   ├── styles.css        # Master stylesheet importing modular components
+│   ├── variables.css     # Design tokens, color system, typography & resets
+│   ├── layout.css        # App shell, sticky topbar, header dropzone & buttons
+│   ├── upload.css        # Upload hero dropzone & centered demo card container
+│   ├── dashboard.css     # Status banner & priority KPI metric cards
+│   ├── charts.css        # Conic donut charts, bar charts & progress meters
+│   ├── tables.css        # Search, filter controls, data tables & pagination
+│   ├── components.css    # Raw data grid, glossary, modals & column settings drawer
+│   ├── theme.css         # Dark mode color engineering & SVG icon matrices
+│   └── responsive.css    # Fluid breakpoints (<1360px down to <380px) & print engine
 │
 ├── js/
-│   └── app.js            # SheetJS parser, financial calculations, SPA router & rendering
+│   ├── app.js            # SheetJS parser, financial calculations, SPA router & rendering
+│   └── demo-data.js      # Embedded base64 sample workbook for offline/demo use
 │
 └── assets/
-    └── icons/            # 33+ optimized scalable vector graphics (SVG)
+    ├── icons/            # 33+ optimized scalable vector graphics (SVG)
+    └── demo/             # Sample LenDenClub manual lending .xlsx workbook
 ```
 
 ---
@@ -358,7 +369,15 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.5.1 (Current Release — Security Hardening)
+### v2.6.0 (Current Release — Modularization, Mobile & Universal Architecture)
+- **Modular Component CSS Architecture**: Divided the 3,042-line monolithic stylesheet into 8 clean, focused stylesheets (`variables.css`, `layout.css`, `upload.css`, `dashboard.css`, `charts.css`, `tables.css`, `components.css`, `theme.css`) plus `responsive.css` for effortless editing and analysis.
+- **Vertical Centered Demo Card Placement**: Refactored the upload hero container to a dedicated column flex layout (`flex-direction: column; align-items: center;`), guaranteeing that the sample demo card is positioned cleanly directly *underneath* the drag-and-drop box across all viewports (desktop, laptop, tablet, and mobile) rather than side-by-side.
+- **Ultra-Compact Demo Card Design**: Redesigned the demo file card into an elegant, space-efficient component with concise loan counts, portfolio metrics, `.xlsx` badge, and compact action buttons.
+- **Deep Mobile Responsiveness (<380px Breakpoint)**: Added dedicated ultra-compact mobile styling, responsive brand header typography, adaptive meter charts, and native iOS/Android inertia touch scrolling (`-webkit-overflow-scrolling: touch;`) on all tables and lists.
+- **Prototype Pollution Hardening**: Hardened workbook metadata parsing using `Object.create(null)` and strict key whitelisting against object prototype pollution vulnerabilities.
+- **Universal Static Hosting (Vendor-Agnostic)**: Eliminated all cloud-vendor-specific config files (`wrangler.json`, `worker.js`, etc.), enabling seamless automatic zero-config deployments on Cloudflare Pages, Netlify, Vercel, or any static hosting provider.
+
+### v2.5.1 (Security Hardening)
 - **CWE-1236 CSV Formula Injection Defense**: Implemented `sanitizeCsvCell()` across all CSV exports, prepending single quotes to formula trigger characters (`=`, `+`, `-`, `@`, `\t`, `\r`) to neutralize spreadsheet command injection.
 - **Binary Magic Byte Verification**: Added binary signature checking (`PK\x03\x04` and `\xD0\xCF\x11\xE0`) to verify authentic Excel spreadsheet archives before invoking parsing engines.
 - **25 MB File Size Limit**: Enforced strict 25 MB file size limit and non-empty checks to eliminate browser tab memory exhaustion and DoS risks.
