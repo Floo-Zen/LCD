@@ -49,7 +49,7 @@
   /* Financial Typography Stacks (4 Specialized Institutional Types) */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Roboto Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-mono: 'Red Hat Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
   --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', Times, serif;
 
   /* Shadows & Elevations */
@@ -152,7 +152,6 @@ h1, h2, h3, h4, h5, h6,
 .inspector-loan-id,
 .timeline-meta-row,
 .dossier-item-val,
-.meter-value,
 .legend-value,
 .risk-stat-value,
 .table-loan-row td.num-cell {

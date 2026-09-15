@@ -11,10 +11,10 @@
   <meta name="author" content="Ekatraya Technologies (https://ekatraya.com)">
   <title>LenDen Club Analytic Dashboard — Ekatraya Technologies</title>
   <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
-  <!-- Financial Typography: Inter (UI/Body), Plus Jakarta Sans (Display/Headings), Roboto Mono (Clean Financial Numerals), Newsreader (Institutional/Serif) -->
+  <!-- Financial Typography: Inter (UI/Body), Plus Jakarta Sans (Display/Headings), Red Hat Mono (Clean Undotted Financial Numerals), Newsreader (Institutional/Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,600;1,6..72,700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,600;1,6..72,700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Red+Hat+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <!-- SheetJS with Subresource Integrity (SRI) for local Excel parsing -->
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
@@ -85,7 +85,7 @@
           <div class="header-upload-zone hidden" id="headerUploadZone" role="button" tabindex="0" title="Click or Drag &amp; Drop LenDenClub Excel report here">
             <input type="file" id="headerFileInput" class="file-input-hidden" accept=".xlsx,.xls,.xlsm" aria-label="Upload report file">
             <div class="header-upload-icon">
-              <img src="assets/icons/excel.svg" alt="Upload Excel">
+              <img src="assets/icons/excel.svg" alt="Upload Excel" class="no-invert">
             </div>
             <div class="header-upload-info">
               <span class="header-upload-title">Upload Excel</span>
@@ -126,7 +126,7 @@
           <div class="upload-hero">
             <div class="upload-hero-card dropzone" id="mainDropzone">
               <div class="upload-hero-icon">
-                <img src="assets/icons/excel.svg" alt="Excel file">
+                <img src="assets/icons/excel.svg" alt="Excel file" class="no-invert">
               </div>
               <h2 class="upload-hero-title">Upload LenDen Club Excel Report</h2>
               <p class="upload-hero-subtitle">
@@ -163,7 +163,7 @@
               <div class="demo-file-card" id="demoFileCard" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
                 <div class="demo-file-left">
                   <div class="demo-file-icon">
-                    <img src="assets/icons/excel.svg" alt="Excel Demo">
+                    <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
                     <span class="demo-badge">DEMO</span>
                   </div>
                   <div class="demo-file-meta">
@@ -223,7 +223,7 @@
 
               <!-- File Name Pill -->
               <div class="banner-pill banner-file-pill" data-tooltip="Click 'File Details' to view complete report metadata">
-                <img src="assets/icons/excel.svg" alt="" class="banner-pill-icon">
+                <img src="assets/icons/excel.svg" alt="" class="banner-pill-icon no-invert">
                 <div class="banner-pill-content">
                   <span class="banner-pill-label">Source Workbook</span>
                   <span class="banner-pill-value filename-truncated" id="bannerFileName">No file</span>
@@ -275,14 +275,27 @@
             </details>
           </section>
 
-          <!-- SECTION B: OVERVIEW CHARTS TRIAD -->
+          <!-- SECTION B: CAPITAL RECOVERY & REPAYMENT HEALTH -->
           <section class="section" id="recoverySection" data-section="recovery">
             <div class="section-heading">
-              <h2 class="section-heading-title">Recovery &amp; Income Analytics</h2>
-              <p class="section-heading-sub">Principal recovery share, earnings comparison, and portfolio participation.</p>
+              <h2 class="section-heading-title">Capital Recovery &amp; Repayment Health</h2>
+              <p class="section-heading-sub">Disbursed vs. recovered capital, earnings composition, loan health states, and individual borrower progress.</p>
             </div>
 
-            <div class="charts-triad-grid">
+            <!-- Disbursed vs. Recovered Capital (Full Horizontal Width) -->
+            <article class="card chart-box">
+              <div class="card-header">
+                <div class="card-header-icon green-bg"><img src="assets/icons/coins.svg" alt=""></div>
+                <div>
+                  <h3 class="card-title">Disbursed vs. Recovered Capital</h3>
+                  <p class="card-subtitle">Detailed portfolio balance totals</p>
+                </div>
+              </div>
+              <div class="card-body" id="portfolioSummaryStats"></div>
+            </article>
+
+            <!-- Recovery & Income Performance Triad -->
+            <div class="charts-triad-grid" style="margin-top: 20px;">
               <article class="card chart-box">
                 <div class="card-header">
                   <div class="card-header-icon blue-bg"><img src="assets/icons/columns.svg" alt=""></div>
@@ -317,17 +330,41 @@
               </article>
             </div>
 
-            <!-- Disbursed vs. Recovered Capital (Full Horizontal Width) -->
-            <article class="card chart-box" style="margin-top: 20px;">
-              <div class="card-header">
-                <div class="card-header-icon green-bg"><img src="assets/icons/coins.svg" alt=""></div>
-                <div>
-                  <h3 class="card-title">Disbursed vs. Recovered Capital</h3>
-                  <p class="card-subtitle">Detailed portfolio balance totals</p>
+            <!-- Repayment Health Triad -->
+            <div class="charts-triad-grid" style="margin-top: 20px;">
+              <article class="card chart-box">
+                <div class="card-header">
+                  <div class="card-header-icon green-bg"><img src="assets/icons/wallet.svg" alt=""></div>
+                  <div>
+                    <h3 class="card-title">Repayment Participation</h3>
+                    <p class="card-subtitle">Borrowers with at least one repayment</p>
+                  </div>
                 </div>
-              </div>
-              <div class="card-body" id="portfolioSummaryStats"></div>
-            </article>
+                <div class="card-body" id="repaymentParticipationCard"></div>
+              </article>
+
+              <article class="card chart-box">
+                <div class="card-header">
+                  <div class="card-header-icon blue-bg"><img src="assets/icons/sync.svg" alt=""></div>
+                  <div>
+                    <h3 class="card-title">Current Loan State</h3>
+                    <p class="card-subtitle">Active vs. closed loan agreements</p>
+                  </div>
+                </div>
+                <div class="card-body" id="repaymentStateCard"></div>
+              </article>
+
+              <article class="card chart-box">
+                <div class="card-header">
+                  <div class="card-header-icon green-bg"><img src="assets/icons/check-circle.svg" alt=""></div>
+                  <div>
+                    <h3 class="card-title">Principal Completion</h3>
+                    <p class="card-subtitle">Loans with 100%+ principal recovered</p>
+                  </div>
+                </div>
+                <div class="card-body" id="repaymentCompletionCard"></div>
+              </article>
+            </div>
 
             <!-- Loan Progress with Pagination (Placed Below) -->
             <article class="card chart-box" style="margin-top: 20px;">
@@ -365,7 +402,7 @@
           <!-- SECTION C: ANALYTICS (Rates, Scores, Insights) -->
           <section class="section" id="analyticsSection" data-section="analytics">
             <div class="section-heading">
-              <h2 class="section-heading-title">Portfolio Analytics</h2>
+              <h2 class="section-heading-title">Portfolio Analytics &amp; Yield</h2>
               <p class="section-heading-sub">Interest rate distribution, LenDenClub borrower score tiers, and calculated findings.</p>
             </div>
 
@@ -409,49 +446,6 @@
               <div class="card-body">
                 <div class="insights-compact-list" id="insightsGrid"></div>
               </div>
-            </div>
-          </section>
-
-          <!-- SECTION D: REPAYMENTS -->
-          <section class="section" id="repaymentSection" data-section="repayment">
-            <div class="section-heading">
-              <h2 class="section-heading-title">Repayment Participation &amp; Health</h2>
-              <p class="section-heading-sub">Active vs. closed agreements, borrower participation, and principal completion.</p>
-            </div>
-
-            <div class="charts-triad-grid">
-              <article class="card chart-box">
-                <div class="card-header">
-                  <div class="card-header-icon green-bg"><img src="assets/icons/wallet.svg" alt=""></div>
-                  <div>
-                    <h3 class="card-title">Repayment Participation</h3>
-                    <p class="card-subtitle">Borrowers with at least one repayment</p>
-                  </div>
-                </div>
-                <div class="card-body" id="repaymentParticipationCard"></div>
-              </article>
-
-              <article class="card chart-box">
-                <div class="card-header">
-                  <div class="card-header-icon blue-bg"><img src="assets/icons/sync.svg" alt=""></div>
-                  <div>
-                    <h3 class="card-title">Current Loan State</h3>
-                    <p class="card-subtitle">Active vs. closed loan agreements</p>
-                  </div>
-                </div>
-                <div class="card-body" id="repaymentStateCard"></div>
-              </article>
-
-              <article class="card chart-box">
-                <div class="card-header">
-                  <div class="card-header-icon green-bg"><img src="assets/icons/check-circle.svg" alt=""></div>
-                  <div>
-                    <h3 class="card-title">Principal Completion</h3>
-                    <p class="card-subtitle">Loans with 100%+ principal recovered</p>
-                  </div>
-                </div>
-                <div class="card-body" id="repaymentCompletionCard"></div>
-              </article>
             </div>
           </section>
 
@@ -685,6 +679,9 @@
             </div>
           </div>
 
+          <!-- Divider placed below the Air-Gapped Privacy Card -->
+          <div class="footer-divider"></div>
+
           <!-- Main Brand & Links Grid -->
           <div class="footer-main-grid">
             <div class="footer-brand-column">
@@ -754,11 +751,11 @@
 
       <div class="processing-bar-wrap">
         <div class="processing-bar-track">
-          <div class="processing-bar-fill" id="processingBarFill"></div>
+          <div class="processing-bar-fill" id="processingBarFill" style="width: 0%;"></div>
         </div>
         <div class="processing-meta">
-          <span class="processing-step" id="processingStep">Step 1 of 4: Inspecting binary signatures</span>
-          <span class="processing-pct" id="processingPct">25%</span>
+          <span class="processing-step" id="processingStep">Step 1 of 4: Initializing verification</span>
+          <span class="processing-pct" id="processingPct">0%</span>
         </div>
       </div>
 

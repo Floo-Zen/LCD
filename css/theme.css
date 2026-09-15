@@ -80,9 +80,25 @@ body.theme-dark .btn-export-csv img,
 body.theme-dark .btn-outline-full img,
 body.theme-dark .modal-close img,
 body.theme-dark .btn-header-reset img,
-body.theme-dark .page-btn img,
-body.theme-dark .header-upload-icon img {
+body.theme-dark .page-btn img {
   filter: brightness(0) invert(0.92);
+}
+
+/* Excel SVG Brand Color Integrity: NEVER invert or alter colors in any theme or container */
+img[src*="excel.svg"],
+body.theme-dark img[src*="excel.svg"],
+.header-upload-icon img,
+body.theme-dark .header-upload-icon img,
+.upload-hero-icon img,
+body.theme-dark .upload-hero-icon img,
+.demo-file-icon img,
+body.theme-dark .demo-file-icon img,
+.banner-pill img[src*="excel.svg"],
+body.theme-dark .banner-pill img[src*="excel.svg"],
+img.no-invert,
+body.theme-dark img.no-invert {
+  filter: none !important;
+  opacity: 1 !important;
 }
 
 /* ==========================================================================

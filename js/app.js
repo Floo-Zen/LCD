@@ -1345,14 +1345,19 @@
 
     const progressEl = $('#loanProgress');
     if (progressEl) {
-      progressEl.innerHTML = itemsToRender.map(x =>
-        meter(x.loanId, x.progress, 100, `${pct(x.progress, 1)} • ${fmtMoney(x.principalReceived)}`, x.dpd > 0 ? 'red' : (x.progress >= 100 ? 'green' : ''))
-      ).join('');
+      progressEl.innerHTML = itemsToRender.map(x => {
+        const isOverdue = x.dpd > 0;
+        const isComplete = x.progress >= 100;
+        const badgeCls = isOverdue ? 'pct-overdue' : (isComplete ? 'pct-complete' : 'pct-active');
+        const fillCls = isOverdue ? 'red' : (isComplete ? 'green' : '');
+        const displayHtml = `<span class="meter-pct-badge ${badgeCls}">${pct(x.progress, 1)}</span><span class="meter-amount">${fmtMoney(x.principalReceived)}</span>`;
+        return meter(x.loanId, x.progress, 100, displayHtml, fillCls, true);
+      }).join('');
     }
   }
 
   // Analytics View Content
-  function meter(label, value, max, display, cls = '') {
+  function meter(label, value, max, display, cls = '', isRawHtml = false) {
     const fillW = Math.min(100, max ? (value / max) * 100 : 0);
     return `
       <div class="meter-row">
@@ -1360,7 +1365,7 @@
         <div class="meter-track">
           <div class="meter-fill ${cls}" style="width: ${fillW}%"></div>
         </div>
-        <span class="meter-value">${esc(display)}</span>
+        <span class="meter-value">${isRawHtml ? display : esc(display)}</span>
       </div>
     `;
   }
@@ -2011,13 +2016,22 @@
       const d3 = 800 + Math.floor(Math.random() * 150);  // ~800ms - 950ms (Step 3)
       const d4 = 4000 - (d1 + d2 + d3);                 // remaining ~550ms - 800ms (Step 4)
 
+      // Start strictly from 0%
       showProcessingProgress(
+        'Processing Manual Lending Report',
+        'Initiating secure browser sandbox & checking file headers...',
+        'Step 1 of 4: Initializing verification',
+        0
+      );
+      await sleep(180);
+
+      updateProcessingProgress(
         'Processing Manual Lending Report',
         'Inspecting binary magic byte signatures & container integrity...',
         'Step 1 of 4: Inspecting binary signatures',
         25
       );
-      await sleep(d1);
+      await sleep(Math.max(100, d1 - 180));
 
       const data = await file.arrayBuffer();
 
@@ -2127,7 +2141,7 @@
         'Fetching Demo Report',
         'Retrieving sample LenDenClub Manual Lending Excel workbook...',
         'Step 1 of 4: Loading workbook asset',
-        15
+        0
       );
       const resp = await fetch('assets/demo/MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx');
       if (!resp.ok) throw new Error('Demo report could not be loaded from server.');
