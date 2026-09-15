@@ -38,18 +38,6 @@
           </a>
         </div>
 
-        <!-- Header Direct Upload Dropzone / Button -->
-        <div class="header-upload-zone" id="headerUploadZone" role="button" tabindex="0" title="Click or Drag &amp; Drop LenDenClub Excel report here">
-          <input type="file" id="headerFileInput" class="file-input-hidden" accept=".xlsx,.xls,.xlsm" aria-label="Upload report file">
-          <div class="header-upload-icon">
-            <img src="assets/icons/upload.svg" alt="Upload">
-          </div>
-          <div class="header-upload-info">
-            <span class="header-upload-title">Upload Excel</span>
-            <span class="header-upload-desc">Click or Drag &amp; Drop</span>
-          </div>
-        </div>
-
         <div class="topbar-right">
           <!-- Dynamic Report Date Chip (Standardized format: DD/MMM/YYYY) -->
           <div class="date-chip" id="dateChip" title="Report Coverage Period">
@@ -100,6 +88,18 @@
                   <span>Totals, yield &amp; reconciliation</span>
                 </div>
               </button>
+            </div>
+          </div>
+
+          <!-- Header Direct Upload Dropzone / Button (Positioned immediately to right of Export button; hidden on initial load) -->
+          <div class="header-upload-zone hidden" id="headerUploadZone" role="button" tabindex="0" title="Click or Drag &amp; Drop LenDenClub Excel report here">
+            <input type="file" id="headerFileInput" class="file-input-hidden" accept=".xlsx,.xls,.xlsm" aria-label="Upload report file">
+            <div class="header-upload-icon">
+              <img src="assets/icons/upload.svg" alt="Upload">
+            </div>
+            <div class="header-upload-info">
+              <span class="header-upload-title">Upload Excel</span>
+              <span class="header-upload-desc">Drag &amp; drop file here</span>
             </div>
           </div>
 
@@ -525,14 +525,10 @@
                     <option value="20">Show 20</option>
                     <option value="50">Show 50</option>
                   </select>
-                  <!-- Separate Export CSV & Export PDF options for this table -->
+                  <!-- Separate Export CSV option for this table -->
                   <button class="btn btn-export-csv" id="tableCsvBtn" type="button">
                     <img src="assets/icons/download.svg" alt="">
                     <span>Export CSV</span>
-                  </button>
-                  <button class="btn btn-outline-sm" id="tablePdfBtn" type="button" title="Print/Export Table as PDF">
-                    <img src="assets/icons/print.svg" alt="">
-                    <span>Export PDF</span>
                   </button>
                 </div>
               </div>
@@ -605,7 +601,7 @@
               <img src="assets/icons/shield.svg" alt="Security">
               <span><strong>100% Client-Side Privacy:</strong> All report parsing, calculations, and exports run locally inside your browser. No financial data ever leaves your device.</span>
             </div>
-            <div class="footer-version-tag">LenDenClub Analyzer v2.3.0</div>
+            <div class="footer-version-tag">LenDenClub Analyzer v2.4.0</div>
           </footer>
         </div>
       </main>

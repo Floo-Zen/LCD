@@ -15,7 +15,7 @@
   <p align="center">
     <a href="https://github.com/Bishal-279/LCD/stargazers"><img src="https://img.shields.io/github/stars/Bishal-279/LCD?style=for-the-badge&color=2563EB&logo=star&logoColor=white" alt="Stars"></a>
     <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
-    <img src="https://img.shields.io/badge/Version-2.3.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.3.0">
+    <img src="https://img.shields.io/badge/Version-2.4.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.4.0">
     <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
     <a href="https://lcd.bishalpersonal279.workers.dev"><img src="https://img.shields.io/badge/Live%20Deploy-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
@@ -38,7 +38,7 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDENCLUB LENDING DASHBOARD v2.3.0 — EXECUTIVE FINANCIAL WORKSTATION          │
+  │  LENDENCLUB LENDING DASHBOARD v2.4.0 — EXECUTIVE FINANCIAL WORKSTATION          │
   ├──────────────────────────────────────────────────────────────────────────────────┤
   │  • Bank Credited (Principal + Interest)       • 10 / 20 / 50 Row Pagination      │
   │  • 100% Client-Side Air-Gapped Privacy        • Standardized DD/MMM/YYYY Dates   │
@@ -293,7 +293,15 @@ Because LCD has zero backend dependencies, it can also run on any static host:
 
 ## 📜 Version Changelog
 
-### v2.3.0 (Current Release)
+### v2.4.0 (Current Release)
+- **Repositioned Header Upload Dropzone**: Moved the compact Upload Excel action into the topbar right section, immediately adjacent to the Export button, styled with an unmistakable dashed/dotted dropzone border.
+- **Context-Aware Header Upload Visibility**: Small header upload dropzone is automatically hidden when viewing the full-screen initial upload hero screen, and becomes active once a report is loaded.
+- **Streamlined Table Actions**: Removed redundant Export PDF button from All Loan Records table, standardizing institutional report printing via the main Export menu.
+- **Privacy-First Column Defaults**: Borrower Name column is now hidden by default (`borrowerName: false`) in the main loan table.
+- **Settings Column Descriptions**: Added descriptive italic explanations under each column toggle in the Settings drawer explaining the exact financial meaning of every data point.
+- **Persistent Column Preferences**: Automatically persists user-configured visible column toggles to browser `localStorage` across page reloads and sessions.
+
+### v2.3.0
 - **Complete SVG Icons Vector Overhaul**: Re-crafted all 33+ dashboard SVG icons using clean, mathematically balanced, pixel-perfect Lucide vector geometry with standardized 24x24 viewBoxes.
 - **Dynamic Theme-Aware SVG Icon Colors**: Integrated CSS filter matrix and SVG color tokens so every icon renders with high-contrast, beautiful styling across both Light and Dark themes (including pure-white priority badges and luminous colored category headers).
 - **Sun / Moon Theme Toggle**: Added custom `moon.svg` vector glyph so the topbar toggle intuitively transitions between Moon (Switch to Dark Theme) and Sun (Switch to Light Theme).
