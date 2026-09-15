@@ -46,9 +46,11 @@
   --npa-red-border: #fecaca;
   --npa-red-badge: #ef4444;
 
-  /* Typography Stacks */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  /* Financial Typography Stacks (4 Specialized Institutional Types) */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', Times, serif;
 
   /* Shadows & Elevations */
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
@@ -119,12 +121,48 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   background-color: var(--bg-canvas);
   color: var(--text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+}
+
+/* 1. Institutional Financial Headings & Display Types */
+h1, h2, h3, h4, h5, h6,
+.brand-title,
+.section-heading-title,
+.priority-card-label,
+.priority-card-value,
+.secondary-kpi-value,
+.inspector-card-val,
+.upload-hero-title,
+.processing-title,
+.modal-header h3,
+.drawer-title {
+  font-family: var(--font-display);
+}
+
+/* 2. Financial Numerical & Tabular Monospace Alignment */
+.num-cell,
+.mono-cell,
+.banner-pill-value,
+.inspector-loan-id,
+.timeline-meta-row,
+.dossier-item-val,
+.meter-value,
+.legend-value,
+.risk-stat-value,
+.table-loan-row td.num-cell {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+}
+
+/* 3. Executive Editorial Serif */
+.footer-brand-title {
+  font-family: var(--font-serif);
 }
 
 button, input, select, textarea {
