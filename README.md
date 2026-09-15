@@ -15,7 +15,7 @@
   <p align="center">
     <a href="https://github.com/Bishal-279/LCD/stargazers"><img src="https://img.shields.io/github/stars/Bishal-279/LCD?style=for-the-badge&color=2563EB&logo=star&logoColor=white" alt="Stars"></a>
     <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
-    <img src="https://img.shields.io/badge/Version-2.2.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.2.1">
+    <img src="https://img.shields.io/badge/Version-2.3.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.3.0">
     <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
     <a href="https://lcd.bishalpersonal279.workers.dev"><img src="https://img.shields.io/badge/Live%20Deploy-Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
@@ -38,7 +38,7 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDENCLUB LENDING DASHBOARD v2.1.0 — EXECUTIVE FINANCIAL WORKSTATION          │
+  │  LENDENCLUB LENDING DASHBOARD v2.3.0 — EXECUTIVE FINANCIAL WORKSTATION          │
   ├──────────────────────────────────────────────────────────────────────────────────┤
   │  • Bank Credited (Principal + Interest)       • 10 / 20 / 50 Row Pagination      │
   │  • 100% Client-Side Air-Gapped Privacy        • Standardized DD/MMM/YYYY Dates   │
@@ -293,7 +293,14 @@ Because LCD has zero backend dependencies, it can also run on any static host:
 
 ## 📜 Version Changelog
 
-### v2.2.1 (Current Release)
+### v2.3.0 (Current Release)
+- **Complete SVG Icons Vector Overhaul**: Re-crafted all 33+ dashboard SVG icons using clean, mathematically balanced, pixel-perfect Lucide vector geometry with standardized 24x24 viewBoxes.
+- **Dynamic Theme-Aware SVG Icon Colors**: Integrated CSS filter matrix and SVG color tokens so every icon renders with high-contrast, beautiful styling across both Light and Dark themes (including pure-white priority badges and luminous colored category headers).
+- **Sun / Moon Theme Toggle**: Added custom `moon.svg` vector glyph so the topbar toggle intuitively transitions between Moon (Switch to Dark Theme) and Sun (Switch to Light Theme).
+- **Mobile Long Filename Wrapping & Viewport Protection**: Fixed horizontal overflow on mobile screens (< 480px / 768px) caused by long 50+ character report filenames (`MANUAL_LENDING_REPORT_*.xlsx`) via robust `word-break: break-all` and `overflow-wrap: anywhere` container wrapping.
+- **Page-Wide Dark Theme Polish**: Comprehensive dark palette re-engineering across cards, hover states, tables, dropdowns, translucent status badges, chart containers, drawers, and modal overlays.
+
+### v2.2.1
 - **High-Fidelity Print & PDF Engine**: Enabled `-webkit-print-color-adjust: exact` and `print-color-adjust: exact` across all elements to ensure donut charts, bar charts, rate meters, and colored status accents render with full graphical fidelity in print preview and PDF exports.
 - **Paper Theme Calibration**: Added print-specific high-contrast color mappings so printed reports render with crisp backgrounds and clean card borders regardless of active display theme.
 

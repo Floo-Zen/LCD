@@ -228,6 +228,20 @@
     document.body.classList.remove('theme-light', 'theme-dark');
     document.body.classList.add(`theme-${theme}`);
     localStorage.setItem('ld_theme', theme);
+
+    const btn = $('#themeToggleBtn');
+    if (btn) {
+      const img = btn.querySelector('img');
+      if (theme === 'dark') {
+        if (img) img.src = 'assets/icons/sun.svg';
+        btn.title = 'Switch to Light Theme';
+        btn.setAttribute('aria-label', 'Switch to Light Theme');
+      } else {
+        if (img) img.src = 'assets/icons/moon.svg';
+        btn.title = 'Switch to Dark Theme';
+        btn.setAttribute('aria-label', 'Switch to Dark Theme');
+      }
+    }
   }
 
   function toggleTheme() {
@@ -517,7 +531,7 @@
 
     // Placeholder chart states
     const emptyDonut = `
-      <div class="donut-visual" style="background: #e2e8f0;">
+      <div class="donut-visual" style="background: var(--border-light);">
         <div class="donut-center-hole">
           <span class="donut-stat-main">0%</span>
           <span class="donut-stat-sub">No Data</span>

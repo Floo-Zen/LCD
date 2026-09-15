@@ -122,18 +122,47 @@
 
   .status-banner {
     flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .banner-left {
+    gap: 10px;
     align-items: flex-start;
-    gap: 14px;
   }
 
   .banner-right {
     width: 100%;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
     text-align: left;
   }
 
   .banner-file-details {
+    width: 100%;
     text-align: left;
+    min-width: 0;
+  }
+
+  .file-name-tag {
+    display: block;
+    width: 100%;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+
+  .file-name-tag strong {
+    display: inline;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+
+  .btn-info-pill {
+    width: 100%;
+    justify-content: center;
   }
 
   .priority-kpi-grid {
@@ -213,6 +242,107 @@
 
   .upload-hero-title {
     font-size: 20px;
+  }
+}
+
+/* Mobile Phones & Handhelds (under 480px) */
+@media (max-width: 480px) {
+  .topbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .topbar-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-upload-zone {
+    max-width: 165px;
+    padding: 4px 8px;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .main-body {
+    padding: 12px 10px 32px;
+  }
+
+  .credit-banner {
+    padding: 10px 12px;
+    font-size: 11px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .credit-text {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .credit-text code {
+    display: inline-block;
+    word-break: break-all;
+  }
+
+  .priority-card {
+    padding: 14px 14px 12px;
+  }
+
+  .priority-card-value {
+    font-size: 22px;
+  }
+
+  .raw-summary-card {
+    padding: 16px 12px;
+  }
+
+  .table-toolbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .search-box {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .filter-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .custom-select,
+  .btn-export-csv {
+    width: 100%;
+  }
+
+  .table-footer {
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .pagination-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .modal-card {
+    margin: 10px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .settings-drawer {
+    width: 100vw;
   }
 }
 
