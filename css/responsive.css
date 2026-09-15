@@ -44,54 +44,22 @@
   }
 }
 
-/* Tablets & Mobile Screens (under 920px: Off-canvas sidebar transition) */
+/* Tablets & Mobile Screens (under 920px: Responsive Header & Layout) */
 @media (max-width: 920px) {
-  :root {
-    --sidebar-w: 280px;
-  }
-
-  .sidebar {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    transform: translateX(-100%);
-    transition: transform 0.3s var(--ease);
-    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.3);
-    z-index: 80;
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
-  }
-
-  .mobile-close-btn {
-    display: block;
-  }
-
-  .sidebar-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(2px);
-    z-index: 75;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s var(--ease);
-  }
-
-  .sidebar-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .hamburger-btn {
-    display: flex;
-  }
-
   .topbar {
-    height: 68px;
-    padding: 0 18px;
+    height: auto;
+    min-height: 64px;
+    padding: 10px 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-upload-zone {
+    padding: 5px 10px;
+  }
+
+  .header-upload-desc {
+    display: none;
   }
 
   .page-title {
@@ -267,7 +235,6 @@
   }
 
   /* Hide interactive / non-printable UI controls */
-  .sidebar,
   .topbar,
   .table-toolbar,
   .table-footer,
@@ -278,7 +245,6 @@
   .settings-drawer,
   .drawer-overlay,
   .modal-overlay,
-  .sidebar-backdrop,
   .btn-header-reset,
   .upload-section,
   .error-alert,

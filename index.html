@@ -19,87 +19,34 @@
 </head>
 <body class="theme-light">
   <div class="app-layout">
-    <!-- Left Navigation Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <a href="#" class="brand-link" id="brandLogoBtn" title="Reset & Refresh Dashboard">
-          <div class="brand-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-              <rect width="40" height="40" rx="12" fill="#2563EB"/>
-              <path d="M12 26V18M18 26V13M24 26V20M30 26V10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="brand-info">
-            <span class="brand-title">LenDenClub</span>
-            <span class="brand-subtitle">Lending Dashboard</span>
-          </div>
-        </a>
-        <button class="mobile-close-btn" id="closeSidebarBtn" type="button" aria-label="Close menu">&times;</button>
-      </div>
-
-      <!-- Navigation links (Smooth scrolling navigation for single dashboard) -->
-      <nav class="sidebar-nav" aria-label="Main Navigation">
-        <a href="#overviewSection" class="nav-link active" data-nav="overview">
-          <span class="nav-icon"><img src="assets/icons/chart.svg" alt=""></span>
-          <span class="nav-text">Dashboard</span>
-        </a>
-        <a href="#recoverySection" class="nav-link" data-nav="recovery">
-          <span class="nav-icon"><img src="assets/icons/briefcase.svg" alt=""></span>
-          <span class="nav-text">Loan Portfolio</span>
-        </a>
-        <a href="#analyticsSection" class="nav-link" data-nav="analytics">
-          <span class="nav-icon"><img src="assets/icons/trend.svg" alt=""></span>
-          <span class="nav-text">Analytics</span>
-        </a>
-        <a href="#repaymentSection" class="nav-link" data-nav="repayment">
-          <span class="nav-icon"><img src="assets/icons/wallet.svg" alt=""></span>
-          <span class="nav-text">Repayments</span>
-        </a>
-        <a href="#riskSection" class="nav-link" data-nav="risk">
-          <span class="nav-icon"><img src="assets/icons/users.svg" alt=""></span>
-          <span class="nav-text">Borrower &amp; Risk</span>
-        </a>
-        <a href="#tableSection" class="nav-link" data-nav="table">
-          <span class="nav-icon"><img src="assets/icons/table.svg" alt=""></span>
-          <span class="nav-text">All Loans Table</span>
-        </a>
-        <a href="#reportSection" class="nav-link" data-nav="report">
-          <span class="nav-icon"><img src="assets/icons/download.svg" alt=""></span>
-          <span class="nav-text">Report &amp; Export</span>
-        </a>
-        <button type="button" class="nav-link nav-link-upload" id="sidebarUploadNavBtn">
-          <span class="nav-icon"><img src="assets/icons/upload.svg" alt=""></span>
-          <span class="nav-text">Upload New File</span>
-        </button>
-      </nav>
-
-      <!-- Sidebar Footer -->
-      <div class="sidebar-footer">
-        <div class="security-chip">
-          <img src="assets/icons/shield.svg" alt="Security">
-          <div>
-            <strong>100% Client-Side</strong>
-            <p>Data never leaves your browser</p>
-          </div>
-        </div>
-        <div class="sidebar-version">LenDenClub Analyzer v2.1.1</div>
-      </div>
-    </aside>
-
-    <!-- Sidebar Backdrop for Mobile -->
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-    <!-- Main Content Area -->
+    <!-- Main Full-Width Content Wrapper -->
     <div class="main-wrapper">
       <!-- Sticky Top Header Bar -->
       <header class="topbar">
         <div class="topbar-left">
-          <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Open sidebar menu">
-            <span></span><span></span><span></span>
-          </button>
-          <div class="topbar-headings">
-            <h1 class="page-title" id="pageTitle">LenDenClub Lending Dashboard</h1>
-            <p class="page-subtitle" id="pageSubtitle">Comprehensive P2P lending portfolio analysis and financial reporting.</p>
+          <a href="#" class="brand-link" id="brandLogoBtn" title="Reset &amp; Refresh Dashboard">
+            <div class="brand-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="#2563EB"/>
+                <path d="M12 26V18M18 26V13M24 26V20M30 26V10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <span class="brand-title">LenDenClub</span>
+              <span class="brand-subtitle">Lending Dashboard</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Header Direct Upload Dropzone / Button -->
+        <div class="header-upload-zone" id="headerUploadZone" role="button" tabindex="0" title="Click or Drag &amp; Drop LenDenClub Excel report here">
+          <input type="file" id="headerFileInput" class="file-input-hidden" accept=".xlsx,.xls,.xlsm" aria-label="Upload report file">
+          <div class="header-upload-icon">
+            <img src="assets/icons/upload.svg" alt="Upload">
+          </div>
+          <div class="header-upload-info">
+            <span class="header-upload-title">Upload Excel</span>
+            <span class="header-upload-desc">Click or Drag &amp; Drop</span>
           </div>
         </div>
 
@@ -123,6 +70,15 @@
               <img src="assets/icons/chevron-down.svg" class="dropdown-chevron" alt="">
             </button>
             <div class="export-menu hidden" id="headerExportMenu" role="menu">
+              <!-- Printable Report (PDF) positioned at TOP -->
+              <button class="export-menu-item export-menu-primary" id="exportPdfBtn" type="button" role="menuitem">
+                <img src="assets/icons/print.svg" alt="">
+                <div>
+                  <strong>Printable Report (PDF)</strong>
+                  <span>Complete dashboard printout</span>
+                </div>
+              </button>
+              <div class="export-menu-divider"></div>
               <button class="export-menu-item" id="exportAllLoansCsv" type="button" role="menuitem">
                 <img src="assets/icons/table.svg" alt="">
                 <div>
@@ -144,21 +100,8 @@
                   <span>Totals, yield &amp; reconciliation</span>
                 </div>
               </button>
-              <div class="export-menu-divider"></div>
-              <button class="export-menu-item" id="exportPdfBtn" type="button" role="menuitem">
-                <img src="assets/icons/print.svg" alt="">
-                <div>
-                  <strong>Printable Report (PDF)</strong>
-                  <span>Complete dashboard printout</span>
-                </div>
-              </button>
             </div>
           </div>
-
-          <!-- Print / PDF Button (Hidden until report is loaded) -->
-          <button class="icon-action-btn hidden" id="printBtn" type="button" aria-label="Print report" data-tooltip="Print full dashboard (PDF)">
-            <img src="assets/icons/print.svg" alt="">
-          </button>
 
           <!-- Theme Toggle Button -->
           <button class="icon-action-btn" id="themeToggleBtn" type="button" aria-label="Toggle light/dark theme" data-tooltip="Toggle light/dark theme">
@@ -658,7 +601,11 @@
 
           <!-- Footer -->
           <footer class="app-footer">
-            <p>All calculations run locally inside your browser. No financial data is sent to any server.</p>
+            <div class="footer-privacy-chip">
+              <img src="assets/icons/shield.svg" alt="Security">
+              <span><strong>100% Client-Side Privacy:</strong> All report parsing, calculations, and exports run locally inside your browser. No financial data ever leaves your device.</span>
+            </div>
+            <div class="footer-version-tag">LenDenClub Analyzer v2.2.0</div>
           </footer>
         </div>
       </main>

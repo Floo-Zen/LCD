@@ -236,37 +236,23 @@
   }
 
   // =========================================================================
-  // VIEW ROUTER: UNIFIED SINGLE DASHBOARD + UPLOAD SWITCHER
+  // VIEW SWITCHING (SINGLE MAIN DASHBOARD ARCHITECTURE)
   // =========================================================================
   function switchView(viewName) {
     if (viewName === 'upload') {
       state.activeView = 'upload';
       $('#uploadSection')?.classList.remove('hidden');
       $('#dashboardContent')?.classList.add('hidden');
-      $('#printBtn')?.classList.add('hidden');
       $('#headerExportWrap')?.classList.add('hidden');
       $('#resetBtn')?.classList.add('hidden');
       $('#headerExportMenu')?.classList.add('hidden');
-
-      const pageTitleEl = $('#pageTitle');
-      const pageSubtitleEl = $('#pageSubtitle');
-      if (pageTitleEl) pageTitleEl.textContent = 'Upload Report';
-      if (pageSubtitleEl) pageSubtitleEl.textContent = 'Select or drag & drop your official LenDenClub Manual Lending Excel workbook.';
     } else {
       state.activeView = 'dashboard';
       $('#uploadSection')?.classList.add('hidden');
       $('#dashboardContent')?.classList.remove('hidden');
-      $('#printBtn')?.classList.remove('hidden');
       $('#headerExportWrap')?.classList.remove('hidden');
       $('#resetBtn')?.classList.remove('hidden');
-
-      const pageTitleEl = $('#pageTitle');
-      const pageSubtitleEl = $('#pageSubtitle');
-      if (pageTitleEl) pageTitleEl.textContent = 'LenDenClub Lending Dashboard';
-      if (pageSubtitleEl) pageSubtitleEl.textContent = 'Comprehensive P2P lending portfolio analysis and financial reporting.';
     }
-
-    closeSidebar();
   }
 
   // =========================================================================
@@ -1224,10 +1210,10 @@
     const total = state.loans.length || 1;
 
     const rb = [
-      { label: '< 24%', test: v => v < 24 },
-      { label: '24% – 25.99%', test: v => v >= 24 && v < 26 },
-      { label: '26% – 28%', test: v => v >= 26 && v <= 28 },
-      { label: '> 28%', test: v => v > 28 }
+      { label: '<35%', test: v => v < 35 },
+      { label: '35–37.99%', test: v => v >= 35 && v < 38 },
+      { label: '38–40.99%', test: v => v >= 38 && v < 41 },
+      { label: '41%+', test: v => v >= 41 }
     ].map(b => ({ label: b.label, value: rates.filter(v => b.test(v)).length }));
 
     const sb = [
@@ -1510,6 +1496,8 @@
     state.progressPage = 1;
     const fileInput = $('#fileInput');
     if (fileInput) fileInput.value = '';
+    const headerFileInput = $('#headerFileInput');
+    if (headerFileInput) headerFileInput.value = '';
     clearError();
     renderEmptyStates();
     switchView('upload');
@@ -1526,17 +1514,6 @@
     $('#drawerOverlay').classList.remove('open');
   }
 
-  // Mobile Sidebar Drawer
-  function openSidebar() {
-    $('#sidebar').classList.add('open');
-    $('#sidebarBackdrop').classList.add('open');
-  }
-
-  function closeSidebar() {
-    $('#sidebar').classList.remove('open');
-    $('#sidebarBackdrop').classList.remove('open');
-  }
-
   // =========================================================================
   // INITIALIZATION & EVENT LISTENERS
   // =========================================================================
@@ -1545,19 +1522,57 @@
     applyTheme(state.theme);
     setupColumnToggles();
 
-    // 1. File Input & Upload Triggers
+    // 1. File Inputs & Upload Triggers (Hero Dropzone + Sticky Header Dropzone)
     const fileInput = $('#fileInput');
     if (fileInput) {
       fileInput.onchange = e => loadFile(e.target.files[0]);
     }
-
     $('#browseBtn')?.addEventListener('click', () => fileInput?.click());
-    $('#sidebarUploadNavBtn')?.addEventListener('click', () => {
-      fileInput?.click();
-      closeSidebar();
+
+    // Sticky Header Upload Dropzone & File Input
+    const headerUploadZone = $('#headerUploadZone');
+    const headerFileInput = $('#headerFileInput');
+
+    if (headerFileInput) {
+      headerFileInput.onchange = e => {
+        if (e.target.files && e.target.files[0]) {
+          loadFile(e.target.files[0]);
+        }
+      };
+    }
+
+    headerUploadZone?.addEventListener('click', () => {
+      headerFileInput?.click();
     });
 
-    // Dropzone for drag & drop
+    if (headerUploadZone) {
+      ['dragenter', 'dragover'].forEach(ev => {
+        headerUploadZone.addEventListener(ev, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          headerUploadZone.classList.add('drag-active');
+        });
+      });
+
+      ['dragleave', 'dragend'].forEach(ev => {
+        headerUploadZone.addEventListener(ev, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          headerUploadZone.classList.remove('drag-active');
+        });
+      });
+
+      headerUploadZone.addEventListener('drop', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        headerUploadZone.classList.remove('drag-active');
+        if (e.dataTransfer?.files?.length) {
+          loadFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    // Main Hero Dropzone for drag & drop
     const dz = $('#mainDropzone');
     if (dz) {
       ['dragenter', 'dragover'].forEach(ev => {
@@ -1581,7 +1596,6 @@
 
     // 2. Topbar Header Actions
     $('#themeToggleBtn')?.addEventListener('click', toggleTheme);
-    $('#printBtn')?.addEventListener('click', triggerPrint);
     $('#viewFileInfoBtn')?.addEventListener('click', showFileInfoModal);
     $('#closeFileInfoModal')?.addEventListener('click', closeFileInfoModal);
     $('#modalOkBtn')?.addEventListener('click', closeFileInfoModal);
@@ -1599,11 +1613,6 @@
     $('#settingsBtn')?.addEventListener('click', openDrawer);
     $('#closeDrawerBtn')?.addEventListener('click', closeDrawer);
     $('#drawerOverlay')?.addEventListener('click', closeDrawer);
-
-    // Mobile Sidebar Drawer
-    $('#hamburgerBtn')?.addEventListener('click', openSidebar);
-    $('#closeSidebarBtn')?.addEventListener('click', closeSidebar);
-    $('#sidebarBackdrop')?.addEventListener('click', closeSidebar);
 
     // 3. Header Export Dropdown Toggle & Actions
     const exportWrap = $('#headerExportWrap');
@@ -1701,46 +1710,13 @@
       renderPortfolioView();
     });
 
-    // 6. Unified Dashboard Smooth-Scroll Anchor Navigation
-    $$('.sidebar-nav a.nav-link').forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        if (!state.report) return;
-
-        const targetId = link.getAttribute('href');
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          $$('.sidebar-nav a.nav-link').forEach(l => l.classList.remove('active'));
-          link.classList.add('active');
-          closeSidebar();
-        }
-      });
-    });
-
-    // ScrollSpy to highlight active link based on scroll position
-    if (window.IntersectionObserver) {
-      const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            $$('.sidebar-nav a.nav-link').forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
-          }
-        });
-      }, { rootMargin: '-20% 0px -70% 0px' });
-
-      $$('section.section[id]').forEach(sec => sectionObserver.observe(sec));
-    }
-
-    // 7. Table Filters & Search
+    // 6. Table Filters & Search
     $('#loanSearch')?.addEventListener('input', applyFilters);
     ['#statusFilter', '#paymentFilter', '#dpdFilter'].forEach(id => {
       $(id)?.addEventListener('change', applyFilters);
     });
 
-    // 8. Column Defaults Reset
+    // 7. Column Defaults Reset
     $('#defaultsBtn')?.addEventListener('click', () => {
       state.columnPrefs = { ...DEFAULT_COLS };
       savePrefs();
@@ -1748,12 +1724,11 @@
       renderTable();
     });
 
-    // 9. Keyboard Shortcuts
+    // 8. Keyboard Shortcuts
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeDrawer();
         closeFileInfoModal();
-        closeSidebar();
         exportMenu?.classList.add('hidden');
       }
     });
