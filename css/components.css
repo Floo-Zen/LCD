@@ -379,35 +379,23 @@
 }
 
 .processing-icon-wrap {
-  position: relative;
-  width: 76px;
-  height: 76px;
+  width: 58px;
+  height: 58px;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.processing-spinner {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3.5px solid #e2e8f0;
-  border-top-color: #2563eb;
-  border-right-color: #38bdf8;
-  animation: spin 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
 .processing-inner-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-  z-index: 2;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.22);
   background: #0f172a;
 }
 
@@ -513,7 +501,7 @@
   background: var(--bg-surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-modal);
-  max-width: 540px;
+  max-width: 640px;
   width: 100%;
   overflow: hidden;
   animation: modalIn 0.2s var(--ease);
@@ -525,7 +513,7 @@
 }
 
 .modal-header {
-  padding: 16px 20px;
+  padding: 16px 22px;
   border-bottom: 1px solid var(--border-light);
   display: flex;
   align-items: center;
@@ -545,9 +533,65 @@
 }
 
 .modal-body {
-  padding: 20px;
-  max-height: 400px;
+  padding: 22px;
+  max-height: 75vh;
   overflow-y: auto;
+}
+
+/* Dossier Modal Styling */
+.modal-dossier-section {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.modal-dossier-section:last-child {
+  margin-bottom: 0;
+}
+
+.modal-dossier-title {
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--principal-blue-badge);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+}
+
+@media (max-width: 520px) {
+  .modal-dossier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modal-dossier-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modal-dossier-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.modal-dossier-value {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text-main);
+  word-break: break-word;
 }
 
 .modal-footer {

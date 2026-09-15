@@ -31,8 +31,7 @@
     // Print expansion flag
     isPrinting: false,
     // Loan Inspector state
-    selectedLoanId: null,
-    inspectorViewMode: 'tenure' // 'tenure' | 'monthly'
+    selectedLoanId: null
   };
 
   // View Metadata for Header Title/Subtitle synchronization
@@ -600,7 +599,7 @@
       ['coins', 'Total Invested', '₹0.00', 'Across 0 loans', 'Total principal capital disbursed across all loans.'],
       ['clock', 'Principal Outstanding', '₹0.00', '0.00% of total', 'Remaining unrecovered principal capital.'],
       ['briefcase', 'Platform Fee (Info)', '₹0.00', 'Already deducted', 'Platform fees already accounted for.'],
-      ['check-circle', 'Loans Repaid', '0 / 0', '0.00%', 'Count of loans with principal recovered.'],
+      ['check-circle', 'Loan Repaid/Repaying', '0 / 0', '0.00%', 'Count of loans with principal recovered or currently repaying.'],
       ['sync', 'Active Loans', '0', 'Total loans', 'Currently active loans.'],
       ['flag', 'Closed Loans', '0', 'Fully repaid', 'Loans marked as closed.']
     ].map(([icon, label, val, sub, tip]) => `
@@ -749,7 +748,7 @@
       { icon: 'coins', label: 'Total Invested', value: fmtMoney(r.summary.disbursed), sub: `Across ${d.total} loans`, tip: 'Total principal capital funded and disbursed across all portfolio loans.' },
       { icon: 'clock', label: 'Principal Outstanding', value: fmtMoney(r.summary.outstanding), sub: `${pct(d.remaining)} of total`, tip: 'Remaining unrecovered principal capital still active in the market.' },
       { icon: 'briefcase', label: 'Platform Fee (Info)', value: fmtMoney(r.summary.platformFee), sub: 'Already deducted', tip: 'LenDenClub platform and facilitation fees already accounted for in earnings.' },
-      { icon: 'check-circle', iconCls: 'green-bg', valCls: 'highlight-green', label: 'Loans Repaid', value: `${d.paid} / ${d.total}`, sub: pct((d.paid / d.total) * 100), tip: 'Count and percentage of loans with principal recovered or status closed.' },
+      { icon: 'check-circle', iconCls: 'green-bg', valCls: 'highlight-green', label: 'Loan Repaid/Repaying', value: `${d.paid} / ${d.total}`, sub: pct((d.paid / d.total) * 100), tip: 'Count and percentage of loans with principal recovered or currently repaying.' },
       { icon: 'sync', iconCls: 'blue-bg', label: 'Active Loans', value: String(d.active), sub: 'Total loans', tip: 'Currently ongoing loans not yet fully repaid or marked closed.' },
       { icon: 'flag', label: 'Closed Loans', value: String(d.closed), sub: 'Fully repaid', tip: 'Loans marked as closed by LenDenClub with full principal recovered.' }
     ];
@@ -1288,24 +1287,38 @@
     const summaryEl = $('#portfolioSummaryStats');
     if (summaryEl) {
       summaryEl.innerHTML = `
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+        <div class="portfolio-horizontal-grid">
           <div class="raw-item">
             <span class="raw-item-label">Total Disbursed</span>
-            <div class="raw-item-val" style="color: var(--principal-blue);">${fmtMoney(r.summary.disbursed)}</div>
+            <div class="raw-item-val" style="color: var(--principal-blue-badge); font-size: 16px;">${fmtMoney(r.summary.disbursed)}</div>
           </div>
           <div class="raw-item">
             <span class="raw-item-label">Recovered Principal</span>
-            <div class="raw-item-val" style="color: var(--bank-green);">${fmtMoney(r.summary.principalReceived)}</div>
+            <div class="raw-item-val" style="color: var(--bank-green-badge); font-size: 16px;">${fmtMoney(r.summary.principalReceived)}</div>
           </div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div class="raw-item">
             <span class="raw-item-label">Active Outstanding</span>
-            <div class="raw-item-val" style="color: var(--overdue-orange);">${fmtMoney(r.summary.outstanding)}</div>
+            <div class="raw-item-val" style="color: var(--overdue-orange-badge); font-size: 16px;">${fmtMoney(r.summary.outstanding)}</div>
           </div>
           <div class="raw-item">
-            <span class="raw-item-label">Recovery Rate</span>
-            <div class="raw-item-val">${pct(d.recovery)}</div>
+            <span class="raw-item-label">Capital Recovery Rate</span>
+            <div class="raw-item-val" style="color: var(--bank-green-badge); font-size: 16px;">${pct(d.recovery)}</div>
+          </div>
+        </div>
+        <div class="portfolio-horizontal-bar-wrap" style="margin-top: 14px;">
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; flex-wrap: wrap; gap: 8px;">
+            <span style="display: flex; align-items: center; gap: 6px;">
+              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--bank-green-badge);"></span>
+              Principal Recovered: ${pct(d.recovery)} (${fmtMoney(r.summary.principalReceived)})
+            </span>
+            <span style="display: flex; align-items: center; gap: 6px;">
+              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--overdue-orange-badge);"></span>
+              Principal Outstanding: ${pct(d.remaining)} (${fmtMoney(r.summary.outstanding)})
+            </span>
+          </div>
+          <div style="height: 10px; background: var(--bg-surface-subtle); border-radius: var(--radius-pill); overflow: hidden; display: flex; border: 1px solid var(--border-light);">
+            <div style="width: ${d.recovery}%; background: var(--bank-green-badge); transition: width 0.4s ease;"></div>
+            <div style="width: ${d.remaining}%; background: var(--overdue-orange-badge); transition: width 0.4s ease;"></div>
           </div>
         </div>
       `;
@@ -1586,7 +1599,6 @@
     emptyEl?.classList.add('hidden');
     detailsEl?.classList.remove('hidden');
 
-    const isMonthly = state.inspectorViewMode === 'monthly';
     const tenure = Math.max(1, Number(loan.tenure) || 12);
     const rate = Number(loan.rate) || 0;
     const disbursed = Number(loan.disbursed) || 0;
@@ -1597,7 +1609,7 @@
     const dpd = Number(loan.dpd) || 0;
     const pnl = loan.pnl != null ? Number(loan.pnl) : (totalRec - disbursed);
 
-    // Monthly calculations
+    // Monthly calculations for informational timeline display
     const r_m = (rate / 100) / 12;
     let emi = 0;
     if (r_m > 0 && tenure > 0) {
@@ -1605,13 +1617,10 @@
     } else {
       emi = disbursed / tenure;
     }
-    const monthlyPrincipal = disbursed / tenure;
-    const monthlyInterest = Math.max(0, emi - monthlyPrincipal);
 
     // Progress
     const recoveryPct = disbursed > 0 ? Math.min(100, (princRec / disbursed) * 100) : 0;
     const estMonthsCompleted = Math.min(tenure, Math.round((princRec / (disbursed || 1)) * tenure)) || (princRec > 0 ? 1 : 0);
-    const monthsRemaining = Math.max(0, tenure - estMonthsCompleted);
 
     const isOverdue = dpd > 0;
     const isFullyPaid = loan.status === 'CLOSED' || (disbursed > 0 && princRec >= disbursed);
@@ -1619,72 +1628,31 @@
     const statusBadgeClass = isOverdue ? 'badge-overdue' : (isFullyPaid ? 'badge-fully-paid' : (isRepaying ? 'badge-repaid' : 'badge-active'));
     const statusLabel = isOverdue ? 'Overdue' : (isFullyPaid ? 'Fully Paid' : (isRepaying ? 'Repaying' : 'Active'));
 
-    // Cards data based on isMonthly toggle
-    const cards = isMonthly ? [
-      {
-        label: 'Monthly EMI Installment',
-        scopeTag: 'Monthly-Wise',
-        scopeCls: 'tag-monthly',
-        val: fmtMoney(emi) + ' / mo',
-        sub: 'Scheduled monthly installment (Principal + Interest)',
-        tip: 'Monthly-Wise: Fixed monthly repayment obligation (EMI) calculated using standard amortization.'
-      },
-      {
-        label: 'Monthly Principal Portion',
-        scopeTag: 'Monthly-Wise',
-        scopeCls: 'tag-monthly',
-        val: fmtMoney(monthlyPrincipal) + ' / mo',
-        sub: `${pct((monthlyPrincipal / (emi || 1)) * 100)} of monthly EMI`,
-        tip: 'Monthly-Wise: Monthly capital recovery portion credited back to your account.'
-      },
-      {
-        label: 'Monthly Interest Yield',
-        scopeTag: 'Monthly-Wise',
-        scopeCls: 'tag-monthly',
-        val: fmtMoney(monthlyInterest) + ' / mo',
-        sub: `${pct(rate / 12, 2)} monthly interest rate`,
-        tip: 'Monthly-Wise: Net interest profit earned each month at contractual rate.'
-      },
-      {
-        label: 'Tenure Pace & Schedule',
-        scopeTag: 'Monthly-Wise',
-        scopeCls: 'tag-monthly',
-        val: `Month ${estMonthsCompleted} of ${tenure}`,
-        sub: `${monthsRemaining} monthly cycles remaining`,
-        tip: 'Monthly-Wise: Estimated progress of monthly installments servicing this loan.'
-      }
-    ] : [
+    // Pure Full-Tenure Portfolio Metrics
+    const cards = [
       {
         label: 'Disbursed Principal',
-        scopeTag: 'Full Tenure-Wise',
-        scopeCls: 'tag-tenure',
         val: fmtMoney(disbursed),
-        sub: `Funded across ${tenure} months contract`,
-        tip: 'Full Tenure-Wise: Total initial principal capital disbursed to the borrower.'
+        sub: `Contract duration: ${tenure} months`,
+        tip: 'Total initial principal capital disbursed to the borrower.'
       },
       {
         label: 'Principal Recovered',
-        scopeTag: 'Full Tenure-Wise',
-        scopeCls: 'tag-tenure',
         val: fmtMoney(princRec),
-        sub: `${pct(recoveryPct)} of total loan amount`,
-        tip: 'Full Tenure-Wise: Cumulative principal returned to your account to date.'
+        sub: `${pct(recoveryPct)} recovered of principal`,
+        tip: 'Cumulative principal returned to your account to date.'
       },
       {
         label: 'Total Interest Received',
-        scopeTag: 'Full Tenure-Wise',
-        scopeCls: 'tag-tenure',
         val: fmtMoney(intRec),
         sub: `${pct(rate, 2)} Annualized ROI (p.a.)`,
-        tip: 'Full Tenure-Wise: Cumulative interest earnings collected across this loan contract.'
+        tip: 'Cumulative interest earnings collected across this loan contract.'
       },
       {
         label: 'Outstanding Principal',
-        scopeTag: 'Full Tenure-Wise',
-        scopeCls: 'tag-tenure',
         val: fmtMoney(outstanding),
-        sub: outstanding === 0 ? 'Fully recovered' : `${pct((outstanding / (disbursed || 1)) * 100)} balance remaining`,
-        tip: 'Full Tenure-Wise: Remaining unrecovered principal capital active in the borrower account.'
+        sub: outstanding === 0 ? 'Fully recovered & closed' : `${pct((outstanding / (disbursed || 1)) * 100)} balance remaining`,
+        tip: 'Remaining unrecovered principal capital active in the borrower account.'
       }
     ];
 
@@ -1696,11 +1664,6 @@
           <span class="badge ${statusBadgeClass}">${statusLabel}</span>
           ${isOverdue ? `<span class="badge badge-overdue">${dpd} Days Past Due</span>` : `<span class="badge badge-active">0 DPD (On Time)</span>`}
         </div>
-        <div class="inspector-badges-row">
-          <span class="scope-indicator-badge ${isMonthly ? 'monthly-scope' : 'tenure-scope'}">
-            ${isMonthly ? 'Showing: Monthly-Wise Calculations' : 'Showing: Full Tenure-Wise Totals'}
-          </span>
-        </div>
       </div>
 
       <div class="inspector-metrics-grid">
@@ -1708,7 +1671,6 @@
           <div class="inspector-metric-card" data-tooltip="${esc(c.tip)}">
             <div class="inspector-card-top">
               <span class="inspector-card-label">${esc(c.label)}</span>
-              <span class="metric-scope-tag ${c.scopeCls}">${c.scopeTag}</span>
             </div>
             <div class="inspector-card-val">${c.val}</div>
             <div class="inspector-card-sub">${esc(c.sub)}</div>
@@ -1887,27 +1849,97 @@
     const r = state.report;
     if (!r) return;
 
+    const uniqueBorrowers = new Set(state.loans.map(x => x.borrowerName || x.loanId)).size;
+    const d = r.derived;
+
     $('#fileInfoModalBody').innerHTML = `
-      <div style="display: grid; gap: 12px; font-size: 13px;">
-        <div class="raw-item">
-          <span class="raw-item-label">File Name</span>
-          <div class="raw-item-val">${esc(state.fileName)}</div>
+      <!-- 1. Lender Account & Identity Details -->
+      <div class="modal-dossier-section">
+        <div class="modal-dossier-title">
+          <img src="assets/icons/users.svg" alt="" style="width: 15px; height: 15px;">
+          <span>Lender Account &amp; Identity</span>
         </div>
-        <div class="raw-item">
-          <span class="raw-item-label">Processed At</span>
-          <div class="raw-item-val">${esc(state.loadedAt)}</div>
+        <div class="modal-dossier-grid">
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Lender Account Name</span>
+            <span class="modal-dossier-value">${esc(r.lender.name || 'Verified Investor')}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">User / Investor ID</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono);">${esc(r.lender.userId || 'N/A')}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Registered Email</span>
+            <span class="modal-dossier-value">${esc(r.lender.email || 'N/A')}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Registered Mobile</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono);">${esc(r.lender.mobile || 'N/A')}</span>
+          </div>
+          <div class="modal-dossier-item" style="grid-column: 1 / -1;">
+            <span class="modal-dossier-label">Statement Coverage Period</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--principal-blue-badge);">${esc(dateText(r.from))} → ${esc(dateText(r.to))}</span>
+          </div>
         </div>
-        <div class="raw-item">
-          <span class="raw-item-label">Sheet Name</span>
-          <div class="raw-item-val">${esc(r.sheet)}</div>
+      </div>
+
+      <!-- 2. Portfolio & Lending Capital Summary -->
+      <div class="modal-dossier-section">
+        <div class="modal-dossier-title">
+          <img src="assets/icons/wallet.svg" alt="" style="width: 15px; height: 15px;">
+          <span>Lending &amp; Capital Position</span>
         </div>
-        <div class="raw-item">
-          <span class="raw-item-label">Total Loan Rows</span>
-          <div class="raw-item-val">${state.loans.length} rows processed</div>
+        <div class="modal-dossier-grid">
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Total Amount Lended (Disbursed)</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono); font-weight: 700;">${fmtMoney(r.summary.disbursed)}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Total Borrowers Count</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono);">${uniqueBorrowers} Borrowers (${state.loans.length} Loans)</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Principal Recovered</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--bank-green-badge);">${fmtMoney(r.summary.principalReceived)}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Interest Received</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--interest-purple-badge);">${fmtMoney(r.summary.interestReceived)}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Active Outstanding Capital</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: ${r.summary.outstanding > 0 ? 'var(--overdue-orange-badge)' : 'var(--text-main)'};">${fmtMoney(r.summary.outstanding)}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Capital Recovery Rate</span>
+            <span class="modal-dossier-value" style="font-family: var(--font-mono); color: var(--bank-green-badge);">${pct(d.recovery)}</span>
+          </div>
         </div>
-        <div class="raw-item">
-          <span class="raw-item-label">Privacy Verification</span>
-          <div class="raw-item-val" style="color: var(--bank-green);">Processed locally inside your web browser (0 external network calls).</div>
+      </div>
+
+      <!-- 3. Source Workbook Technical & Privacy Audit -->
+      <div class="modal-dossier-section">
+        <div class="modal-dossier-title">
+          <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
+          <span>Workbook Specifications &amp; Privacy Audit</span>
+        </div>
+        <div class="modal-dossier-grid">
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Source File Name</span>
+            <span class="modal-dossier-value filename-truncated" title="${esc(state.fileName)}">${esc(state.fileName)}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Primary Sheet Tab</span>
+            <span class="modal-dossier-value">${esc(r.sheet)}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Processed Timestamp</span>
+            <span class="modal-dossier-value">${esc(state.loadedAt)}</span>
+          </div>
+          <div class="modal-dossier-item">
+            <span class="modal-dossier-label">Local Air-Gapped Privacy</span>
+            <span class="modal-dossier-value" style="color: var(--bank-green-badge); font-size: 12px;">100% In-Browser Memory (Zero Network Egress)</span>
+          </div>
         </div>
       </div>
     `;
@@ -1973,13 +2005,19 @@
     }
 
     try {
+      // Natural 4-step progressive verification totaling exactly 4000ms (4.0s)
+      const d1 = 1350 + Math.floor(Math.random() * 200); // ~1350ms - 1550ms (Step 1)
+      const d2 = 1050 + Math.floor(Math.random() * 200); // ~1050ms - 1250ms (Step 2)
+      const d3 = 800 + Math.floor(Math.random() * 150);  // ~800ms - 950ms (Step 3)
+      const d4 = 4000 - (d1 + d2 + d3);                 // remaining ~550ms - 800ms (Step 4)
+
       showProcessingProgress(
         'Processing Manual Lending Report',
         'Inspecting binary magic byte signatures & container integrity...',
         'Step 1 of 4: Inspecting binary signatures',
         25
       );
-      await sleep(220);
+      await sleep(d1);
 
       const data = await file.arrayBuffer();
 
@@ -1996,7 +2034,7 @@
         'Step 2 of 4: SheetJS parsing & formula sanitization',
         55
       );
-      await sleep(280);
+      await sleep(d2);
 
       // 4. Hardened SheetJS Parsing (Disable formula traps, HTML rendering & optimize memory)
       const wb = XLSX.read(data, {
@@ -2014,7 +2052,7 @@
         'Step 3 of 4: Financial reconciliation & metric audit',
         85
       );
-      await sleep(260);
+      await sleep(d3);
 
       state.report = parsed.report;
       state.loans = parsed.loans;
@@ -2038,7 +2076,7 @@
         'Step 4 of 4: Finalizing dashboard state',
         100
       );
-      await sleep(200);
+      await sleep(d4);
 
       switchView('dashboard');
       hideProcessingProgress();
@@ -2419,19 +2457,7 @@
       });
     });
 
-    $('#viewModeTenureBtn')?.addEventListener('click', () => {
-      state.inspectorViewMode = 'tenure';
-      $('#viewModeTenureBtn')?.classList.add('active');
-      $('#viewModeMonthlyBtn')?.classList.remove('active');
-      renderLoanInspector();
-    });
 
-    $('#viewModeMonthlyBtn')?.addEventListener('click', () => {
-      state.inspectorViewMode = 'monthly';
-      $('#viewModeMonthlyBtn')?.classList.add('active');
-      $('#viewModeTenureBtn')?.classList.remove('active');
-      renderLoanInspector();
-    });
 
     // 9. Keyboard Shortcuts
     document.addEventListener('keydown', e => {

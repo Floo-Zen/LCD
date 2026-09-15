@@ -11,10 +11,10 @@
   <meta name="author" content="Ekatraya Technologies (https://ekatraya.com)">
   <title>LenDen Club Analytic Dashboard — Ekatraya Technologies</title>
   <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
-  <!-- Financial Typography: Inter (UI/Body), Plus Jakarta Sans (Display/Headings), JetBrains Mono (Financial Numerals), Newsreader (Institutional/Serif) -->
+  <!-- Financial Typography: Inter (UI/Body), Plus Jakarta Sans (Display/Headings), Roboto Mono (Clean Financial Numerals), Newsreader (Institutional/Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,600;1,6..72,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,600;1,6..72,700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <!-- SheetJS with Subresource Integrity (SRI) for local Excel parsing -->
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
@@ -317,51 +317,49 @@
               </article>
             </div>
 
-            <!-- Capital Recovery Split & Loan Progress List -->
-            <div class="two-column-grid" style="margin-top: 20px;">
-              <article class="card chart-box">
-                <div class="card-header">
-                  <div class="card-header-icon green-bg"><img src="assets/icons/coins.svg" alt=""></div>
-                  <div>
-                    <h3 class="card-title">Disbursed vs. Recovered Capital</h3>
-                    <p class="card-subtitle">Detailed portfolio balance totals</p>
-                  </div>
+            <!-- Disbursed vs. Recovered Capital (Full Horizontal Width) -->
+            <article class="card chart-box" style="margin-top: 20px;">
+              <div class="card-header">
+                <div class="card-header-icon green-bg"><img src="assets/icons/coins.svg" alt=""></div>
+                <div>
+                  <h3 class="card-title">Disbursed vs. Recovered Capital</h3>
+                  <p class="card-subtitle">Detailed portfolio balance totals</p>
                 </div>
-                <div class="card-body" id="portfolioSummaryStats"></div>
-              </article>
+              </div>
+              <div class="card-body" id="portfolioSummaryStats"></div>
+            </article>
 
-              <!-- Loan Progress with Pagination -->
-              <article class="card chart-box">
-                <div class="card-header" style="justify-content: space-between;">
-                  <div style="display: flex; gap: 12px; align-items: flex-start;">
-                    <div class="card-header-icon blue-bg"><img src="assets/icons/trend.svg" alt=""></div>
-                    <div>
-                      <h3 class="card-title">Loan Progress</h3>
-                      <p class="card-subtitle">Principal returned per borrower</p>
-                    </div>
-                  </div>
-                  <!-- Rows per page for progress list -->
-                  <div class="list-pagination-controls">
-                    <select class="custom-select custom-select-sm" id="progressPageSize" aria-label="Rows per page">
-                      <option value="10">10 rows</option>
-                      <option value="20">20 rows</option>
-                      <option value="50">50 rows</option>
-                    </select>
+            <!-- Loan Progress with Pagination (Placed Below) -->
+            <article class="card chart-box" style="margin-top: 20px;">
+              <div class="card-header" style="justify-content: space-between;">
+                <div style="display: flex; gap: 12px; align-items: flex-start;">
+                  <div class="card-header-icon blue-bg"><img src="assets/icons/trend.svg" alt=""></div>
+                  <div>
+                    <h3 class="card-title">Loan Progress</h3>
+                    <p class="card-subtitle">Principal returned per borrower</p>
                   </div>
                 </div>
-                <div class="card-body">
-                  <div class="meter-list progress-meter-list" id="loanProgress"></div>
-                  <!-- Pagination Bar for Progress -->
-                  <div class="pagination-footer" id="progressPaginationFooter">
-                    <span class="pagination-info" id="progressPageInfo">Page 1 of 1</span>
-                    <div class="pagination-nav">
-                      <button class="page-btn" id="progressPrevBtn" type="button" aria-label="Previous page">&lsaquo;</button>
-                      <button class="page-btn" id="progressNextBtn" type="button" aria-label="Next page">&rsaquo;</button>
-                    </div>
+                <!-- Rows per page for progress list -->
+                <div class="list-pagination-controls">
+                  <select class="custom-select custom-select-sm" id="progressPageSize" aria-label="Rows per page">
+                    <option value="10">10 rows</option>
+                    <option value="20">20 rows</option>
+                    <option value="50">50 rows</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="meter-list progress-meter-list" id="loanProgress"></div>
+                <!-- Pagination Bar for Progress -->
+                <div class="pagination-footer" id="progressPaginationFooter">
+                  <span class="pagination-info" id="progressPageInfo">Page 1 of 1</span>
+                  <div class="pagination-nav">
+                    <button class="page-btn" id="progressPrevBtn" type="button" aria-label="Previous page">&lsaquo;</button>
+                    <button class="page-btn" id="progressNextBtn" type="button" aria-label="Next page">&rsaquo;</button>
                   </div>
                 </div>
-              </article>
-            </div>
+              </div>
+            </article>
           </section>
 
           <!-- SECTION C: ANALYTICS (Rates, Scores, Insights) -->
@@ -596,13 +594,13 @@
             </div>
           </section>
 
-          <!-- SECTION F2: SPECIFIC LOAN DEEP-DIVE INSPECTOR (MONTHLY VS FULL TENURE) -->
+          <!-- SECTION F2: SPECIFIC LOAN DEEP-DIVE INSPECTOR (FULL TENURE) -->
           <section class="section" id="loanInspectorSection" data-section="inspector">
             <div class="section-heading">
               <div class="section-heading-row">
                 <div>
                   <h2 class="section-heading-title">Loan Deep-Dive Inspector</h2>
-                  <p class="section-heading-sub">Inspect individual loan metrics, borrower repayment schedule, and monthly system vs. full-tenure performance.</p>
+                  <p class="section-heading-sub">Inspect individual loan metrics, borrower repayment schedule, and complete contractual performance.</p>
                 </div>
                 <div class="inspector-controls-bar">
                   <div class="inspector-select-wrap">
@@ -610,10 +608,6 @@
                     <select class="custom-select inspector-select" id="loanSelectDropdown" aria-label="Select loan ID to inspect">
                       <option value="">Awaiting report upload...</option>
                     </select>
-                  </div>
-                  <div class="inspector-toggle-group">
-                    <button class="view-toggle-btn active" id="viewModeTenureBtn" type="button" data-tooltip="Show cumulative metrics across the complete loan tenure">Full Tenure View</button>
-                    <button class="view-toggle-btn" id="viewModeMonthlyBtn" type="button" data-tooltip="Show metrics calculated on a monthly installment basis">Monthly-Wise View</button>
                   </div>
                 </div>
               </div>
@@ -751,7 +745,6 @@
   <div class="processing-overlay hidden" id="processingOverlay" aria-live="polite" role="status">
     <div class="processing-card">
       <div class="processing-icon-wrap">
-        <div class="processing-spinner"></div>
         <div class="processing-inner-logo">
           <img src="assets/logo/logo.svg" alt="LenDen Club Logo">
         </div>

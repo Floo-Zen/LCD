@@ -336,19 +336,20 @@ body.theme-dark .credit-banner {
 }
 
 .priority-card-value {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--font-sans);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.15;
   margin-bottom: 4px;
   font-variant-numeric: tabular-nums;
 }
 
-.priority-card.card-bank .priority-card-value { color: var(--bank-green); }
-.priority-card.card-principal .priority-card-value { color: var(--principal-blue); }
-.priority-card.card-interest .priority-card-value { color: var(--interest-purple); }
-.priority-card.card-overdue .priority-card-value { color: var(--overdue-orange); }
-.priority-card.card-npa .priority-card-value { color: var(--npa-red); }
+.priority-card.card-bank .priority-card-value { color: var(--bank-green-badge); }
+.priority-card.card-principal .priority-card-value { color: var(--principal-blue-badge); }
+.priority-card.card-interest .priority-card-value { color: var(--interest-purple-badge); }
+.priority-card.card-overdue .priority-card-value { color: var(--overdue-orange-badge); }
+.priority-card.card-npa .priority-card-value { color: var(--npa-red-badge); }
 
 .priority-card-sub {
   font-size: 11.5px;
@@ -522,32 +523,7 @@ body.theme-dark .credit-banner {
   min-width: 220px;
 }
 
-.inspector-toggle-group {
-  display: inline-flex;
-  padding: 3px;
-  background: var(--bg-surface-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-pill);
-  gap: 4px;
-}
 
-.view-toggle-btn {
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  border: none;
-  background: transparent;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.view-toggle-btn.active {
-  background: var(--bg-surface);
-  color: var(--principal-blue-badge);
-  box-shadow: var(--shadow-xs);
-}
 
 .loan-inspector-card {
   background: #ffffff;
@@ -619,37 +595,6 @@ body.theme-dark .credit-banner {
   color: var(--text-secondary);
 }
 
-.inspector-badges-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.scope-indicator-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 11px;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.scope-indicator-badge.tenure-scope {
-  background: rgba(37, 99, 235, 0.1);
-  border: 1px solid rgba(37, 99, 235, 0.25);
-  color: var(--principal-blue-badge);
-}
-
-.scope-indicator-badge.monthly-scope {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: var(--bank-green-badge);
-}
-
 .inspector-metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -700,30 +645,9 @@ body.theme-dark .credit-banner {
   color: var(--text-secondary);
 }
 
-.metric-scope-tag {
-  font-size: 9.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 4px;
-  letter-spacing: 0.03em;
-}
-
-.metric-scope-tag.tag-tenure {
-  background: rgba(37, 99, 235, 0.08);
-  color: var(--principal-blue-badge);
-  border: 1px solid rgba(37, 99, 235, 0.2);
-}
-
-.metric-scope-tag.tag-monthly {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--bank-green-badge);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
 .inspector-card-val {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -819,4 +743,23 @@ body.theme-dark .credit-banner {
   font-size: 13px;
   font-weight: 700;
   color: var(--text-main);
+}
+
+/* Horizontal Portfolio Statistics Grid */
+.portfolio-horizontal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .portfolio-horizontal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-horizontal-grid {
+    grid-template-columns: 1fr;
+  }
 }
