@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="theme-color" content="#0B1526">
   <meta name="description" content="LenDenClub Manual Lending Document Analytics Dashboard by Ekatraya Technologies. 100% private, client-side P2P portfolio analysis.">
   <meta name="author" content="Ekatraya Technologies (https://ekatraya.com)">
@@ -14,8 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <!-- SheetJS for local Excel parsing -->
-  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS with Subresource Integrity (SRI) for local Excel parsing -->
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
   <script defer src="js/demo-data.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -645,7 +648,7 @@
               <span>A product of <a href="https://ekatraya.com" target="_blank" rel="noopener noreferrer"><strong>Ekatraya Technologies</strong></a> • Contact: <a href="mailto:admin@ekatraya.com">admin@ekatraya.com</a></span>
               <span class="footer-scope-note">Engineered exclusively for LenDenClub App's Manual Lending Document Analytics</span>
             </div>
-            <div class="footer-version-tag">LenDenClub Analyzer v2.5.0</div>
+            <div class="footer-version-tag">LenDenClub Analyzer v2.5.1</div>
           </footer>
         </div>
       </main>

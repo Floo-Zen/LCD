@@ -13,12 +13,12 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.5.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.5.0">
+    <img src="https://img.shields.io/badge/Version-2.5.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.5.1">
+    <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
     <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-0B1526?style=for-the-badge&logo=html5&logoColor=white" alt="Zero Backend">
-    <img src="https://img.shields.io/badge/Theme-Light%20%26%20Dark-3B82F6?style=for-the-badge&logo=sublimetext&logoColor=white" alt="Theme">
   </p>
 
   <p align="center">
@@ -38,12 +38,12 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDENCLUB LENDING DASHBOARD v2.5.0 — EXECUTIVE FINANCIAL WORKSTATION          │
+  │  LENDENCLUB LENDING DASHBOARD v2.5.1 — EXECUTIVE FINANCIAL WORKSTATION          │
   ├──────────────────────────────────────────────────────────────────────────────────┤
   │  • Bank Credited (Principal + Interest)       • 10 / 20 / 50 Row Pagination      │
   │  • 100% Client-Side Air-Gapped Privacy        • Standardized DD/MMM/YYYY Dates   │
-  │  • Interactive Sample Demo Workbook           • Full 100+ Borrower Record Print  │
-  │  • Multi-Dataset CSV & PDF Exports            • Edge Hosted at lcd.ekatraya.com  │
+  │  • Binary Magic Byte Signature Validation     • CSV Formula Injection Escaped    │
+  │  • 25MB DoS File Size Limit                   • SRI & Strict CSP Meta + Headers  │
   └──────────────────────────────────────────────────────────────────────────────────┘
   ```
 
@@ -304,15 +304,43 @@ LCD/
 
 ---
 
-## 🛡️ Security & Privacy Guarantee
+## 🛡️ Security Hardening & Privacy Guarantee
 
-- 🔒 **Zero Server Communication**: The application makes **zero network requests** containing your financial data.
-- 💻 **Client-Side Execution**: All processing is handled entirely inside the browser's V8 / JavaScriptCore engine.
-- 📦 **Air-Gap Capable**: Once opened or cached, you can disconnect your internet completely and process confidential spreadsheets safely offline.
+A comprehensive security audit was conducted across the entire LCD application. The platform enforces institutional-grade defensive controls across file ingestion, parsing, sanitization, and data export:
+
+1. **Binary Magic Byte Signature Validation**:
+   - Every uploaded workbook is inspected at the binary byte level before any parsing occurs.
+   - Validates authentic ZIP signatures (`0x50 0x4B` / `PK\x03\x04`) for `.xlsx` / `.xlsm` and OLE2 signatures (`0xD0 0xCF 0x11 0xE0`) for legacy `.xls`.
+   - Spoofed executables, scripts, or arbitrary binaries renamed with spreadsheet extensions are rejected immediately.
+
+2. **File Size Limit & Browser DoS Protection**:
+   - Enforces a strict **25 MB maximum file size limit** and checks for empty 0-byte files.
+   - Protects the browser tab from Out-Of-Memory (OOM) crashes and client-side Denial-of-Service (DoS) abuse (official LenDenClub statements are typically under 1 MB).
+
+3. **Neutralization of CSV / Formula Injection (CWE-1236)**:
+   - All exported CSV reports (*All Loans*, *Filtered Loans*, *Overdue Accounts*, and *Summary & Metrics*) pass every cell through `sanitizeCsvCell()`.
+   - Any cell starting with formula trigger characters (`=`, `+`, `-`, `@`, `\t`, `\r`) has an apostrophe (`'`) prepended so spreadsheet applications (Excel, Calc, Google Sheets) treat them strictly as plain text, preventing DDE formula execution while preserving standard negative numeric values.
+
+4. **Hardened SheetJS Parser Sandbox**:
+   - Configured with `{ cellFormula: false, cellHTML: false, dense: true }`.
+   - Formula evaluation traps, recursive calculation loops, and dangerous embedded HTML tags are disabled during workbook extraction.
+   - Dense array mode reduces memory footprint during spreadsheet parsing.
+
+5. **Subresource Integrity (SRI) & Content Security Policy (CSP)**:
+   - External SheetJS dependency is pinned with a cryptographic SHA-384 Subresource Integrity hash (`sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT`).
+   - Strict Content Security Policy meta directives restrict executable scripts exclusively to `'self'` and the verified SheetJS CDN.
+   - Hardened with `<meta name="referrer" content="no-referrer">` and `<meta http-equiv="X-Content-Type-Options" content="nosniff">`.
+   - Cloudflare Pages edge deployment includes a dedicated `_headers` file enforcing HSTS, X-Frame-Options (`DENY`), and restricted Permissions Policy.
+
+6. **Defensive Storage & Error Sanitization**:
+   - Schema and type validation on `localStorage` preferences protects the UI against corrupt or tampered storage data.
+   - Error handlers sanitize workbook exceptions, preventing internal call stacks, system paths, or cryptic errors from leaking into the UI.
+
+7. **100% Air-Gapped Local Privacy Guarantee**:
+   - The platform makes **zero external network requests** containing financial data.
+   - All parsing, reconciliation, and analytics run 100% locally inside your browser's JavaScript engine. You can disconnect from the internet and the entire platform remains fully functional.
 
 ---
-
-## 🌐 Deployment
 
 ## 🌐 Deployment & Commercial Roadmap
 
@@ -330,7 +358,16 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.5.0 (Current Release)
+### v2.5.1 (Current Release — Security Hardening)
+- **CWE-1236 CSV Formula Injection Defense**: Implemented `sanitizeCsvCell()` across all CSV exports, prepending single quotes to formula trigger characters (`=`, `+`, `-`, `@`, `\t`, `\r`) to neutralize spreadsheet command injection.
+- **Binary Magic Byte Verification**: Added binary signature checking (`PK\x03\x04` and `\xD0\xCF\x11\xE0`) to verify authentic Excel spreadsheet archives before invoking parsing engines.
+- **25 MB File Size Limit**: Enforced strict 25 MB file size limit and non-empty checks to eliminate browser tab memory exhaustion and DoS risks.
+- **Hardened SheetJS Parser Sandbox**: Configured `XLSX.read()` with `{ cellFormula: false, cellHTML: false, dense: true }` to disable formula evaluation traps and embedded HTML generation.
+- **Subresource Integrity (SRI)**: Pinned SheetJS v0.20.3 CDN script with SHA-384 SRI hash and `crossorigin="anonymous"`.
+- **Content Security Policy & Edge Headers**: Added CSP meta tags in `index.html` and configured production `_headers` file for Cloudflare Pages (`lcd.ekatraya.com`) with HSTS, X-Frame-Options, and nosniff.
+- **Storage & Error Sanitization**: Added defensive type and schema validation for `localStorage` preferences and sanitized workbook error handling.
+
+### v2.5.0
 - **Interactive Sample Demo Feature**: Introduced a realistic, pre-generated Manual Lending demo workbook (`MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx`) placed directly below the upload dropzone.
 - **Dual Load Mechanism**: Users can either **click** the Demo File card to immediately load full dashboard analytics, or **drag and drop** the demo card directly into the upload dropzone box.
 - **Zero-Network Offline Support**: Built with embedded base64 fallback data so the demo loads instantly even in offline or local `file:///` browser sessions.

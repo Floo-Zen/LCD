@@ -19,7 +19,7 @@
     fileName: '',
     loadedAt: '',
     activeView: 'upload', // 'upload' | 'dashboard'
-    theme: localStorage.getItem('ld_theme') || 'light',
+    theme: localStorage.getItem('ld_theme') === 'dark' ? 'dark' : 'light',
     columnPrefs: {},
     // Pagination states
     tablePage: 1,
@@ -122,6 +122,47 @@
   };
   const esc = s => String(s ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
 
+  // Security Hardening Constants & Helpers
+  const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB max security limit
+
+  // File binary signature verification (ZIP for XLSX/XLSM, OLE2 for legacy XLS)
+  function validateFileSignature(buffer, fileName) {
+    if (!buffer || buffer.byteLength < 4) return false;
+    const bytes = new Uint8Array(buffer, 0, 4);
+    // Standard ZIP signature (0x50 0x4B 0x03 0x04) or general PK header
+    const isZip = bytes[0] === 0x50 && bytes[1] === 0x4B;
+    // Legacy OLE2 compound document signature (0xD0 0xCF 0x11 0xE0)
+    const isOle2 = bytes[0] === 0xD0 && bytes[1] === 0xCF && bytes[2] === 0x11 && bytes[3] === 0xE0;
+
+    const ext = String(fileName || '').slice(String(fileName || '').lastIndexOf('.')).toLowerCase();
+    if (ext === '.xlsx' || ext === '.xlsm') return isZip;
+    if (ext === '.xls') return isOle2 || isZip;
+    return isZip || isOle2;
+  }
+
+  // Neutralize CSV Formula Injection (CWE-1236)
+  function sanitizeCsvCell(v) {
+    if (v == null || v === '') return '""';
+    if (typeof v === 'number' && Number.isFinite(v)) {
+      return String(v);
+    }
+    let s = String(v);
+    // Allow pure standard numbers without prepending apostrophe
+    if (/^-?\d+(\.\d+)?$/.test(s.trim())) {
+      return `"${s.trim()}"`;
+    }
+    // Prepend single quote to neutralize formula trigger characters (=, +, -, @, \t, \r)
+    if (/^[=+\-@\t\r]/.test(s) || /^[=+\-@]/.test(s.trimStart())) {
+      s = "'" + s;
+    }
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
+  // Prevent path traversal and control characters in exported filenames
+  function sanitizeFilename(name) {
+    return String(name || '').replace(/[/\\?%*:|"<>]/g, '_').trim() || 'report';
+  }
+
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   function formatDDMMMYYYY(d, m, y) {
@@ -191,18 +232,27 @@
     if (el) el.classList.add('hidden');
   }
 
-  // Preferences Storage
+  // Preferences Storage with Defensive Validation
   function readPrefs() {
     try {
       const saved = localStorage.getItem('ld_columns_v24');
       if (saved) {
-        state.columnPrefs = { ...DEFAULT_COLS, ...JSON.parse(saved) };
-      } else {
-        state.columnPrefs = { ...DEFAULT_COLS };
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const clean = { ...DEFAULT_COLS };
+          COLS.forEach(col => {
+            if (col.k in parsed && typeof parsed[col.k] === 'boolean') {
+              clean[col.k] = parsed[col.k];
+            }
+          });
+          state.columnPrefs = clean;
+          return;
+        }
       }
     } catch {
-      state.columnPrefs = { ...DEFAULT_COLS };
+      // Fallback on corrupt JSON
     }
+    state.columnPrefs = { ...DEFAULT_COLS };
   }
 
   function savePrefs() {
@@ -979,14 +1029,16 @@
   // EXPORT FUNCTIONS (CSV & FULL PRINT/PDF ENGINE)
   // =========================================================================
   function downloadCsv(csvContent, filename) {
+    const safeName = sanitizeFilename(filename);
     const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = safeName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function getTodayDateStr() {
@@ -1011,7 +1063,7 @@
         })
       ])
     ];
-    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const csv = rows.map(r => r.map(v => sanitizeCsvCell(v)).join(',')).join('\r\n');
     downloadCsv(csv, `LenDenClub_All_Loans_${getTodayDateStr()}.csv`);
   }
 
@@ -1029,7 +1081,7 @@
         })
       ])
     ];
-    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const csv = rows.map(r => r.map(v => sanitizeCsvCell(v)).join(',')).join('\r\n');
     downloadCsv(csv, `LenDenClub_Loans_Filtered_${getTodayDateStr()}.csv`);
   }
 
@@ -1065,7 +1117,7 @@
         })
       ])
     ];
-    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const csv = rows.map(r => r.map(v => sanitizeCsvCell(v)).join(',')).join('\r\n');
     downloadCsv(csv, `LenDenClub_Overdue_Accounts_${getTodayDateStr()}.csv`);
   }
 
@@ -1079,15 +1131,15 @@
 
     const lines = [
       ['LenDenClub Portfolio Summary & Metrics Report'],
-      ['Generated On', `"${state.loadedAt}"`],
-      ['Source File', `"${state.fileName}"`],
-      ['Report Period', `"${dateText(r.from)} to ${dateText(r.to)}"`],
+      ['Generated On', state.loadedAt],
+      ['Source File', state.fileName],
+      ['Report Period', `${dateText(r.from)} to ${dateText(r.to)}`],
       [],
       ['LENDER ACCOUNT DETAILS'],
-      ['Lender Name', `"${l.name || 'Private Lender'}"`],
-      ['User ID', `"${l.userId || '—'}"`],
-      ['Registered Email', `"${l.email || '—'}"`],
-      ['Registered Mobile', `"${l.mobile || '—'}"`],
+      ['Lender Name', l.name || 'Private Lender'],
+      ['User ID', l.userId || '—'],
+      ['Registered Email', l.email || '—'],
+      ['Registered Mobile', l.mobile || '—'],
       [],
       ['PRIMARY FINANCIAL METRICS (₹)'],
       ['Bank Credited (Principal + Interest)', d.bankCredit.toFixed(2)],
@@ -1113,7 +1165,7 @@
       ['Average Borrower Score', d.avgScore.toFixed(0)]
     ];
 
-    const csv = lines.map(r => r.join(',')).join('\r\n');
+    const csv = lines.map(r => r.map(v => sanitizeCsvCell(v)).join(',')).join('\r\n');
     downloadCsv(csv, `LenDenClub_Portfolio_Summary_${getTodayDateStr()}.csv`);
   }
 
@@ -1465,11 +1517,22 @@
     $('#fileInfoModal').classList.add('hidden');
   }
 
-  // Load Report Workflow
+  // Load Report Workflow with Strict Security Checks
   async function loadFile(file) {
     clearError();
     if (!file) return;
 
+    // 1. File Size Verification (Prevent Browser Tab Denial-of-Service / OOM crashes)
+    if (file.size === 0) {
+      setError('The selected file is empty (0 bytes). Please upload a valid Excel report.');
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      setError(`File size exceeds the 25 MB security limit (${(file.size / (1024 * 1024)).toFixed(1)} MB). Official LenDenClub reports are typically under 1 MB.`);
+      return;
+    }
+
+    // 2. File Extension Verification
     if (!/\.(xlsx|xls|xlsm)$/i.test(file.name)) {
       setError('Please select a valid Excel report (.xlsx, .xls, or .xlsm).');
       return;
@@ -1482,7 +1545,21 @@
 
     try {
       const data = await file.arrayBuffer();
-      const wb = XLSX.read(data, { type: 'array', cellDates: true });
+
+      // 3. Binary Magic Byte Signature Verification (Verify real ZIP / OLE2 container)
+      if (!validateFileSignature(data, file.name)) {
+        setError('Invalid file format: File signature verification failed. The file contents do not match an authentic Excel spreadsheet archive.');
+        return;
+      }
+
+      // 4. Hardened SheetJS Parsing (Disable formula traps, HTML rendering & optimize memory)
+      const wb = XLSX.read(data, {
+        type: 'array',
+        cellDates: true,
+        dense: true,
+        cellFormula: false,
+        cellHTML: false
+      });
       const parsed = parseWorkbook(wb);
 
       state.report = parsed.report;
@@ -1502,8 +1579,19 @@
       renderAll();
       switchView('dashboard');
     } catch (err) {
-      console.error(err);
-      setError(err?.message || 'Could not parse this report. Please verify it is an official LenDenClub Manual Lending Excel file.');
+      console.error('Report parse exception:', err);
+      let message = 'Could not parse this report. Please verify it is an authentic LenDenClub Manual Lending Excel workbook.';
+      if (err && typeof err.message === 'string') {
+        const raw = err.message;
+        if (raw.includes('Compatible LenDenClub') || raw.includes('missing required columns') || raw.includes('no loan records')) {
+          message = raw;
+        } else if (raw.toLowerCase().includes('password') || raw.toLowerCase().includes('encrypted')) {
+          message = 'Password-protected workbooks cannot be parsed. Please provide an unencrypted report.';
+        } else if (raw.toLowerCase().includes('corrupt') || raw.toLowerCase().includes('zip') || raw.toLowerCase().includes('cfb')) {
+          message = 'The workbook appears to be damaged or corrupted. Please re-download it from LenDenClub.';
+        }
+      }
+      setError(message);
     }
   }
 
