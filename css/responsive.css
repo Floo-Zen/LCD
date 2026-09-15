@@ -213,10 +213,25 @@
     justify-content: center;
   }
 
-  .table-footer {
+  .table-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .table-footer,
+  .pagination-footer {
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     align-items: flex-start;
+  }
+
+  .pagination-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .insights-compact-list {
+    grid-template-columns: 1fr;
   }
 
   .meter-row {
@@ -233,24 +248,52 @@
   }
 }
 
-/* Print Clean Optimization */
+/* ==========================================================================
+   PRINT ENGINE OPTIMIZATION (Complete Full Dashboard & 100+ Records Output)
+   ========================================================================== */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Hide interactive / non-printable UI controls */
   .sidebar,
   .topbar,
   .table-toolbar,
   .table-footer,
+  .pagination-footer,
+  .pagination-nav,
+  .list-pagination-controls,
+  .table-header-actions,
   .settings-drawer,
   .drawer-overlay,
   .modal-overlay,
   .sidebar-backdrop,
   .btn-header-reset,
-  .view-pane#viewUpload {
+  .upload-section,
+  .error-alert,
+  .export-dropdown-wrap,
+  .metric-info-btn,
+  .btn-outline-sm,
+  .btn,
+  .summary-arrow {
     display: none !important;
   }
 
   body {
     background: #ffffff !important;
-    color: #000000 !important;
+    color: #0f172a !important;
+    font-size: 9.5pt !important;
   }
 
   .app-layout {
@@ -259,28 +302,133 @@
 
   .main-wrapper {
     margin: 0 !important;
+    width: 100% !important;
   }
 
   .main-body {
     padding: 0 !important;
     max-width: none !important;
+    width: 100% !important;
   }
 
-  .card, .priority-card, .secondary-card {
+  .dashboard-content {
+    display: block !important;
+  }
+
+  .section {
+    margin-bottom: 24px !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .card,
+  .priority-card,
+  .secondary-card,
+  .status-banner,
+  .credit-banner {
     box-shadow: none !important;
-    border: 1px solid #cccccc !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
     break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+
+  /* Always expand supplementary drawer in print */
+  details.more-metrics-details {
+    display: block !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  details.more-metrics-details summary {
+    display: block !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  details.more-metrics-details .supplementary-kpi-grid {
+    display: grid !important;
   }
 
   .priority-kpi-grid {
+    display: grid !important;
     grid-template-columns: repeat(5, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .priority-card-value {
+    font-size: 16px !important;
   }
 
   .secondary-kpi-grid {
+    display: grid !important;
     grid-template-columns: repeat(6, 1fr) !important;
+    gap: 6px !important;
   }
 
+  .secondary-card-value {
+    font-size: 13px !important;
+  }
+
+  .charts-triad-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .two-column-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+
+  .insights-compact-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* CRITICAL: Expand all table wraps and progress lists to 100% height without scrolling clipping */
+  .table-responsive-wrap,
+  #fullTableWrap,
+  .progress-meter-list {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+
+  /* Clean tabular print rules */
+  table,
   .data-table {
-    font-size: 8px !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+    font-size: 8pt !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tbody {
+    display: table-row-group !important;
+  }
+
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  th, td {
+    padding: 4px 6px !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  .badge {
+    border: 1px solid #94a3b8 !important;
+    padding: 2px 4px !important;
+    font-size: 7.5pt !important;
   }
 }

@@ -15,7 +15,7 @@
   <p align="center">
     <a href="https://github.com/Bishal-279/LCD/stargazers"><img src="https://img.shields.io/github/stars/Bishal-279/LCD?style=for-the-badge&color=2563EB&logo=star&logoColor=white" alt="Stars"></a>
     <a href="https://github.com/Bishal-279/LCD/network/members"><img src="https://img.shields.io/github/forks/Bishal-279/LCD?style=for-the-badge&color=3B82F6&logo=git&logoColor=white" alt="Forks"></a>
-    <img src="https://img.shields.io/badge/Version-2.0.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.0.0">
+    <img src="https://img.shields.io/badge/Version-2.1.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.1.0">
     <a href="https://github.com/Bishal-279/LCD/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"></a>
     <img src="https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy">
     <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-0B1526?style=for-the-badge&logo=html5&logoColor=white" alt="Zero Backend">
@@ -26,7 +26,7 @@
     <a href="#-preview">Preview</a> •
     <a href="#-key-features">Key Features</a> •
     <a href="#-financial-calculation-engine">Financial Engine</a> •
-    <a href="#-view-architecture">View Architecture</a> •
+    <a href="#-unified-dashboard-architecture">Architecture</a> •
     <a href="#-data-pipeline--workflow">Data Pipeline</a> •
     <a href="#-getting-started">Getting Started</a> •
     <a href="#-security--privacy-guarantee">Security</a> •
@@ -39,7 +39,7 @@
     <a href="https://github.com/Bishal-279/LCD">
       <img src="assets/preview.jpg" alt="LenDenClub Lending Dashboard Interface Preview" width="94%" style="border-radius: 14px; box-shadow: 0 20px 50px rgba(11, 21, 38, 0.25); border: 1px solid rgba(226, 232, 240, 0.8);">
     </a>
-    <p><em>Executive Overview: 5 Priority KPIs, Donut Capital Recovery, Comparative Income Bars &amp; Interactive Table.</em></p>
+    <p><em>Executive Overview: Unified Main Dashboard, 5 Priority KPIs, Donut Capital Recovery, Comparative Income Bars &amp; Paginated Data Tables.</em></p>
   </div>
 
 </div>
@@ -50,12 +50,14 @@
 
 | Feature | Description | Benefit |
 |:---|:---|:---|
-| 🛡️ **Air-Gapped Privacy** | All Excel parsing and formula executions occur purely inside your browser memory. | Zero risk of financial data leaking to external servers. |
-| 💎 **Financial Color Hierarchy** | Strict WCAG AAA color engineering across Emerald, Royal Blue, Violet, Amber, and Crimson. | Instant cognitive clarity on cash inflows, yield, and risk. |
-| 🗂️ **8 Modular Workspaces** | Dedicated single-page view router (Dashboard, Portfolio, Analytics, Risk, Data Table, etc.). | No endless scrolling; clean and purpose-driven views. |
-| ⚡ **Zero-Latency In-Browser Engine** | Powered by SheetJS and vanilla ES6+ with zero framework overhead. | Instant parsing of workbooks with thousands of rows in milliseconds. |
+| 🛡️ **Air-Gapped Privacy** | All Excel parsing and formula executions occur purely inside browser memory. | Zero risk of financial data leaking to external servers. |
+| 📊 **Unified Single Dashboard** | Continuous, single-screen dashboard with smooth-scroll section jump navigation. | Complete A–Z portfolio visibility in one cohesive place. |
+| 🔢 **Standardized Date Engineering** | Formatted strictly as `DD/MMM/YYYY` (e.g., `14/Sep/2026`) across all cards, tables, and chips. | Clean, non-ambiguous financial date readability. |
+| 📄 **10 / 20 / 50 List Pagination** | Robust row-count controls across All Loans, Overdue Accounts, and Borrower Progress. | Effortless browsing of large loan books without viewport clutter. |
+| 🖨️ **Full 100+ Record Print Engine** | Automatically expands 100% of rows during print so zero records are cut off. | Institutional-grade printable PDFs with repeated headers. |
+| 💾 **Multi-Dataset Header Export** | Export dropdown with All Loans (CSV), Overdue (CSV), Summary (CSV), and PDF Report. | Multi-dimensional export versatility for spreadsheet analysis. |
+| 💎 **Financial Color Engineering** | Strict WCAG AAA color engineering across Emerald, Royal Blue, Violet, Amber, and Crimson. | Instant cognitive clarity on cash inflows, yield, and risk. |
 | 🔄 **Instant Reset Controls** | Click top-left logo to reload/reset, or use the header "Reset Data" button. | Quick, clean slate for testing new reports or clearing data. |
-| 📱 **Adaptive Multi-Device UI** | Fluid breakpoint scaling across 4K, laptop, tablet, and mobile with off-canvas sidebar. | Seamless experience on iPhone, iPad, and desktop alike. |
 
 ---
 
@@ -91,12 +93,21 @@ Calibrated visual indicators with custom icon badges, color accents, and built-i
 - **DPD Aging Meters**: Risk distribution across `0 DPD`, `1–7 days`, `8–30 days`, and `31+ days`.
 - **Borrower Score Bands**: Distribution curves across LenDenClub credit rating tiers (`<750`, `750–774`, `775–799`, `800+`).
 
-### 4. Interactive Loan Records Table
+### 4. Interactive Loan Records Table & List Pagination
+- **Rows Per Page Selection**: Toggle view between **10, 20, or 50 rows per page** with seamless pagination.
 - **Instant Search**: Filter by Loan ID, Order ID, or Borrower Name.
 - **Multi-Filter Controls**: Filter by Status (`Active`/`Closed`), Repayment (`Has Repayment`/`No Repayment`), and DPD (`On Time`/`Overdue`).
 - **Sortable Columns**: Click any column header to toggle ascending or descending sorting.
-- **CSV Export**: Download filtered or complete portfolio records as structured `.csv` files.
+- **Dedicated Export CSV & PDF**: Export table records directly to CSV or generate clean printable PDF pages.
 - **Column Customization**: Enable or disable specific columns via the Settings drawer, saved to `localStorage`.
+
+### 5. Multi-Dataset Export & Print Engine
+- **Header Export Dropdown**:
+  - 📄 **All Loans (CSV)**: Full portfolio records formatted with sanitized UTF-8 quotes.
+  - ⚠️ **Overdue Accounts (CSV)**: Filtered list of loans currently with `DPD > 0`.
+  - 📋 **Summary & Metrics (CSV)**: Executive summary, lender account details, portfolio totals, and yield stats.
+  - 🖨️ **Printable Report (PDF)**: Complete portfolio report output.
+- **Full 100+ Record Printout**: When triggering Print / PDF, the engine automatically expands all paginated tables and borrower progress lists. All 100+ loan records are printed cleanly without truncation, scroll clipping, or missing data.
 
 ---
 
@@ -126,20 +137,24 @@ The system performs an automated double-entry verification:
 
 ---
 
-## 🗂️ View Architecture
+## 🗂️ Unified Dashboard Architecture
 
-The platform is structured into **8 modular Single-Page Application (SPA) workspaces**:
+All A–Z portfolio intelligence is organized into a single, cohesive **Main Dashboard**:
 
-```
-LCD Platform
-├── 1. Upload Report       [#upload]      -> Dedicated drag & drop workbook intake screen
-├── 2. Lending Dashboard   [#dashboard]   -> Executive overview, 5 priority KPIs, charts & recent loans
-├── 3. Loan Portfolio      [#portfolio]   -> Capital recovery split, balances & loan progress meters
-├── 4. Portfolio Analytics [#analytics]   -> Income comparison, interest tiers, score distribution & insights
-├── 5. Repayment Health    [#repayments]  -> Borrower participation, repayment status & completion
-├── 6. Borrower & Risk     [#risk]        -> DPD aging analysis, default exposure & at-risk accounts table
-├── 7. All Loans Table     [#table]       -> Full-screen searchable, sortable & exportable record table
-└── 8. Workbook Summary    [#report]      -> Official summary values, lender identity & workbook glossary
+```text
+LCD Unified Dashboard
+├── Initial Upload Screen    -> Clean dropzone; Print, Reset, and Export hidden until data is loaded
+└── Active Dashboard Layout (All sections in one unified view)
+    ├── A. Executive Status Banner & Bank-Credit Reconciliation Note
+    ├── B. 5 Hero Priority Cards (Bank Credited, Principal, Interest, Overdue, NPA)
+    ├── C. Secondary KPIs & Supplementary Calculations Drawer
+    ├── D. Overview Charts Triad (Principal Donut, Income Bars, Status Breakdown)
+    ├── E. Disbursed vs. Recovered Capital & Paginated Loan Progress Meters (10/20/50 rows)
+    ├── F. Portfolio Analytics (Rate Tiers, Borrower Score Curves, Smart Insights)
+    ├── G. Repayment Health (Borrower Participation, Active vs Closed, Completion)
+    ├── H. Borrower & Risk Monitoring (DPD Meters, Risk Snapshot, Paginated Overdue Table)
+    ├── I. All Loans Data Table (Full search, multi-filter, 10/20/50 pagination, CSV & PDF export)
+    └── J. Official Workbook Summary, Lender Account Identity & LenDenClub Glossary
 ```
 
 ---
@@ -271,6 +286,24 @@ Deploy instantly with zero build configuration to any static web hosting service
 - **Cloudflare Pages**: Connect repo, set output directory to `/`.
 - **Vercel**: Import repository as a static site.
 - **Netlify**: Drag-and-drop the directory or link the Git repo.
+
+---
+
+## 📜 Version Changelog
+
+### v2.1.0 (Current Release)
+- **Unified Main Dashboard**: Consolidated all A–Z sections into a single continuous dashboard with smooth-scroll section jumping.
+- **Date Format Standardization**: Enforced strict `DD/MMM/YYYY` (e.g. `14/Sep/2026`) formatting across all chips, cards, tables, and reports.
+- **10 / 20 / 50 Rows Pagination**: Added row controls for All Loans Table, Overdue Accounts Table, and Loan Progress List.
+- **Full 100+ Record Printout**: Print engine automatically expands 100% of rows without scroll truncation or pagination cuts.
+- **Multi-Dataset Header Export**: Added dropdown for All Loans CSV, Overdue CSV, Summary & Metrics CSV, and Printable PDF.
+- **Icon Settings Button**: Modernized settings button with clean SVG icon and column configuration drawer.
+- **Upload Screen Header Visibility**: Auto-hides Print, Reset, and Export until valid data is loaded.
+
+### v2.0.0
+- Complete production overhaul with zero-demo initial state.
+- Strict WCAG AAA financial color engineering.
+- Hero 5 Priority Metrics & automated reconciliation warning system.
 
 ---
 

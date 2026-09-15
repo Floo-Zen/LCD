@@ -18,9 +18,18 @@
     sort: { key: 'loanId', dir: 1 },
     fileName: '',
     loadedAt: '',
-    activeView: 'upload', // Defaults to 'upload' on initial load
+    activeView: 'upload', // 'upload' | 'dashboard'
     theme: localStorage.getItem('ld_theme') || 'light',
-    columnPrefs: {}
+    columnPrefs: {},
+    // Pagination states
+    tablePage: 1,
+    tablePageSize: 10,
+    riskPage: 1,
+    riskPageSize: 10,
+    progressPage: 1,
+    progressPageSize: 10,
+    // Print expansion flag
+    isPrinting: false
   };
 
   // View Metadata for Header Title/Subtitle synchronization
@@ -113,16 +122,45 @@
   };
   const esc = s => String(s ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
 
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function formatDDMMMYYYY(d, m, y) {
+    const dd = String(d).padStart(2, '0');
+    const mmm = MONTHS[m] || 'Jan';
+    const yyyy = String(y);
+    return `${dd}/${mmm}/${yyyy}`;
+  }
+
   function dateText(v) {
     if (!v) return '—';
-    if (v instanceof Date && !isNaN(v)) return v.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    if (v instanceof Date && !isNaN(v)) {
+      return formatDDMMMYYYY(v.getDate(), v.getMonth(), v.getFullYear());
+    }
     if (typeof v === 'number' && v > 20000 && window.XLSX) {
       const p = XLSX.SSF.parse_date_code(v);
-      if (p) return `${String(p.d).padStart(2, '0')} ${new Date(p.y, p.m - 1, 1).toLocaleString('en', { month: 'short' })} ${p.y}`;
+      if (p) return formatDDMMMYYYY(p.d, p.m - 1, p.y);
     }
     const s = String(v).trim();
-    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+    // Match YYYY-MM-DD
+    let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) {
+      return formatDDMMMYYYY(+m[3], +m[2] - 1, +m[1]);
+    }
+    // Match DD-MM-YYYY or DD/MM/YYYY
+    m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+    if (m) {
+      return formatDDMMMYYYY(+m[1], +m[2] - 1, +m[3]);
+    }
+    // Match DD-MMM-YYYY or DD/MMM/YYYY or DD MMM YYYY
+    m = s.match(/^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{4})/);
+    if (m) {
+      const mi = MONTHS.findIndex(mo => mo.toLowerCase() === m[2].toLowerCase());
+      if (mi >= 0) return formatDDMMMYYYY(+m[1], mi, +m[3]);
+    }
+    const parsed = new Date(s);
+    if (!isNaN(parsed) && parsed.getFullYear() > 1900) {
+      return formatDDMMMYYYY(parsed.getDate(), parsed.getMonth(), parsed.getFullYear());
+    }
     return s;
   }
 
@@ -198,44 +236,37 @@
   }
 
   // =========================================================================
-  // SINGLE-PAGE VIEW ROUTER
+  // VIEW ROUTER: UNIFIED SINGLE DASHBOARD + UPLOAD SWITCHER
   // =========================================================================
   function switchView(viewName) {
-    if (!viewName) viewName = 'upload';
-    state.activeView = viewName;
+    if (viewName === 'upload') {
+      state.activeView = 'upload';
+      $('#uploadSection')?.classList.remove('hidden');
+      $('#dashboardContent')?.classList.add('hidden');
+      $('#printBtn')?.classList.add('hidden');
+      $('#headerExportWrap')?.classList.add('hidden');
+      $('#resetBtn')?.classList.add('hidden');
+      $('#headerExportMenu')?.classList.add('hidden');
 
-    // Update active nav link in sidebar
-    $$('.sidebar-nav .nav-link').forEach(link => {
-      link.classList.toggle('active', link.dataset.view === viewName);
-    });
+      const pageTitleEl = $('#pageTitle');
+      const pageSubtitleEl = $('#pageSubtitle');
+      if (pageTitleEl) pageTitleEl.textContent = 'Upload Report';
+      if (pageSubtitleEl) pageSubtitleEl.textContent = 'Select or drag & drop your official LenDenClub Manual Lending Excel workbook.';
+    } else {
+      state.activeView = 'dashboard';
+      $('#uploadSection')?.classList.add('hidden');
+      $('#dashboardContent')?.classList.remove('hidden');
+      $('#printBtn')?.classList.remove('hidden');
+      $('#headerExportWrap')?.classList.remove('hidden');
+      $('#resetBtn')?.classList.remove('hidden');
 
-    // Hide all view panes
-    $$('.view-pane').forEach(pane => {
-      pane.classList.add('hidden');
-    });
-
-    // Show target view pane
-    const targetId = `view${viewName.charAt(0).toUpperCase() + viewName.slice(1)}`;
-    const targetPane = $(`#${targetId}`);
-    if (targetPane) {
-      targetPane.classList.remove('hidden');
+      const pageTitleEl = $('#pageTitle');
+      const pageSubtitleEl = $('#pageSubtitle');
+      if (pageTitleEl) pageTitleEl.textContent = 'LenDenClub Lending Dashboard';
+      if (pageSubtitleEl) pageSubtitleEl.textContent = 'Comprehensive P2P lending portfolio analysis and financial reporting.';
     }
 
-    // Update Header Titles
-    const meta = VIEW_META[viewName] || VIEW_META.dashboard;
-    const pageTitleEl = $('#pageTitle');
-    const pageSubtitleEl = $('#pageSubtitle');
-    if (pageTitleEl) pageTitleEl.textContent = meta.title;
-    if (pageSubtitleEl) pageSubtitleEl.textContent = meta.subtitle;
-
-    // Synchronize URL Hash without page jump
-    if (window.location.hash !== `#${viewName}`) {
-      window.history.replaceState(null, '', `#${viewName}`);
-    }
-
-    // Close mobile drawer if open
     closeSidebar();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // =========================================================================
@@ -512,18 +543,31 @@
       </div>
     `;
 
-    $('#principalOverviewContainer').innerHTML = emptyDonut;
-    $('#portfolioDonutContainer').innerHTML = emptyDonut;
-    $('#loanStatusOverviewContainer').innerHTML = emptyDonut;
+    const po = $('#principalOverviewContainer');
+    const lo = $('#loanStatusOverviewContainer');
+    const io = $('#incomeOverviewContainer');
+    if (po) po.innerHTML = emptyDonut;
+    if (lo) lo.innerHTML = emptyDonut;
+    if (io) io.innerHTML = `<p style="padding: 20px; text-align: center; color: var(--text-muted);">Awaiting report upload to generate income charts.</p>`;
 
-    $('#incomeOverviewContainer').innerHTML = `<p style="padding: 20px; text-align: center; color: var(--text-muted);">Awaiting report upload to generate income charts.</p>`;
-    $('#analyticsBarContainer').innerHTML = `<p style="padding: 20px; text-align: center; color: var(--text-muted);">Awaiting report upload to generate analytics.</p>`;
+    // Table empty states
+    const fullTbody = $('#fullLoanTbody');
+    const riskTbody = $('#riskTbody');
+    const loanProg = $('#loanProgress');
+    if (fullTbody) fullTbody.innerHTML = `<tr><td colspan="15" style="text-align: center; padding: 24px; color: var(--text-muted);">No report loaded. Select a file to view loans.</td></tr>`;
+    if (riskTbody) riskTbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: var(--text-muted);">No overdue accounts found.</td></tr>`;
+    if (loanProg) loanProg.innerHTML = `<p style="padding: 16px; text-align: center; color: var(--text-muted);">Awaiting report upload.</p>`;
 
-    // Table empty state
-    $('#recentLoansTbody').innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 24px; color: var(--text-muted);">No report loaded. Select a file to view loans.</td></tr>`;
-    $('#fullLoanTbody').innerHTML = `<tr><td colspan="15" style="text-align: center; padding: 24px; color: var(--text-muted);">No report loaded. Select a file to view loans.</td></tr>`;
-    $('#riskTbody').innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: var(--text-muted);">No overdue accounts found.</td></tr>`;
-    $('#tableCount').textContent = `Showing 0 of 0 loans`;
+    const tc = $('#tableCount');
+    const pi = $('#tablePageInfo');
+    const rc = $('#riskTableCount');
+    const rp = $('#riskPageInfo');
+    const pp = $('#progressPageInfo');
+    if (tc) tc.textContent = 'Showing 0 of 0 loans';
+    if (pi) pi.textContent = 'Page 1 of 1';
+    if (rc) rc.textContent = 'Showing 0 of 0 overdue accounts';
+    if (rp) rp.textContent = 'Page 1 of 1';
+    if (pp) pp.textContent = 'Page 1 of 1';
   }
 
   function renderReconciliation() {
@@ -694,8 +738,8 @@
       </div>
     `;
 
-    $('#principalOverviewContainer').innerHTML = html;
-    $('#portfolioDonutContainer').innerHTML = html;
+    const el = $('#principalOverviewContainer');
+    if (el) el.innerHTML = html;
   }
 
   // Chart 2: Income Overview Bar Chart
@@ -742,8 +786,8 @@
       </div>
     `;
 
-    $('#incomeOverviewContainer').innerHTML = html;
-    $('#analyticsBarContainer').innerHTML = html;
+    const el = $('#incomeOverviewContainer');
+    if (el) el.innerHTML = html;
   }
 
   // Chart 3: Loan Status Donut
@@ -814,21 +858,7 @@
     return `<td class="${col.mono ? 'mono-cell' : ''}">${esc(v || '—')}</td>`;
   }
 
-  // Recent 5 Loans on Dashboard
-  function renderRecentLoans() {
-    const visibleCols = COLS.filter(c => state.columnPrefs[c.k]);
-    const recent = state.loans.slice(0, 5);
-
-    $('#recentLoansThead').innerHTML = `
-      <tr>${visibleCols.map(c => `<th>${esc(c.l)}</th>`).join('')}</tr>
-    `;
-
-    $('#recentLoansTbody').innerHTML = recent.map((x, i) => `
-      <tr>${visibleCols.map(c => renderTableCell(c, x, i)).join('')}</tr>
-    `).join('');
-  }
-
-  // Full Table & Filtering
+  // Full Table & Filtering with Pagination Support
   function applyFilters() {
     const q = ($('#loanSearch')?.value || '').trim().toLowerCase();
     const st = $('#statusFilter')?.value || 'all';
@@ -849,6 +879,7 @@
     });
 
     state.filtered.sort((a, b) => compare(a, b, state.sort.key) * state.sort.dir);
+    state.tablePage = 1;
     renderTable();
   }
 
@@ -868,8 +899,11 @@
     if (!state.report) return;
 
     const visibleCols = COLS.filter(c => state.columnPrefs[c.k]);
+    const thead = $('#fullLoanThead');
+    const tbody = $('#fullLoanTbody');
+    if (!thead || !tbody) return;
 
-    $('#fullLoanThead').innerHTML = `
+    thead.innerHTML = `
       <tr>
         ${visibleCols.map(c => `
           <th data-k="${c.k}">
@@ -880,13 +914,41 @@
       </tr>
     `;
 
-    $('#fullLoanTbody').innerHTML = state.filtered.map((x, i) => `
-      <tr>${visibleCols.map(c => renderTableCell(c, x, i)).join('')}</tr>
-    `).join('');
+    const totalFiltered = state.filtered.length;
+    let itemsToRender = state.filtered;
+    let start = 0;
 
-    $('#tableCount').textContent = `Showing ${state.filtered.length} of ${state.loans.length} loans`;
+    if (!state.isPrinting) {
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / state.tablePageSize));
+      if (state.tablePage > totalPages) state.tablePage = totalPages;
+      if (state.tablePage < 1) state.tablePage = 1;
+      start = (state.tablePage - 1) * state.tablePageSize;
+      const end = Math.min(start + state.tablePageSize, totalFiltered);
+      itemsToRender = state.filtered.slice(start, end);
 
-    $('#fullLoanThead').querySelectorAll('th').forEach(th => {
+      const countEl = $('#tableCount');
+      if (countEl) {
+        if (totalFiltered === 0) {
+          countEl.textContent = 'Showing 0 of 0 loans';
+        } else {
+          const filterSuffix = totalFiltered !== state.loans.length ? ` (filtered from ${state.loans.length})` : '';
+          countEl.textContent = `Showing ${start + 1}–${end} of ${totalFiltered} loans${filterSuffix}`;
+        }
+      }
+
+      const pageInfo = $('#tablePageInfo');
+      if (pageInfo) pageInfo.textContent = `Page ${state.tablePage} of ${totalPages}`;
+      const prevBtn = $('#tablePrevBtn');
+      const nextBtn = $('#tableNextBtn');
+      if (prevBtn) prevBtn.disabled = state.tablePage <= 1;
+      if (nextBtn) nextBtn.disabled = state.tablePage >= totalPages;
+    }
+
+    tbody.innerHTML = itemsToRender.length
+      ? itemsToRender.map((x, i) => `<tr>${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`).join('')
+      : `<tr><td colspan="${visibleCols.length}" style="text-align: center; padding: 24px; color: var(--text-muted);">No matching loan records found.</td></tr>`;
+
+    thead.querySelectorAll('th').forEach(th => {
       th.onclick = () => {
         const k = th.dataset.k;
         if (!k || k === 'index') return;
@@ -901,53 +963,246 @@
     });
   }
 
-  function exportCsv() {
-    const cols = COLS.filter(c => state.columnPrefs[c.k] && c.k !== 'index');
-    const rows = [
-      cols.map(c => c.l),
-      ...state.filtered.map(x => cols.map(c => x[c.k]))
-    ];
-    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  // =========================================================================
+  // EXPORT FUNCTIONS (CSV & FULL PRINT/PDF ENGINE)
+  // =========================================================================
+  function downloadCsv(csvContent, filename) {
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `LenDenClub_Loans_${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = filename;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  // Portfolio View Content
+  function getTodayDateStr() {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mmm = MONTHS[d.getMonth()] || 'Jan';
+    const yyyy = d.getFullYear();
+    return `${dd}_${mmm}_${yyyy}`;
+  }
+
+  // Export 1: All Loans CSV
+  function exportAllLoansCsv() {
+    if (!state.loans.length) return;
+    const cols = COLS.filter(c => c.k !== 'index');
+    const rows = [
+      ['#', ...cols.map(c => c.l)],
+      ...state.loans.map((x, i) => [
+        i + 1,
+        ...cols.map(c => {
+          if (c.type === 'date') return dateText(x[c.k]);
+          return x[c.k] ?? '';
+        })
+      ])
+    ];
+    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    downloadCsv(csv, `LenDenClub_All_Loans_${getTodayDateStr()}.csv`);
+  }
+
+  // Export 2: Filtered Loans CSV (for Table-specific CSV button)
+  function exportFilteredLoansCsv() {
+    if (!state.filtered.length) return;
+    const cols = COLS.filter(c => state.columnPrefs[c.k] && c.k !== 'index');
+    const rows = [
+      ['#', ...cols.map(c => c.l)],
+      ...state.filtered.map((x, i) => [
+        i + 1,
+        ...cols.map(c => {
+          if (c.type === 'date') return dateText(x[c.k]);
+          return x[c.k] ?? '';
+        })
+      ])
+    ];
+    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    downloadCsv(csv, `LenDenClub_Loans_Filtered_${getTodayDateStr()}.csv`);
+  }
+
+  // Export 3: Overdue Accounts CSV
+  function exportOverdueCsv() {
+    const overdue = state.loans.filter(x => x.dpd > 0);
+    if (!overdue.length) {
+      alert('No overdue loans found in this portfolio.');
+      return;
+    }
+    const cols = [
+      { k: 'loanId', l: 'Loan ID' },
+      { k: 'borrowerName', l: 'Borrower Name' },
+      { k: 'disbursed', l: 'Loan Amount (₹)' },
+      { k: 'principalReceived', l: 'Principal Received (₹)' },
+      { k: 'outstanding', l: 'Principal Outstanding (₹)' },
+      { k: 'interestReceived', l: 'Interest Received (₹)' },
+      { k: 'rate', l: 'Interest Rate (%)' },
+      { k: 'tenure', l: 'Tenure (Months)' },
+      { k: 'status', l: 'Status' },
+      { k: 'dpd', l: 'DPD (Days Past Due)' },
+      { k: 'score', l: 'LenDenClub Score' },
+      { k: 'disbursementDate', l: 'Disbursed Date' }
+    ];
+    const rows = [
+      ['#', ...cols.map(c => c.l)],
+      ...overdue.map((x, i) => [
+        i + 1,
+        ...cols.map(c => {
+          if (c.k === 'outstanding') return Math.max(0, x.disbursed - x.principalReceived);
+          if (c.k === 'disbursementDate') return dateText(x[c.k]);
+          return x[c.k] ?? '';
+        })
+      ])
+    ];
+    const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    downloadCsv(csv, `LenDenClub_Overdue_Accounts_${getTodayDateStr()}.csv`);
+  }
+
+  // Export 4: Portfolio Summary & Metrics CSV
+  function exportSummaryCsv() {
+    if (!state.report) return;
+    const r = state.report;
+    const d = r.derived;
+    const s = r.summary;
+    const l = r.lender;
+
+    const lines = [
+      ['LenDenClub Portfolio Summary & Metrics Report'],
+      ['Generated On', `"${state.loadedAt}"`],
+      ['Source File', `"${state.fileName}"`],
+      ['Report Period', `"${dateText(r.from)} to ${dateText(r.to)}"`],
+      [],
+      ['LENDER ACCOUNT DETAILS'],
+      ['Lender Name', `"${l.name || 'Private Lender'}"`],
+      ['User ID', `"${l.userId || '—'}"`],
+      ['Registered Email', `"${l.email || '—'}"`],
+      ['Registered Mobile', `"${l.mobile || '—'}"`],
+      [],
+      ['PRIMARY FINANCIAL METRICS (₹)'],
+      ['Bank Credited (Principal + Interest)', d.bankCredit.toFixed(2)],
+      ['Principal Received', s.principalReceived.toFixed(2)],
+      ['Interest Received', s.interestReceived.toFixed(2)],
+      ['Overdue Loans Count', d.overdue],
+      ['NPA Loans Count', d.npaLoans],
+      [],
+      ['PORTFOLIO TOTALS & BALANCES (₹)'],
+      ['Total Principal Disbursed', s.disbursed.toFixed(2)],
+      ['Active Principal Outstanding', s.outstanding.toFixed(2)],
+      ['Recovery Rate (%)', d.recovery.toFixed(2)],
+      ['Total Loan Accounts', d.total],
+      ['Active Loans', d.active],
+      ['Closed / Repaid Loans', d.closed],
+      ['Loans with Repayments Started', d.paid],
+      ['Loans with No Repayment', d.pending],
+      ['Overdue Outstanding Capital', d.overdueOutstanding.toFixed(2)],
+      ['NPA Amount Reported', s.npa.toFixed(2)],
+      ['Platform Fee (Informational)', s.platformFee.toFixed(2)],
+      ['Loan Rows P&L Sum', d.rowSums.pnl.toFixed(2)],
+      ['Weighted Average Interest Rate (%)', d.weightedRate.toFixed(2)],
+      ['Average Borrower Score', d.avgScore.toFixed(0)]
+    ];
+
+    const csv = lines.map(r => r.join(',')).join('\r\n');
+    downloadCsv(csv, `LenDenClub_Portfolio_Summary_${getTodayDateStr()}.csv`);
+  }
+
+  // Trigger Print (expands all 100+ rows so zero records are cut off by pagination)
+  function triggerPrint() {
+    state.isPrinting = true;
+    const details = $('#moreMetricsDetails');
+    const wasOpen = details ? details.open : false;
+    if (details) details.open = true;
+
+    renderTable();
+    renderRiskView();
+    renderPortfolioView();
+
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          state.isPrinting = false;
+          if (details) details.open = wasOpen;
+          renderTable();
+          renderRiskView();
+          renderPortfolioView();
+        }, 400);
+      }, 100);
+    });
+  }
+
+  // Hook into browser print dialog shortcuts (Ctrl+P / Command+P)
+  window.addEventListener('beforeprint', () => {
+    state.isPrinting = true;
+    const details = $('#moreMetricsDetails');
+    if (details) details.open = true;
+    renderTable();
+    renderRiskView();
+    renderPortfolioView();
+  });
+
+  window.addEventListener('afterprint', () => {
+    state.isPrinting = false;
+    renderTable();
+    renderRiskView();
+    renderPortfolioView();
+  });
+
+  // Portfolio View Content with Pagination & Print expansion
   function renderPortfolioView() {
     const r = state.report;
     const d = r.derived;
 
-    $('#portfolioSummaryStats').innerHTML = `
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
-        <div class="raw-item">
-          <span class="raw-item-label">Total Disbursed</span>
-          <div class="raw-item-val" style="color: var(--principal-blue);">${fmtMoney(r.summary.disbursed)}</div>
+    const summaryEl = $('#portfolioSummaryStats');
+    if (summaryEl) {
+      summaryEl.innerHTML = `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+          <div class="raw-item">
+            <span class="raw-item-label">Total Disbursed</span>
+            <div class="raw-item-val" style="color: var(--principal-blue);">${fmtMoney(r.summary.disbursed)}</div>
+          </div>
+          <div class="raw-item">
+            <span class="raw-item-label">Recovered Principal</span>
+            <div class="raw-item-val" style="color: var(--bank-green);">${fmtMoney(r.summary.principalReceived)}</div>
+          </div>
         </div>
-        <div class="raw-item">
-          <span class="raw-item-label">Recovered Principal</span>
-          <div class="raw-item-val" style="color: var(--bank-green);">${fmtMoney(r.summary.principalReceived)}</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="raw-item">
+            <span class="raw-item-label">Active Outstanding</span>
+            <div class="raw-item-val" style="color: var(--overdue-orange);">${fmtMoney(r.summary.outstanding)}</div>
+          </div>
+          <div class="raw-item">
+            <span class="raw-item-label">Recovery Rate</span>
+            <div class="raw-item-val">${pct(d.recovery)}</div>
+          </div>
         </div>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-        <div class="raw-item">
-          <span class="raw-item-label">Active Outstanding</span>
-          <div class="raw-item-val" style="color: var(--overdue-orange);">${fmtMoney(r.summary.outstanding)}</div>
-        </div>
-        <div class="raw-item">
-          <span class="raw-item-label">Recovery Rate</span>
-          <div class="raw-item-val">${pct(d.recovery)}</div>
-        </div>
-      </div>
-    `;
+      `;
+    }
 
     const sortedLoans = [...state.loans].sort((a, b) => b.progress - a.progress || b.totalReceived - a.totalReceived);
-    $('#loanProgress').innerHTML = sortedLoans.map(x =>
-      meter(x.loanId, x.progress, 100, `${pct(x.progress, 1)} • ${fmtMoney(x.principalReceived)}`, x.dpd > 0 ? 'red' : (x.progress >= 100 ? 'green' : ''))
-    ).join('');
+    const totalItems = sortedLoans.length;
+
+    let itemsToRender = sortedLoans;
+    if (!state.isPrinting) {
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.progressPageSize));
+      if (state.progressPage > totalPages) state.progressPage = totalPages;
+      if (state.progressPage < 1) state.progressPage = 1;
+      const start = (state.progressPage - 1) * state.progressPageSize;
+      itemsToRender = sortedLoans.slice(start, start + state.progressPageSize);
+
+      const pageInfo = $('#progressPageInfo');
+      if (pageInfo) pageInfo.textContent = `Page ${state.progressPage} of ${totalPages} (${totalItems} loans)`;
+      const prevBtn = $('#progressPrevBtn');
+      const nextBtn = $('#progressNextBtn');
+      if (prevBtn) prevBtn.disabled = state.progressPage <= 1;
+      if (nextBtn) nextBtn.disabled = state.progressPage >= totalPages;
+    }
+
+    const progressEl = $('#loanProgress');
+    if (progressEl) {
+      progressEl.innerHTML = itemsToRender.map(x =>
+        meter(x.loanId, x.progress, 100, `${pct(x.progress, 1)} • ${fmtMoney(x.principalReceived)}`, x.dpd > 0 ? 'red' : (x.progress >= 100 ? 'green' : ''))
+      ).join('');
+    }
   }
 
   // Analytics View Content
@@ -1032,7 +1287,7 @@
     `;
   }
 
-  // Risk View Content
+  // Risk View Content with Pagination & Print expansion
   function renderRiskView() {
     const d = state.report.derived;
     const r = state.report;
@@ -1045,9 +1300,12 @@
       ['31+ days', state.loans.filter(x => x.dpd > 30).length]
     ];
 
-    $('#dpdMeters').innerHTML = buckets.map(([label, val], i) =>
-      meter(label, val, total, `${val} loan${val === 1 ? '' : 's'}`, i === 0 ? 'green' : (val ? 'orange' : ''))
-    ).join('');
+    const dpdEl = $('#dpdMeters');
+    if (dpdEl) {
+      dpdEl.innerHTML = buckets.map(([label, val], i) =>
+        meter(label, val, total, `${val} loan${val === 1 ? '' : 's'}`, i === 0 ? 'green' : (val ? 'orange' : ''))
+      ).join('');
+    }
 
     const stats = [
       ['Overdue Loans', `${d.overdue} / ${d.total}`, d.overdue ? 'risk-warn' : 'risk-good'],
@@ -1058,22 +1316,55 @@
       ['On-Time Participation', `${d.onTime} / ${d.total}`, 'risk-good']
     ];
 
-    $('#riskStats').innerHTML = stats.map(([label, val, cls]) => `
-      <div class="risk-stat-item ${cls}">
-        <div class="risk-stat-value">${esc(val)}</div>
-        <div class="risk-stat-title">${esc(label)}</div>
-      </div>
-    `).join('');
+    const statsEl = $('#riskStats');
+    if (statsEl) {
+      statsEl.innerHTML = stats.map(([label, val, cls]) => `
+        <div class="risk-stat-item ${cls}">
+          <div class="risk-stat-value">${esc(val)}</div>
+          <div class="risk-stat-title">${esc(label)}</div>
+        </div>
+      `).join('');
+    }
 
     const overdueLoans = state.loans.filter(x => x.dpd > 0);
     const visibleCols = COLS.filter(c => ['loanId', 'borrowerName', 'disbursed', 'principalReceived', 'status', 'dpd'].includes(c.k));
 
-    $('#riskThead').innerHTML = `
+    const thead = $('#riskThead');
+    const tbody = $('#riskTbody');
+    if (!thead || !tbody) return;
+
+    thead.innerHTML = `
       <tr>${visibleCols.map(c => `<th>${esc(c.l)}</th>`).join('')}</tr>
     `;
 
-    $('#riskTbody').innerHTML = overdueLoans.length
-      ? overdueLoans.map((x, i) => `<tr>${visibleCols.map(c => renderTableCell(c, x, i)).join('')}</tr>`).join('')
+    const totalOverdue = overdueLoans.length;
+    let itemsToRender = overdueLoans;
+    let start = 0;
+
+    if (!state.isPrinting) {
+      const totalPages = Math.max(1, Math.ceil(totalOverdue / state.riskPageSize));
+      if (state.riskPage > totalPages) state.riskPage = totalPages;
+      if (state.riskPage < 1) state.riskPage = 1;
+      start = (state.riskPage - 1) * state.riskPageSize;
+      const end = Math.min(start + state.riskPageSize, totalOverdue);
+      itemsToRender = overdueLoans.slice(start, end);
+
+      const countEl = $('#riskTableCount');
+      if (countEl) {
+        countEl.textContent = totalOverdue === 0
+          ? 'Showing 0 of 0 overdue accounts'
+          : `Showing ${start + 1}–${end} of ${totalOverdue} overdue accounts`;
+      }
+      const pageInfo = $('#riskPageInfo');
+      if (pageInfo) pageInfo.textContent = `Page ${state.riskPage} of ${totalPages}`;
+      const prevBtn = $('#riskPrevBtn');
+      const nextBtn = $('#riskNextBtn');
+      if (prevBtn) prevBtn.disabled = state.riskPage <= 1;
+      if (nextBtn) nextBtn.disabled = state.riskPage >= totalPages;
+    }
+
+    tbody.innerHTML = itemsToRender.length
+      ? itemsToRender.map((x, i) => `<tr>${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`).join('')
       : `<tr><td colspan="${visibleCols.length}" style="text-align: center; padding: 24px; color: var(--bank-green); font-weight: 700;">No overdue loan records! All borrowers are on time.</td></tr>`;
   }
 
@@ -1185,7 +1476,14 @@
       state.report = parsed.report;
       state.loans = parsed.loans;
       state.fileName = file.name;
-      state.loadedAt = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      state.loadedAt = `${formatDDMMMYYYY(now.getDate(), now.getMonth(), now.getFullYear())}, ${timeStr}`;
+
+      state.tablePage = 1;
+      state.riskPage = 1;
+      state.progressPage = 1;
 
       setupColumnToggles();
       applyFilters();
@@ -1208,6 +1506,9 @@
     state.filtered = [];
     state.fileName = '';
     state.loadedAt = '';
+    state.tablePage = 1;
+    state.riskPage = 1;
+    state.progressPage = 1;
     const fileInput = $('#fileInput');
     if (fileInput) fileInput.value = '';
     clearError();
@@ -1245,12 +1546,17 @@
     applyTheme(state.theme);
     setupColumnToggles();
 
-    // File Input
+    // 1. File Input & Upload Triggers
     const fileInput = $('#fileInput');
-    fileInput.onchange = e => loadFile(e.target.files[0]);
+    if (fileInput) {
+      fileInput.onchange = e => loadFile(e.target.files[0]);
+    }
 
-    // Browse Button on Upload Hero
-    $('#browseBtn')?.addEventListener('click', () => fileInput.click());
+    $('#browseBtn')?.addEventListener('click', () => fileInput?.click());
+    $('#sidebarUploadNavBtn')?.addEventListener('click', () => {
+      fileInput?.click();
+      closeSidebar();
+    });
 
     // Dropzone for drag & drop
     const dz = $('#mainDropzone');
@@ -1274,9 +1580,9 @@
       });
     }
 
-    // Topbar & Actions
+    // 2. Topbar Header Actions
     $('#themeToggleBtn')?.addEventListener('click', toggleTheme);
-    $('#printBtn')?.addEventListener('click', () => window.print());
+    $('#printBtn')?.addEventListener('click', triggerPrint);
     $('#viewFileInfoBtn')?.addEventListener('click', showFileInfoModal);
     $('#closeFileInfoModal')?.addEventListener('click', closeFileInfoModal);
     $('#modalOkBtn')?.addEventListener('click', closeFileInfoModal);
@@ -1287,10 +1593,10 @@
       resetApp(true);
     });
 
-    // Requirement: Persistent Reset button on header
+    // Requirement: Header Reset button
     $('#resetBtn')?.addEventListener('click', () => resetApp(false));
 
-    // Settings Drawer
+    // Settings Button (Icon button opening columns drawer)
     $('#settingsBtn')?.addEventListener('click', openDrawer);
     $('#closeDrawerBtn')?.addEventListener('click', closeDrawer);
     $('#drawerOverlay')?.addEventListener('click', closeDrawer);
@@ -1300,29 +1606,142 @@
     $('#closeSidebarBtn')?.addEventListener('click', closeSidebar);
     $('#sidebarBackdrop')?.addEventListener('click', closeSidebar);
 
-    // View Navigation Buttons
-    $$('.sidebar-nav .nav-link').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const view = btn.dataset.view;
-        switchView(view);
+    // 3. Header Export Dropdown Toggle & Actions
+    const exportWrap = $('#headerExportWrap');
+    const exportBtn = $('#headerExportBtn');
+    const exportMenu = $('#headerExportMenu');
+
+    exportBtn?.addEventListener('click', e => {
+      e.stopPropagation();
+      const isHidden = exportMenu?.classList.contains('hidden');
+      exportMenu?.classList.toggle('hidden', !isHidden);
+      exportBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    document.addEventListener('click', e => {
+      if (exportWrap && !exportWrap.contains(e.target)) {
+        exportMenu?.classList.add('hidden');
+        exportBtn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    $('#exportAllLoansCsv')?.addEventListener('click', () => {
+      exportAllLoansCsv();
+      exportMenu?.classList.add('hidden');
+    });
+
+    $('#exportOverdueCsv')?.addEventListener('click', () => {
+      exportOverdueCsv();
+      exportMenu?.classList.add('hidden');
+    });
+
+    $('#exportSummaryCsv')?.addEventListener('click', () => {
+      exportSummaryCsv();
+      exportMenu?.classList.add('hidden');
+    });
+
+    $('#exportPdfBtn')?.addEventListener('click', () => {
+      exportMenu?.classList.add('hidden');
+      triggerPrint();
+    });
+
+    // 4. Section & Table Specific Export Buttons
+    $('#tableCsvBtn')?.addEventListener('click', exportFilteredLoansCsv);
+    $('#tablePdfBtn')?.addEventListener('click', triggerPrint);
+    $('#riskCsvBtn')?.addEventListener('click', exportOverdueCsv);
+
+    // 5. Pagination Controls (10 / 20 / 50 rows)
+    // All Loans Table
+    $('#tablePageSize')?.addEventListener('change', e => {
+      state.tablePageSize = Number(e.target.value) || 10;
+      state.tablePage = 1;
+      renderTable();
+    });
+    $('#tablePrevBtn')?.addEventListener('click', () => {
+      if (state.tablePage > 1) {
+        state.tablePage--;
+        renderTable();
+      }
+    });
+    $('#tableNextBtn')?.addEventListener('click', () => {
+      state.tablePage++;
+      renderTable();
+    });
+
+    // Risk / Overdue Accounts Table
+    $('#riskPageSize')?.addEventListener('change', e => {
+      state.riskPageSize = Number(e.target.value) || 10;
+      state.riskPage = 1;
+      renderRiskView();
+    });
+    $('#riskPrevBtn')?.addEventListener('click', () => {
+      if (state.riskPage > 1) {
+        state.riskPage--;
+        renderRiskView();
+      }
+    });
+    $('#riskNextBtn')?.addEventListener('click', () => {
+      state.riskPage++;
+      renderRiskView();
+    });
+
+    // Loan Progress List
+    $('#progressPageSize')?.addEventListener('change', e => {
+      state.progressPageSize = Number(e.target.value) || 10;
+      state.progressPage = 1;
+      renderPortfolioView();
+    });
+    $('#progressPrevBtn')?.addEventListener('click', () => {
+      if (state.progressPage > 1) {
+        state.progressPage--;
+        renderPortfolioView();
+      }
+    });
+    $('#progressNextBtn')?.addEventListener('click', () => {
+      state.progressPage++;
+      renderPortfolioView();
+    });
+
+    // 6. Unified Dashboard Smooth-Scroll Anchor Navigation
+    $$('.sidebar-nav a.nav-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        if (!state.report) return;
+
+        const targetId = link.getAttribute('href');
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          $$('.sidebar-nav a.nav-link').forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          closeSidebar();
+        }
       });
     });
 
-    // Dashboard "View Full Data Table" link
-    $('#dashboardViewAllBtn')?.addEventListener('click', () => {
-      switchView('table');
-    });
+    // ScrollSpy to highlight active link based on scroll position
+    if (window.IntersectionObserver) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            $$('.sidebar-nav a.nav-link').forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
 
-    // Table Filters & Search
+      $$('section.section[id]').forEach(sec => sectionObserver.observe(sec));
+    }
+
+    // 7. Table Filters & Search
     $('#loanSearch')?.addEventListener('input', applyFilters);
     ['#statusFilter', '#paymentFilter', '#dpdFilter'].forEach(id => {
       $(id)?.addEventListener('change', applyFilters);
     });
 
-    // CSV Export
-    $('#csvBtn')?.addEventListener('click', exportCsv);
-
-    // Column Defaults Reset
+    // 8. Column Defaults Reset
     $('#defaultsBtn')?.addEventListener('click', () => {
       state.columnPrefs = { ...DEFAULT_COLS };
       savePrefs();
@@ -1330,16 +1749,17 @@
       renderTable();
     });
 
-    // Keyboard Shortcuts
+    // 9. Keyboard Shortcuts
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeDrawer();
         closeFileInfoModal();
         closeSidebar();
+        exportMenu?.classList.add('hidden');
       }
     });
 
-    // Initial State: ZERO DEMO DATA. Render empty states and open 'upload' view!
+    // Initial State: ZERO DEMO DATA. Initial upload screen visible; Print, Export, Reset hidden!
     renderEmptyStates();
     switchView('upload');
   }
