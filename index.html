@@ -191,7 +191,7 @@
                     </div>
                   </div>
                   <div class="demo-highlight-box">
-                    <strong>Portfolio Highlights:</strong> Balanced prime-to-mid yield distribution (24%–42%), multi-tenure (3M–18M), 14 closed, 12 active on-time, 5 overdue &amp; 2 NPA accounts.
+                    <strong>Portfolio Highlights:</strong> Balanced prime-to-mid yield distribution (24%–42%), multi-tenure (4M–18M), 14 closed, 12 active on-time, 5 overdue &amp; 2 NPA accounts.
                   </div>
                   <div class="demo-file-actions">
                     <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn" type="button" title="Load Demo 01 Report">
@@ -221,7 +221,7 @@
                     </div>
                   </div>
                   <div class="demo-highlight-box">
-                    <strong>Portfolio Highlights:</strong> Short-tenure (3M–6M) high-turnover portfolio with aggressive annualized returns (38%–46%), 0% NPA, 100% on-time &amp; rapid cashflow velocity.
+                    <strong>Portfolio Highlights:</strong> Short-tenure (4M–6M) high-turnover portfolio with aggressive annualized returns (38%–46%), 0% NPA, 100% on-time &amp; rapid cashflow velocity.
                   </div>
                   <div class="demo-file-actions">
                     <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn2" type="button" title="Load Demo 02 Report">
@@ -244,7 +244,7 @@
                     </div>
                     <div class="demo-card-heading">
                       <div class="demo-file-title-row">
-                        <span class="demo-file-title">Demo 03: Delinquency Workout</span>
+                        <span class="demo-file-title">Demo 03: Delinquency Risk</span>
                         <span class="demo-pill-badge badge-stress">Stress-Test</span>
                       </div>
                       <span class="demo-file-sub">30 sample loans • ₹97.0K portfolio</span>
@@ -769,9 +769,9 @@
           <div class="footer-main-grid">
             <div class="footer-brand-column">
               <div class="footer-brand-header">
-                <img src="assets/ekatraya/ekatraya_logo.png" alt="Ekatraya Technologies Logo" class="footer-mini-logo">
+                <img src="assets/ekatraya/ekatraya_logo.png" alt="Ekatraya Logo" class="footer-mini-logo">
                 <div>
-                  <h4 class="footer-brand-title">Ekatraya Technologies</h4>
+                  <h4 class="footer-brand-title">Ekatraya</h4>
                   <span class="footer-brand-tagline">Together Towards Tomorrow</span>
                 </div>
               </div>
@@ -806,6 +806,51 @@
             </div>
           </div>
 
+          <!-- Feedback & Suggestions Form Card -->
+          <div class="footer-feedback-card" id="footerFeedbackCard">
+            <div class="feedback-card-header">
+              <div class="feedback-header-title">
+                <img src="assets/icons/info.svg" alt="" style="width: 15px; height: 15px;">
+                <span>Feedback &amp; Feature Suggestions</span>
+              </div>
+              <span class="feedback-header-badge">Direct to admin@ekatraya.com</span>
+            </div>
+            <p class="feedback-card-desc">
+              Have an idea to improve this dashboard, an edge-case workbook scenario, or a feature request? Submit your thoughts below — messages route directly to <strong>admin@ekatraya.com</strong>.
+            </p>
+            <form id="footerFeedbackForm" class="feedback-form">
+              <div class="feedback-form-row">
+                <div class="feedback-field-group">
+                  <label for="feedbackType" class="feedback-label">Category</label>
+                  <select id="feedbackType" class="feedback-select">
+                    <option value="Feature Suggestion">💡 Feature Suggestion</option>
+                    <option value="Bug / Discrepancy">🐛 Bug / Calculation Discrepancy</option>
+                    <option value="Formula Audit">📊 Formula Audit / Math Logic</option>
+                    <option value="General Feedback">💬 General Feedback</option>
+                  </select>
+                </div>
+                <div class="feedback-field-group">
+                  <label for="feedbackSender" class="feedback-label">Your Name or Email (Optional)</label>
+                  <input type="text" id="feedbackSender" class="feedback-input" placeholder="e.g. Rahul Sharma or name@example.com">
+                </div>
+              </div>
+              <div class="feedback-field-group">
+                <label for="feedbackMessage" class="feedback-label">Message / Details</label>
+                <textarea id="feedbackMessage" class="feedback-textarea" rows="3" placeholder="Type your suggestion or feedback here..." required></textarea>
+              </div>
+              <div class="feedback-actions">
+                <button type="submit" class="btn btn-primary btn-sm feedback-submit-btn">
+                  <img src="assets/icons/trend.svg" alt="">
+                  <span>Send to admin@ekatraya.com</span>
+                </button>
+                <button type="button" id="copyFeedbackBtn" class="btn btn-outline-sm" title="Copy text to clipboard">
+                  <span>Copy to Clipboard</span>
+                </button>
+                <span id="feedbackStatusMsg" class="feedback-status-msg hidden"></span>
+              </div>
+            </form>
+          </div>
+
           <!-- Independent Workstation & Trademark Disclaimer Card -->
           <div class="footer-legal-card">
             <div class="footer-legal-header">
@@ -832,7 +877,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.7.0</span>
+              <span class="footer-version-tag">v2.7.1</span>
             </div>
           </div>
         </footer>

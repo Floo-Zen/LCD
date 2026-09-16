@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.0">
+    <img src="https://img.shields.io/badge/Version-2.7.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.1">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,11 +39,12 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.0 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.1 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • Synchronized Table Column & Data Alignment • Triple Interactive Demo Suite     │
-  │  • Multi-Layered Legal & Trademark Protection • Touchscreen Tooltip Suppression  │
-  │  • Borrower Privacy in Inspector Dropdown     • 100% In-Browser Air-Gapped Math  │
+  │  • Interactive Overdue Row Drill-Down         • Footer Direct Feedback Form      │
+  │  • Min 4-Month Multi-Demo Tenure Enforcement  • 100% Zero-Difference Math Reconc │
+  │  • Demo 03 Badge & Title Alignment           • Air-Gapped Privacy Full Width     │
+  │  • Synchronized Table Column & Data Alignment • Touchscreen Tooltip Suppression  │
   │  • Binary Magic Byte Signature Validation     • CSV Formula Injection Escaped    │
   │  • 100% Client-Side Air-Gapped Privacy        • Universal Static & Cloud Host    │
   └──────────────────────────────────────────────────────────────────────────────────┘
@@ -381,7 +382,26 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.0 (Current Release — Synchronized Table Alignments, Touch Tooltip Suppression, Triple Demo Suite & Platform Independence)
+### v2.7.1 (Current Release — Interactive Overdue Deep-Dive, Footer Direct Feedback, Multi-Demo Tenure Audit & Badge Alignment)
+- **Interactive At-Risk & Overdue Accounts Row Click Drill-Down**:
+  - Connected the "At-Risk & Overdue Accounts" table rows directly to the Loan Deep-Dive Inspector.
+  - Clicking any overdue loan row updates `state.selectedLoanId`, synchronizes row selection highlights across both tables (`#fullLoanTable` and `#riskTable`), loads loan details into the inspector dropdown, and triggers smooth scrolling with a temporary golden highlight glow.
+- **Footer Feedback & Suggestions Card (Direct to `admin@ekatraya.com`)**:
+  - Added a dedicated, privacy-focused Feedback & Feature Suggestions form in the footer.
+  - Allows users to select a feedback category (Feature Suggestion, Bug / Discrepancy, Formula Audit, General Feedback), provide their name/email, write a message, and dispatch directly to `admin@ekatraya.com` via structured `mailto:`, with 1-click "Copy to Clipboard" fallback.
+- **Demo Suite 4-Month Minimum Tenure Enforcement & 100% Reconciliation Verification**:
+  - Updated all 3 interactive demo workbooks (`DEMO1_BALANCED`, `DEMO2_HIGH_YIELD`, `DEMO3_STRESSED_RECOVERY`) so every single loan has a minimum contractual tenure of 4 months (no 3M tenures).
+  - Fully reconciled NPA row amounts with summary NPA figures, achieving 100.00% zero-difference reconciliation across all 6 audit checks (Disbursed, Total Received, Principal Received, Interest Received, Platform Fee, NPA).
+  - Updated demo highlight descriptions in `index.html` and base64 embedded stores in `js/demo-data.js`.
+- **Demo 03 Stress-Test Badge & Title Row Alignment**:
+  - Enforced `flex-wrap: nowrap;` and `min-width: 0;` on `.demo-file-title-row` with `flex-shrink: 0;` on `.demo-pill-badge` and `flex: 1; min-width: 0;` on `.demo-file-title`.
+  - Shortened title to `Demo 03: Delinquency Risk` so the `STRESS-TEST` badge sits uniformly on the top-right in identical alignment with Demo 01 and Demo 02.
+- **Air-Gapped Privacy Text Full-Width Display**:
+  - Upgraded "Local Air-Gapped Privacy" (`100% In-Browser Memory (Zero Network Egress)`) in the technical specifications modal to `.modal-dossier-item-full` (`grid-column: 1 / -1;`). It now utilizes the full width to display cleanly on one unbroken line when space permits, and wraps naturally on narrow screens.
+- **Brand Nomenclature Consistency**:
+  - Changed the brand label beside the Ekatraya logo in the footer from "Ekatraya Technologies" to "Ekatraya".
+
+### v2.7.0 (Synchronized Table Alignments, Touch Tooltip Suppression, Triple Demo Suite & Platform Independence)
 - **Synchronized Table Header & Data Text Alignment**:
   - Implemented explicit column text alignment matching (`align: 'left' | 'right' | 'center'`) across all table definitions.
   - Added `.cell-align-right`, `.cell-align-center`, and `.cell-align-left` CSS utility classes applied in strict lockstep to both `<th>` table headers and `<td>` data cells in `#fullLoanTable` (All Loan Records) and `#riskTable` (Overdue Accounts).

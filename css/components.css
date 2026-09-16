@@ -871,3 +871,178 @@ body.theme-dark .toggle-col-desc {
   width: 15px;
   height: 15px;
 }
+
+/* ==========================================================================
+   Footer Feedback & Suggestion Card
+   ========================================================================== */
+.footer-feedback-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin: 18px 0 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease;
+}
+
+.footer-feedback-card:focus-within {
+  border-color: var(--principal-blue);
+}
+
+.feedback-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.feedback-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--text-main);
+}
+
+.feedback-header-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--principal-blue);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.feedback-card-desc {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.feedback-email-link {
+  color: var(--principal-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .feedback-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feedback-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feedback-label {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+.feedback-input,
+.feedback-select,
+.feedback-textarea {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  color: var(--text-main);
+  transition: all 0.18s ease;
+  outline: none;
+}
+
+.feedback-input:focus,
+.feedback-select:focus,
+.feedback-textarea:focus {
+  border-color: var(--principal-blue);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.feedback-textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+.feedback-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.feedback-submit-btn {
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feedback-status-msg {
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.feedback-status-msg.success {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.feedback-status-msg.error {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+/* Dark Theme Support for Feedback Card */
+body.theme-dark .footer-feedback-card {
+  background: #111a2e;
+  border-color: #1e293b;
+}
+
+body.theme-dark .footer-feedback-card:focus-within {
+  border-color: #3b82f6;
+}
+
+body.theme-dark .feedback-input,
+body.theme-dark .feedback-select,
+body.theme-dark .feedback-textarea {
+  background: #0b1322;
+  border-color: #1e293b;
+  color: #f1f5f9;
+}
+
+body.theme-dark .feedback-input:focus,
+body.theme-dark .feedback-select:focus,
+body.theme-dark .feedback-textarea:focus {
+  border-color: #60a5fa;
+  background: #111a2e;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+

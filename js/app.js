@@ -1064,7 +1064,7 @@
         const id = row.dataset.loanId;
         if (!id) return;
         state.selectedLoanId = id;
-        tbody.querySelectorAll('tr[data-loan-id]').forEach(r => {
+        document.querySelectorAll('tr[data-loan-id]').forEach(r => {
           r.classList.toggle('loan-row-selected', r.dataset.loanId === id);
         });
         const dd = $('#loanSelectDropdown');
@@ -1516,8 +1516,32 @@
     }
 
     tbody.innerHTML = itemsToRender.length
-      ? itemsToRender.map((x, i) => `<tr>${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`).join('')
+      ? itemsToRender.map((x, i) => {
+          const isSelected = state.selectedLoanId && x.loanId === state.selectedLoanId;
+          const selectedCls = isSelected ? ' loan-row-selected' : '';
+          return `<tr data-loan-id="${esc(x.loanId)}" class="table-loan-row${selectedCls}" style="cursor: pointer;" title="Click to inspect this overdue loan below">${visibleCols.map(c => renderTableCell(c, x, start + i)).join('')}</tr>`;
+        }).join('')
       : `<tr><td colspan="${visibleCols.length}" style="text-align: center; padding: 24px; color: var(--bank-green); font-weight: 700;">No overdue loan records! All borrowers are on time.</td></tr>`;
+
+    tbody.querySelectorAll('tr[data-loan-id]').forEach(row => {
+      row.onclick = () => {
+        const id = row.dataset.loanId;
+        if (!id) return;
+        state.selectedLoanId = id;
+        document.querySelectorAll('tr[data-loan-id]').forEach(r => {
+          r.classList.toggle('loan-row-selected', r.dataset.loanId === id);
+        });
+        const dd = $('#loanSelectDropdown');
+        if (dd) dd.value = id;
+        renderLoanInspector();
+        const card = $('#loanInspectorCard');
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('inspector-highlight');
+          setTimeout(() => card.classList.remove('inspector-highlight'), 1600);
+        }
+      };
+    });
   }
 
   // Report & Export View Content
@@ -1964,7 +1988,7 @@
             <span class="modal-dossier-label">Processed Timestamp</span>
             <span class="modal-dossier-value">${esc(state.loadedAt)}</span>
           </div>
-          <div class="modal-dossier-item">
+          <div class="modal-dossier-item modal-dossier-item-full">
             <span class="modal-dossier-label">Local Air-Gapped Privacy</span>
             <span class="modal-dossier-value" style="color: var(--bank-green-badge); font-size: 12px;">100% In-Browser Memory (Zero Network Egress)</span>
           </div>
@@ -2576,7 +2600,7 @@
     $('#loanSelectDropdown')?.addEventListener('change', e => {
       state.selectedLoanId = e.target.value;
       renderLoanInspector();
-      $('#fullLoanTbody')?.querySelectorAll('tr[data-loan-id]').forEach(r => {
+      document.querySelectorAll('tr[data-loan-id]').forEach(r => {
         r.classList.toggle('loan-row-selected', r.dataset.loanId === state.selectedLoanId);
       });
     });
@@ -2594,6 +2618,100 @@
 
     // 10. Dynamic Cursor Tooltip Engine (Collision-free mouse-following)
     initDynamicTooltip();
+
+    // 11. Footer Feedback & Suggestions Form
+    const feedbackForm = $('#footerFeedbackForm');
+    if (feedbackForm) {
+      feedbackForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const typeEl = $('#feedbackType');
+        const senderEl = $('#feedbackSender');
+        const msgEl = $('#feedbackMessage');
+        const statusEl = $('#feedbackStatusMsg');
+
+        const type = typeEl ? typeEl.value : 'Suggestion';
+        const sender = senderEl && senderEl.value.trim() ? senderEl.value.trim() : 'Anonymous Lender';
+        const message = msgEl ? msgEl.value.trim() : '';
+
+        if (!message) {
+          if (statusEl) {
+            statusEl.textContent = 'Please enter your message before sending.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const subject = encodeURIComponent(`[LCD Feedback] ${type} - from ${sender}`);
+        const bodyText = `Feedback Topic: ${type}
+Submitted by: ${sender}
+Date: ${new Date().toLocaleString('en-IN')}
+
+Message:
+${message}
+
+---
+Sent via LenDenClub Analytic Dashboard (Ekatraya)`;
+
+        const mailtoUrl = `mailto:admin@ekatraya.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+        window.location.href = mailtoUrl;
+
+        if (statusEl) {
+          statusEl.textContent = '✓ Opening email client to send to admin@ekatraya.com...';
+          statusEl.className = 'feedback-status-msg success';
+          statusEl.classList.remove('hidden');
+          setTimeout(() => {
+            if (msgEl) msgEl.value = '';
+          }, 1000);
+        }
+      });
+    }
+
+    const copyFeedbackBtn = $('#copyFeedbackBtn');
+    if (copyFeedbackBtn) {
+      copyFeedbackBtn.addEventListener('click', () => {
+        const typeEl = $('#feedbackType');
+        const senderEl = $('#feedbackSender');
+        const msgEl = $('#feedbackMessage');
+        const statusEl = $('#feedbackStatusMsg');
+
+        const type = typeEl ? typeEl.value : 'Suggestion';
+        const sender = senderEl && senderEl.value.trim() ? senderEl.value.trim() : 'Anonymous';
+        const message = msgEl ? msgEl.value.trim() : '';
+
+        if (!message) {
+          if (statusEl) {
+            statusEl.textContent = 'Please type a message first to copy.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const fullText = `To: admin@ekatraya.com\nSubject: [LCD Feedback] ${type}\nFrom: ${sender}\n\n${message}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(() => {
+            if (statusEl) {
+              statusEl.textContent = '✓ Copied to clipboard! You can paste and email admin@ekatraya.com.';
+              statusEl.className = 'feedback-status-msg success';
+              statusEl.classList.remove('hidden');
+            }
+          }).catch(() => {
+            if (statusEl) {
+              statusEl.textContent = 'Please email admin@ekatraya.com';
+              statusEl.className = 'feedback-status-msg';
+              statusEl.classList.remove('hidden');
+            }
+          });
+        } else {
+          if (statusEl) {
+            statusEl.textContent = 'Please email admin@ekatraya.com';
+            statusEl.className = 'feedback-status-msg';
+            statusEl.classList.remove('hidden');
+          }
+        }
+      });
+    }
 
     // Initial State: ZERO DEMO DATA. Initial upload screen visible; Print, Export, Reset hidden!
     renderEmptyStates();
