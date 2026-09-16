@@ -351,7 +351,9 @@
       $('#headerExportWrap')?.classList.remove('hidden');
       $('#resetBtn')?.classList.remove('hidden');
       $('#headerUploadZone')?.classList.remove('hidden');
-      $('#settingsBtn')?.classList.remove('hidden');
+      if (typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      }
     }
   }
 
@@ -1430,8 +1432,8 @@
     const insights = [
       { title: 'Bank Credited Capital', desc: `${fmtMoney(d.bankCredit)} has been credited to your bank account: ${fmtMoney(r.summary.principalReceived)} principal + ${fmtMoney(r.summary.interestReceived)} interest.`, cls: 'good' },
       { title: 'Capital Recovery', desc: `${pct(d.recovery)} of disbursed principal has returned so far (${fmtMoney(r.summary.principalReceived)} of ${fmtMoney(r.summary.disbursed)}).`, cls: 'good' },
-      { title: 'Repayment Coverage', desc: `${d.paid} of ${d.total} borrowers (${pct((d.paid / d.total) * 100)}) have returned at least one payment.`, cls: d.pending ? '' : 'good' },
-      { title: 'Active Outstanding', desc: `${fmtMoney(r.summary.outstanding)} principal remains active in borrower loans.`, cls: r.summary.outstanding ? 'warn' : '' },
+      { title: 'Repayment Coverage', desc: `${d.paid} of ${d.total} borrowers (${pct((d.paid / d.total) * 100)}) have returned at least one payment.`, cls: ((d.paid / (d.total || 1)) >= 0.7) ? 'good' : (((d.paid / (d.total || 1)) >= 0.4) ? 'info' : 'warn') },
+      { title: 'Active Outstanding', desc: `${fmtMoney(r.summary.outstanding)} principal remains active in borrower loans.`, cls: r.summary.outstanding ? 'warn' : 'good' },
       { title: 'Overdue Exposure', desc: `${d.overdue} loans past due, totaling approximately ${fmtMoney(d.overdueOutstanding)} of at-risk principal.`, cls: d.overdue ? 'warn' : 'good' },
       { title: 'NPA Default Position', desc: r.summary.npa > 0 ? `${fmtMoney(r.summary.npa)} reported as NPA.` : 'The portfolio currently holds ₹0 in Non-Performing Assets.', cls: r.summary.npa > 0 ? 'bad' : 'good' }
     ];
@@ -1802,7 +1804,6 @@
         <div class="inspector-panel">
           <div class="inspector-panel-title">
             <span>Contract &amp; Account Identity</span>
-            <span style="font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums;">Ref: ${esc(loan.orderId || 'Direct')}</span>
           </div>
 
           <div class="dossier-items-list" style="margin-top: 4px;">
@@ -2244,6 +2245,9 @@
 
       switchView('dashboard');
       hideProcessingProgress();
+      if (typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      }
     } catch (err) {
       hideProcessingProgress();
       console.error('Report parse exception:', err);
@@ -2757,9 +2761,38 @@
       });
     }
 
+    // 12. Institutional Legal & Privacy Disclaimer Modal (Auto-opens on every visit)
+    const disclaimerModal = $('#disclaimerModal');
+    const closeDisclaimerBtn = $('#closeDisclaimerModalBtn');
+    const ackDisclaimerBtn = $('#ackDisclaimerBtn');
+
+    function openDisclaimerModal() {
+      if (disclaimerModal) disclaimerModal.classList.remove('hidden');
+    }
+
+    function closeDisclaimerModal() {
+      if (disclaimerModal) disclaimerModal.classList.add('hidden');
+    }
+
+    if (closeDisclaimerBtn) closeDisclaimerBtn.addEventListener('click', closeDisclaimerModal);
+    if (ackDisclaimerBtn) ackDisclaimerBtn.addEventListener('click', closeDisclaimerModal);
+    if (disclaimerModal) {
+      disclaimerModal.addEventListener('click', e => {
+        if (e.target === disclaimerModal) closeDisclaimerModal();
+      });
+    }
+
+    // Auto-open disclaimer popup on every page visit
+    setTimeout(openDisclaimerModal, 150);
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && feedbackModal && !feedbackModal.classList.contains('hidden')) {
-        closeFeedbackModal();
+      if (e.key === 'Escape') {
+        if (disclaimerModal && !disclaimerModal.classList.contains('hidden')) {
+          closeDisclaimerModal();
+        }
+        if (feedbackModal && !feedbackModal.classList.contains('hidden')) {
+          closeFeedbackModal();
+        }
       }
     });
 

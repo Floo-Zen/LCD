@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.5-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.5">
+    <img src="https://img.shields.io/badge/Version-2.7.6-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.6">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,11 +39,11 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.5 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.6 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • Swapped Trust Guarantee & Legal Notice     • Strict RFC Email Format Rules    │
-  │  • Interactive Live Input Validation & Alert  • FormSubmit Activated Endpoint    │
-  │  • Multi-Layered Anti-Spam Defenses           • Time-to-Submit & Honeypot Guard  │
+  │  • Automatic Scroll-to-Top on File Load       • Dedicated Disclaimer Popup Modal │
+  │  • Clean Header (Feedback in Footer)          • Single Divider Line in Footer    │
+  │  • Repayment Coverage Design Polish           • Removed Redundant Ref Tags       │
   │  • Invisible Honeypot & 90s Cooldown Guard    • Time-to-Submit & Link Flooding    │
   │  • Pristine Institutional Footer Layout       • 4-Bucket Status Donut Partition   │
   │  • Zero-Panic Performing Loan P&L Logic       • Realist Projected Loan Timelines  │
@@ -383,7 +383,24 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.5 (Current Release — Privacy/Legal Card Positioning Swap & Strict Email Format Rules)
+### v2.7.6 (Current Release — Disclaimer Modal, Auto Scroll-to-Top, Clean Header & Polish)
+- **Dedicated Disclaimer Popup Modal (Displayed on Every Visit)**:
+  - Removed `.upload-disclaimer-notice` from inside the upload drag-and-drop hero card.
+  - Engineered an executive modal dialog (`#disclaimerModal`) that opens automatically on each visit with frosted backdrop, institutional shield badge, non-affiliation notice, and *I Understand & Proceed* dismissal button.
+- **Automated Smooth Scroll-to-Top**:
+  - Automatically scrolls the window to the top (`window.scrollTo({ top: 0, behavior: 'smooth' })`) upon loading any Excel workbook or interactive demo file, ensuring immediate view of top KPIs.
+- **Clean Header Navigation**:
+  - Removed the `#openFeedbackModalBtn` button from the top sticky header; feedback modal remains accessible via the footer navigation link.
+- **Single Footer Divider Line**:
+  - Removed duplicate horizontal rule above the bottom micro-bar, restoring a single clean divider line.
+- **Removed Redundant Formula Tag**:
+  - Removed the `Bank Credited = Principal + Interest` tag from the Portfolio Overview section heading.
+- **Repayment Coverage Design Fix**:
+  - Resolved missing left accent border on the *Repayment Coverage* card in Derived Observations; now dynamically receives the crisp green `.insight-card.good` indicator for healthy recovery coverage.
+- **Loan Inspector Identity Polish**:
+  - Removed redundant inline `Ref: 55490100110001` text next to *Contract & Account Identity* header in the Loan Specification Dossier panel.
+
+### v2.7.5 (Privacy/Legal Card Positioning Swap & Strict Email Format Rules)
 - **Swapped Positions of Air-Gapped Trust Guarantee & Legal Disclaimer Cards**:
   - Reordered the cards at the top of the footer:
     1. **Top**: `100% Client-Side Air-Gapped Financial Privacy` trust guarantee card (`.footer-privacy-badge`) with shield icon and *Zero Network Egress* badge.

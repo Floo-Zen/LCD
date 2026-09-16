@@ -516,6 +516,7 @@ body.theme-dark .meter-pct-badge.pct-overdue {
   border-radius: var(--radius-md);
   background: var(--bg-card-footer);
   border: 1px solid var(--border-light);
+  border-left: 3.5px solid var(--border-medium);
   transition: transform 0.2s var(--ease);
 }
 
@@ -523,6 +524,7 @@ body.theme-dark .meter-pct-badge.pct-overdue {
 .insight-card.good { border-left: 3.5px solid var(--bank-green); }
 .insight-card.warn { border-left: 3.5px solid var(--overdue-orange); }
 .insight-card.bad { border-left: 3.5px solid var(--npa-red); }
+.insight-card.info { border-left: 3.5px solid var(--principal-blue); }
 
 .insight-title {
   font-size: 12.5px;

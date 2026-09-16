@@ -1000,6 +1000,12 @@
     background-color: #fef2f2 !important;
   }
 
+  .insight-card.info {
+    border-left-color: #2563eb !important;
+    background: #eff6ff !important;
+    background-color: #eff6ff !important;
+  }
+
   /* 6. Badges & Indicators */
   .badge {
     display: inline-block !important;

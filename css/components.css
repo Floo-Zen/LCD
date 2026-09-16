@@ -1122,3 +1122,201 @@ body.theme-dark .btn-feedback-pill:hover {
   to { transform: rotate(360deg); }
 }
 
+/* ==========================================================================
+   INSTITUTIONAL DISCLAIMER MODAL
+   ========================================================================== */
+
+.disclaimer-modal-card {
+  max-width: 560px;
+  width: 92%;
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  animation: modalScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.disclaimer-modal-header {
+  padding: 16px 20px;
+  background: var(--bg-surface-subtle);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.disclaimer-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.disclaimer-shield-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: rgba(37, 99, 235, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.disclaimer-shield-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.disclaimer-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.disclaimer-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 550;
+}
+
+.disclaimer-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.disclaimer-content-card {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.disclaimer-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.disclaimer-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.disclaimer-tag-blue {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.disclaimer-section-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.disclaimer-text {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.disclaimer-trust-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(37, 99, 235, 0.04) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: var(--radius-md);
+}
+
+.disclaimer-trust-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.disclaimer-trust-icon img {
+  width: 17px;
+  height: 17px;
+}
+
+.disclaimer-trust-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.disclaimer-trust-text strong {
+  color: var(--bank-green-badge);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.disclaimer-modal-footer {
+  padding: 14px 20px;
+  background: var(--bg-surface-subtle);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.disclaimer-proceed-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+}
+
+/* Dark mode adjustments for disclaimer modal */
+body.theme-dark .disclaimer-modal-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+body.theme-dark .disclaimer-modal-header,
+body.theme-dark .disclaimer-modal-footer,
+body.theme-dark .disclaimer-content-card {
+  background: #0b1324;
+  border-color: #1e293b;
+}
+
+body.theme-dark .disclaimer-tag {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+body.theme-dark .disclaimer-tag-blue {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+

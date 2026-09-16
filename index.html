@@ -96,12 +96,6 @@
             </div>
           </div>
 
-          <!-- Feedback Trigger Button -->
-          <button class="btn btn-feedback-pill" id="openFeedbackModalBtn" type="button" title="Send Feedback or Suggestions directly to admin@ekatraya.com">
-            <img src="assets/icons/trend.svg" alt="" style="width: 13px; height: 13px;">
-            <span>Feedback</span>
-          </button>
-
           <!-- Theme Toggle Button -->
           <button class="icon-action-btn" id="themeToggleBtn" type="button" aria-label="Toggle light/dark theme" data-tooltip="Switch to Dark Theme">
             <img src="assets/icons/moon.svg" alt="">
@@ -160,17 +154,6 @@
                 <div class="spec-item">
                   <img src="assets/icons/table.svg" alt="">
                   <span>Pagination, PDF Export &amp; Full 100+ Borrower Printout</span>
-                </div>
-              </div>
-
-              <!-- Independence & Disclaimer Notice Box -->
-              <div class="upload-disclaimer-notice">
-                <div class="disclaimer-notice-icon">
-                  <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
-                </div>
-                <div class="disclaimer-notice-content">
-                  <strong>Independent Analytical Workstation — Not an Official LenDenClub Website:</strong>
-                  <span>This website is an independent community utility created solely to help peer-to-peer lenders visually analyze, audit, and understand their personal lending exposure, capital recovery, repayments, borrower status, and net yields directly from their downloaded account Excel statements. It is not affiliated with, authorized, maintained, or sponsored by LenDenClub (Innofin Solutions Pvt. Ltd.). 100% private, air-gapped, and calculated locally in your browser.</span>
                 </div>
               </div>
             </div>
@@ -334,10 +317,6 @@
                 <div>
                   <h2 class="section-heading-title">Portfolio Overview</h2>
                   <p class="section-heading-sub">Most critical net credited capital, earnings, and default indicators.</p>
-                </div>
-                <div class="credit-logic-tag" title="Platform Fee is informational and already accounted for">
-                  <img src="assets/icons/wallet.svg" alt="">
-                  <span>Bank Credited = Principal + Interest</span>
                 </div>
               </div>
             </div>
@@ -830,9 +809,6 @@
             </div>
           </div>
 
-          <!-- Divider placed above bottom bar -->
-          <div class="footer-divider" style="margin-top: 6px;"></div>
-
           <!-- Bottom Micro-Bar -->
           <div class="footer-bottom-row">
             <div class="footer-copy-left">
@@ -842,7 +818,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.7.5</span>
+              <span class="footer-version-tag">v2.7.6</span>
             </div>
           </div>
         </footer>
@@ -886,6 +862,57 @@
       <div class="modal-body" id="fileInfoModalBody"></div>
       <div class="modal-footer">
         <button class="btn btn-primary" id="modalOkBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institutional Independence & Legal Disclaimer Modal (Displayed on each visit) -->
+  <div class="modal-overlay hidden" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerModalTitle">
+    <div class="modal-card disclaimer-modal-card">
+      <div class="modal-header disclaimer-modal-header">
+        <div class="disclaimer-modal-title-group">
+          <div class="disclaimer-shield-icon">
+            <img src="assets/icons/shield.svg" alt="Institutional Shield">
+          </div>
+          <div>
+            <h3 id="disclaimerModalTitle" class="disclaimer-title">Legal &amp; Privacy Notice</h3>
+            <span class="disclaimer-sub">Independent Analytical Workstation • 100% Client-Side Private</span>
+          </div>
+        </div>
+        <button class="modal-close" id="closeDisclaimerModalBtn" type="button" aria-label="Close notice">&times;</button>
+      </div>
+
+      <div class="modal-body disclaimer-modal-body">
+        <div class="disclaimer-content-card">
+          <div class="disclaimer-badge-row">
+            <span class="disclaimer-tag">Community Utility</span>
+            <span class="disclaimer-tag disclaimer-tag-blue">Zero Network Egress</span>
+          </div>
+          <h4 class="disclaimer-section-title">Independent Analytical Workstation — Not an Official LenDenClub Website</h4>
+          <p class="disclaimer-text">
+            This website is an independent community utility created solely to help peer-to-peer (P2P) lenders visually analyze, audit, and understand their personal lending exposure, capital recovery, repayments, borrower status, and net yields directly from their downloaded account Excel statements.
+          </p>
+          <p class="disclaimer-text">
+            It is <strong>not affiliated with, authorized, maintained, or sponsored</strong> by <strong>LenDenClub</strong> (<em>Innofin Solutions Pvt. Ltd.</em>) or its subsidiaries. <em>LenDenClub</em> and related brand names, logos, or marks are registered trademarks of their respective owners. Their reference on this website is solely nominative to denote file format compatibility with user-exported reports.
+          </p>
+        </div>
+
+        <div class="disclaimer-trust-card">
+          <div class="disclaimer-trust-icon">
+            <img src="assets/icons/shield.svg" alt="Air-Gapped Privacy">
+          </div>
+          <div class="disclaimer-trust-text">
+            <strong>100% Client-Side Air-Gapped Privacy Guarantee</strong>
+            <span>All calculations, cryptographic file signature checks, and chart visualizations are computed locally in your web browser memory. Zero financial figures, loan records, or borrower identities ever leave your machine.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer disclaimer-modal-footer">
+        <button class="btn btn-primary btn-lg disclaimer-proceed-btn" id="ackDisclaimerBtn" type="button">
+          <img src="assets/icons/check-circle.svg" alt="">
+          <span>I Understand &amp; Proceed</span>
+        </button>
       </div>
     </div>
   </div>
