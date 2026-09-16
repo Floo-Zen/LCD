@@ -751,6 +751,25 @@
 
         </div>
 
+        <!-- Independent Community Workstation & Trademark Disclaimer Card (Positioned directly above footer) -->
+        <div class="site-legal-notice-wrap">
+          <div class="footer-legal-card">
+            <div class="footer-legal-header">
+              <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
+              <span class="footer-legal-title">Independent Community Workstation &amp; Trademark Notice</span>
+            </div>
+            <p class="footer-legal-desc">
+              <strong>Non-Affiliation Disclaimer:</strong> This web application is an independent, non-commercial analytical utility designed to help individual peer-to-peer (P2P) lenders visually inspect, audit, and understand their manual lending metrics — including total disbursed capital, principal returned, interest earnings, borrower DPD delinquency counts, and cashflow velocity directly from their own downloaded Excel statements.
+            </p>
+            <p class="footer-legal-desc">
+              This site is <strong>not an official website of LenDenClub</strong> and has no formal affiliation, partnership, sponsorship, or corporate connection with <strong>Innofin Solutions Private Limited</strong> (LenDenClub) or its subsidiaries. <em>LenDenClub</em> and related brand names, logos, or marks are registered trademarks of their respective owners. Their reference on this website is solely nominative to denote file format compatibility with user-exported reports.
+            </p>
+            <p class="footer-legal-desc">
+              <strong>100% Client-Side Privacy:</strong> All file parsing, cryptographic checks, and analytics calculations execute 100% locally inside your browser sandbox. Zero financial figures, transaction records, or identity data are ever uploaded, recorded, or transmitted to any external server.
+            </p>
+          </div>
+        </div>
+
         <!-- Global Refined Footer (Inspired by Ekatraya.com) -->
         <footer class="app-footer">
           <!-- Top Trust Guarantee Card -->
@@ -813,22 +832,8 @@
             </div>
           </div>
 
-          <!-- Independent Workstation & Trademark Disclaimer Card -->
-          <div class="footer-legal-card">
-            <div class="footer-legal-header">
-              <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
-              <span class="footer-legal-title">Independent Community Workstation &amp; Trademark Notice</span>
-            </div>
-            <p class="footer-legal-desc">
-              <strong>Non-Affiliation Disclaimer:</strong> This web application is an independent, non-commercial analytical utility designed to help individual peer-to-peer (P2P) lenders visually inspect, audit, and understand their manual lending metrics — including total disbursed capital, principal returned, interest earnings, borrower DPD delinquency counts, and cashflow velocity directly from their own downloaded Excel statements.
-            </p>
-            <p class="footer-legal-desc">
-              This site is <strong>not an official website of LenDenClub</strong> and has no formal affiliation, partnership, sponsorship, or corporate connection with <strong>Innofin Solutions Private Limited</strong> (LenDenClub) or its subsidiaries. <em>LenDenClub</em> and related brand names, logos, or marks are registered trademarks of their respective owners. Their reference on this website is solely nominative to denote file format compatibility with user-exported reports.
-            </p>
-            <p class="footer-legal-desc">
-              <strong>100% Client-Side Privacy:</strong> All file parsing, cryptographic checks, and analytics calculations execute 100% locally inside your browser sandbox. Zero financial figures, transaction records, or identity data are ever uploaded, recorded, or transmitted to any external server.
-            </p>
-          </div>
+          <!-- Divider placed above bottom bar -->
+          <div class="footer-divider" style="margin-top: 6px;"></div>
 
           <!-- Bottom Micro-Bar -->
           <div class="footer-bottom-row">
@@ -839,7 +844,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.7.3</span>
+              <span class="footer-version-tag">v2.7.4</span>
             </div>
           </div>
         </footer>
@@ -907,22 +912,27 @@
 
           <div class="feedback-form-row">
             <div class="feedback-field-group">
-              <label for="feedbackType" class="feedback-label">Category</label>
-              <select id="feedbackType" class="feedback-select">
-                <option value="Feature Suggestion">💡 Feature Suggestion</option>
-                <option value="Bug / Discrepancy">🐛 Bug / Calculation Discrepancy</option>
-                <option value="Formula Audit">📊 Formula Audit / Math Logic</option>
-                <option value="General Feedback">💬 General Feedback</option>
-              </select>
+              <label for="feedbackName" class="feedback-label">Your Name <span style="color: #ef4444;">*</span></label>
+              <input type="text" id="feedbackName" class="feedback-input" placeholder="e.g. Rahul Sharma" maxlength="60" required>
             </div>
             <div class="feedback-field-group">
-              <label for="feedbackSender" class="feedback-label">Your Name or Email (Optional)</label>
-              <input type="text" id="feedbackSender" class="feedback-input" placeholder="e.g. Rahul Sharma or name@example.com" maxlength="80">
+              <label for="feedbackEmail" class="feedback-label">Your Email <span style="color: #ef4444;">*</span></label>
+              <input type="email" id="feedbackEmail" class="feedback-input" placeholder="e.g. rahul@example.com" maxlength="80" required>
             </div>
           </div>
 
-          <div class="feedback-field-group" style="margin-top: 12px;">
-            <label for="feedbackMessage" class="feedback-label">Message / Details <span style="font-size: 10.5px; font-weight: normal; color: var(--text-muted);">(Min 15 chars)</span></label>
+          <div class="feedback-field-group" style="margin-top: 10px;">
+            <label for="feedbackType" class="feedback-label">Category</label>
+            <select id="feedbackType" class="feedback-select">
+              <option value="Feature Suggestion">💡 Feature Suggestion</option>
+              <option value="Bug / Discrepancy">🐛 Bug / Calculation Discrepancy</option>
+              <option value="Formula Audit">📊 Formula Audit / Math Logic</option>
+              <option value="General Feedback">💬 General Feedback</option>
+            </select>
+          </div>
+
+          <div class="feedback-field-group" style="margin-top: 10px;">
+            <label for="feedbackMessage" class="feedback-label">Message / Details <span style="color: #ef4444;">*</span> <span style="font-size: 10.5px; font-weight: normal; color: var(--text-muted);">(Min 15 chars)</span></label>
             <textarea id="feedbackMessage" class="feedback-textarea" rows="4" placeholder="Type your suggestion or feedback here..." minlength="15" maxlength="1500" required></textarea>
           </div>
 
@@ -930,9 +940,6 @@
             <button type="submit" id="feedbackSubmitBtn" class="btn btn-primary btn-sm feedback-submit-btn">
               <img src="assets/icons/trend.svg" alt="" class="submit-btn-icon">
               <span class="submit-btn-text">Send Feedback</span>
-            </button>
-            <button type="button" id="copyFeedbackBtn" class="btn btn-outline-sm" title="Copy text to clipboard">
-              <span>Copy to Clipboard</span>
             </button>
             <span id="feedbackStatusMsg" class="feedback-status-msg hidden"></span>
           </div>

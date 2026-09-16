@@ -2677,7 +2677,6 @@
     const footerFeedbackLink = $('#footerFeedbackLink');
     const closeFeedbackBtn = $('#closeFeedbackModalBtn');
     const feedbackForm = $('#feedbackForm');
-    const copyFeedbackBtn = $('#copyFeedbackBtn');
 
     let modalOpenTime = 0;
 
@@ -2685,8 +2684,8 @@
       if (!feedbackModal) return;
       modalOpenTime = Date.now();
       feedbackModal.classList.remove('hidden');
-      const msgEl = $('#feedbackMessage');
-      if (msgEl) setTimeout(() => msgEl.focus(), 80);
+      const nameEl = $('#feedbackName');
+      if (nameEl) setTimeout(() => nameEl.focus(), 80);
     }
 
     function closeFeedbackModal() {
@@ -2718,15 +2717,17 @@
     if (feedbackForm) {
       feedbackForm.addEventListener('submit', async e => {
         e.preventDefault();
+        const nameEl = $('#feedbackName');
+        const emailEl = $('#feedbackEmail');
         const typeEl = $('#feedbackType');
-        const senderEl = $('#feedbackSender');
         const msgEl = $('#feedbackMessage');
         const honeyEl = $('#feedbackHoney');
         const statusEl = $('#feedbackStatusMsg');
         const submitBtn = $('#feedbackSubmitBtn');
 
+        const name = nameEl ? nameEl.value.trim() : '';
+        const email = emailEl ? emailEl.value.trim() : '';
         const type = typeEl ? typeEl.value : 'Suggestion';
-        const sender = senderEl && senderEl.value.trim() ? senderEl.value.trim() : 'Anonymous Lender';
         const message = msgEl ? msgEl.value.trim() : '';
 
         // Anti-Spam Check 1: Invisible Honeypot field (bots fill hidden inputs)
@@ -2736,6 +2737,29 @@
             statusEl.className = 'feedback-status-msg success';
             statusEl.classList.remove('hidden');
           }
+          return;
+        }
+
+        // Required Name Validation
+        if (!name) {
+          if (statusEl) {
+            statusEl.textContent = 'Please enter your name.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          if (nameEl) nameEl.focus();
+          return;
+        }
+
+        // Required Email Validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email || !emailRegex.test(email)) {
+          if (statusEl) {
+            statusEl.textContent = 'Please enter a valid email address.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          if (emailEl) emailEl.focus();
           return;
         }
 
@@ -2785,6 +2809,16 @@
           return;
         }
 
+        // Check for local file:// protocol
+        if (window.location.protocol === 'file:') {
+          if (statusEl) {
+            statusEl.textContent = 'FormSubmit requires running via a web server (http:// or https://, like GitHub Pages or localhost), not direct file:// browsing.';
+            statusEl.className = 'feedback-status-msg warning';
+            statusEl.classList.remove('hidden');
+          }
+          return;
+        }
+
         // Lock button & show animated in-flight sending state
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -2804,21 +2838,27 @@
               'Accept': 'application/json'
             },
             body: JSON.stringify({
+              Name: name,
+              Email: email,
               Category: type,
-              Sender: sender,
               Message: message,
-              _subject: `[LCD Dashboard Feedback] ${type} from ${sender}`,
+              _replyto: email,
+              _subject: `[LCD Dashboard Feedback] ${type} from ${name}`,
               _template: 'table',
+              _captcha: 'false',
               _honey: ''
             })
           });
 
           const result = await response.json();
-          if (response.ok && (result.success === 'true' || result.success === true || result.message)) {
+          const isSuccess = (result.success === 'true' || result.success === true);
+
+          if (response.ok && isSuccess) {
             // Success! Store timestamp for 90s rate-limit cooldown
             localStorage.setItem('lcd_last_feedback_ts', Date.now().toString());
+            if (nameEl) nameEl.value = '';
+            if (emailEl) emailEl.value = '';
             if (msgEl) msgEl.value = '';
-            if (senderEl) senderEl.value = '';
             if (statusEl) {
               statusEl.textContent = '✓ Thank you! Your feedback has been sent directly to admin@ekatraya.com.';
               statusEl.className = 'feedback-status-msg success';
@@ -2831,63 +2871,29 @@
                 submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt="" class="submit-btn-icon"> <span class="submit-btn-text">Send Feedback</span>';
               }, 4000);
             }
+          } else if (result.message && /activation/i.test(result.message)) {
+            // FormSubmit requires one-time email activation by admin@ekatraya.com
+            if (statusEl) {
+              statusEl.textContent = 'Action Required: An activation link was sent to admin@ekatraya.com. Please click "Activate Form" in that email (check Spam too) to enable submissions.';
+              statusEl.className = 'feedback-status-msg warning';
+              statusEl.classList.remove('hidden');
+            }
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt="" class="submit-btn-icon"> <span class="submit-btn-text">Send Feedback</span>';
+            }
           } else {
             throw new Error(result.message || 'Transmission rejected');
           }
         } catch (err) {
           if (statusEl) {
-            statusEl.textContent = 'Could not send automatically. Please click "Copy to Clipboard" to email directly.';
+            statusEl.textContent = err.message || 'Could not deliver automatically. Please try again later or email admin@ekatraya.com directly.';
             statusEl.className = 'feedback-status-msg error';
             statusEl.classList.remove('hidden');
           }
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt="" class="submit-btn-icon"> <span class="submit-btn-text">Send Feedback</span>';
-          }
-        }
-      });
-    }
-
-    if (copyFeedbackBtn) {
-      copyFeedbackBtn.addEventListener('click', () => {
-        const typeEl = $('#feedbackType');
-        const senderEl = $('#feedbackSender');
-        const msgEl = $('#feedbackMessage');
-        const statusEl = $('#feedbackStatusMsg');
-
-        const type = typeEl ? typeEl.value : 'Suggestion';
-        const sender = senderEl && senderEl.value.trim() ? senderEl.value.trim() : 'Anonymous';
-        const message = msgEl ? msgEl.value.trim() : '';
-
-        if (!message) {
-          if (statusEl) {
-            statusEl.textContent = 'Please type a message first to copy.';
-            statusEl.className = 'feedback-status-msg error';
-            statusEl.classList.remove('hidden');
-          }
-          return;
-        }
-
-        const fullText = `To: admin@ekatraya.com\nSubject: [LCD Feedback] ${type}\nFrom: ${sender}\n\n${message}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(fullText).then(() => {
-            if (statusEl) {
-              statusEl.textContent = '✓ Copied to clipboard! You can paste and email admin@ekatraya.com.';
-              statusEl.className = 'feedback-status-msg success';
-              statusEl.classList.remove('hidden');
-            }
-          }).catch(() => {
-            if (statusEl) {
-              statusEl.textContent = 'Please email admin@ekatraya.com';
-              statusEl.className = 'feedback-status-msg';
-              statusEl.classList.remove('hidden');
-            }
-          });
-        } else {
-          if (statusEl) {
-            statusEl.textContent = 'Please email admin@ekatraya.com';
-            statusEl.className = 'feedback-status-msg';
-            statusEl.classList.remove('hidden');
           }
         }
       });

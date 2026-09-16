@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.3-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.3">
+    <img src="https://img.shields.io/badge/Version-2.7.4-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.4">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,9 +39,10 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.3 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.4 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • In-App Direct Feedback Modal (No Mail App) • Multi-Layered Anti-Spam Defenses  │
+  │  • Repositioned Legal Notice Above Footer     • Separate Name & Email Fields     │
+  │  • FormSubmit Delivery & Activation Engine    • Multi-Layered Anti-Spam Defenses │
   │  • Invisible Honeypot & 90s Cooldown Guard    • Time-to-Submit & Link Flooding    │
   │  • Pristine Institutional Footer Layout       • 4-Bucket Status Donut Partition   │
   │  • Zero-Panic Performing Loan P&L Logic       • Realist Projected Loan Timelines  │
@@ -381,7 +382,20 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.3 (Current Release — In-App Direct Feedback Modal, Anti-Spam Defenses & Pristine Footer Layout)
+### v2.7.4 (Current Release — Legal Disclaimer Architecture, Strict Identity Fields & FormSubmit Activation Engine)
+- **Repositioned Legal Notice Card Directly Above Footer**:
+  - Moved `.footer-legal-card` from inside `<footer class="app-footer">` to sit prominently directly **above** the footer wrapped in `.site-legal-notice-wrap`.
+  - Restored full institutional visual balance to the platform footer: Privacy Badge → Divider → 3 Clean Navigation Columns → Divider → Bottom Micro-Bar.
+- **Enhanced Feedback Form Identity & Reply Routing**:
+  - Replaced single combined sender input with separate, distinct required fields: **Your Name** (`#feedbackName`) and **Your Email** (`#feedbackEmail`) with RFC-compliant validation.
+  - Automatically configured `_replyto: email` so direct replies from `admin@ekatraya.com` seamlessly target the feedback submitter.
+  - Removed "Copy to Clipboard" button per requirements.
+- **FormSubmit Activation & Environment Protocol Handling**:
+  - Engineered activation status detection: when FormSubmit requires initial confirmation, the UI displays clear guidance alerting administrators to click "Activate Form" in their inbox/spam.
+  - Added protocol detection: warns users when opened via direct `file://` to use a web server (`http://` or `https://`) for live API submissions.
+  - Configured `_captcha: 'false'` payload to maintain frictionless submission without third-party challenges.
+
+### v2.7.3 (In-App Direct Feedback Modal, Anti-Spam Defenses & Pristine Footer Layout)
 - **Dedicated In-App Feedback Modal (Zero External Mail App Required)**:
   - Removed the inline form card from the footer, completely restoring the pristine, uncluttered visual balance of the footer (3 neat navigation columns, independent disclaimer card, and bottom micro-bar).
   - Engineered a sleek, centered **Feedback & Feature Suggestions Modal Dialog** (`#feedbackModal`) with backdrop blur, accessible keyboard controls (Escape to close, outside click dismiss, and focused textarea autofocus).
