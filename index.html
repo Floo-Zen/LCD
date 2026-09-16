@@ -751,25 +751,6 @@
 
         </div>
 
-        <!-- Independent Community Workstation & Trademark Disclaimer Card (Positioned directly above footer) -->
-        <div class="site-legal-notice-wrap">
-          <div class="footer-legal-card">
-            <div class="footer-legal-header">
-              <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
-              <span class="footer-legal-title">Independent Community Workstation &amp; Trademark Notice</span>
-            </div>
-            <p class="footer-legal-desc">
-              <strong>Non-Affiliation Disclaimer:</strong> This web application is an independent, non-commercial analytical utility designed to help individual peer-to-peer (P2P) lenders visually inspect, audit, and understand their manual lending metrics — including total disbursed capital, principal returned, interest earnings, borrower DPD delinquency counts, and cashflow velocity directly from their own downloaded Excel statements.
-            </p>
-            <p class="footer-legal-desc">
-              This site is <strong>not an official website of LenDenClub</strong> and has no formal affiliation, partnership, sponsorship, or corporate connection with <strong>Innofin Solutions Private Limited</strong> (LenDenClub) or its subsidiaries. <em>LenDenClub</em> and related brand names, logos, or marks are registered trademarks of their respective owners. Their reference on this website is solely nominative to denote file format compatibility with user-exported reports.
-            </p>
-            <p class="footer-legal-desc">
-              <strong>100% Client-Side Privacy:</strong> All file parsing, cryptographic checks, and analytics calculations execute 100% locally inside your browser sandbox. Zero financial figures, transaction records, or identity data are ever uploaded, recorded, or transmitted to any external server.
-            </p>
-          </div>
-        </div>
-
         <!-- Global Refined Footer (Inspired by Ekatraya.com) -->
         <footer class="app-footer">
           <!-- Top Trust Guarantee Card -->
@@ -787,7 +768,24 @@
             </div>
           </div>
 
-          <!-- Divider placed below the Air-Gapped Privacy Card -->
+          <!-- Independent Community Workstation & Trademark Disclaimer Card -->
+          <div class="footer-legal-card">
+            <div class="footer-legal-header">
+              <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
+              <span class="footer-legal-title">Independent Community Workstation &amp; Trademark Notice</span>
+            </div>
+            <p class="footer-legal-desc">
+              <strong>Non-Affiliation Disclaimer:</strong> This web application is an independent, non-commercial analytical utility designed to help individual peer-to-peer (P2P) lenders visually inspect, audit, and understand their manual lending metrics — including total disbursed capital, principal returned, interest earnings, borrower DPD delinquency counts, and cashflow velocity directly from their own downloaded Excel statements.
+            </p>
+            <p class="footer-legal-desc">
+              This site is <strong>not an official website of LenDenClub</strong> and has no formal affiliation, partnership, sponsorship, or corporate connection with <strong>Innofin Solutions Private Limited</strong> (LenDenClub) or its subsidiaries. <em>LenDenClub</em> and related brand names, logos, or marks are registered trademarks of their respective owners. Their reference on this website is solely nominative to denote file format compatibility with user-exported reports.
+            </p>
+            <p class="footer-legal-desc">
+              <strong>100% Client-Side Privacy:</strong> All file parsing, cryptographic checks, and analytics calculations execute 100% locally inside your browser sandbox. Zero financial figures, transaction records, or identity data are ever uploaded, recorded, or transmitted to any external server.
+            </p>
+          </div>
+
+          <!-- Divider placed below the cards -->
           <div class="footer-divider"></div>
 
           <!-- Main Brand & Links Grid -->
@@ -844,7 +842,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.7.4</span>
+              <span class="footer-version-tag">v2.7.5</span>
             </div>
           </div>
         </footer>
@@ -917,7 +915,8 @@
             </div>
             <div class="feedback-field-group">
               <label for="feedbackEmail" class="feedback-label">Your Email <span style="color: #ef4444;">*</span></label>
-              <input type="email" id="feedbackEmail" class="feedback-input" placeholder="e.g. rahul@example.com" maxlength="80" required>
+              <input type="email" id="feedbackEmail" class="feedback-input" placeholder="e.g. rahul@example.com" maxlength="80" pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title="Please enter a valid email address with a domain (e.g. rahul@example.com)" autocomplete="email" required>
+              <span id="feedbackEmailError" class="feedback-field-error" style="display: none;"></span>
             </div>
           </div>
 

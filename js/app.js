@@ -2679,6 +2679,53 @@
     const feedbackForm = $('#feedbackForm');
 
     let modalOpenTime = 0;
+    const STRICT_EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
+
+    function isValidEmailFormat(emailStr) {
+      if (!emailStr || typeof emailStr !== 'string') return false;
+      const trimmed = emailStr.trim();
+      if (trimmed.length < 6 || trimmed.length > 80) return false;
+      return STRICT_EMAIL_REGEX.test(trimmed);
+    }
+
+    const emailInputEl = $('#feedbackEmail');
+    const emailErrorSpanEl = $('#feedbackEmailError');
+
+    function validateEmailInput(showIfEmpty = false) {
+      if (!emailInputEl) return true;
+      const val = emailInputEl.value.trim();
+      if (!val) {
+        if (showIfEmpty) {
+          emailInputEl.classList.add('is-invalid');
+          if (emailErrorSpanEl) {
+            emailErrorSpanEl.textContent = 'Email address is required.';
+            emailErrorSpanEl.style.display = 'flex';
+          }
+          return false;
+        } else {
+          emailInputEl.classList.remove('is-invalid');
+          if (emailErrorSpanEl) emailErrorSpanEl.style.display = 'none';
+          return true;
+        }
+      }
+      if (!isValidEmailFormat(val)) {
+        emailInputEl.classList.add('is-invalid');
+        if (emailErrorSpanEl) {
+          emailErrorSpanEl.textContent = 'Please enter a valid email format (e.g. name@domain.com).';
+          emailErrorSpanEl.style.display = 'flex';
+        }
+        return false;
+      } else {
+        emailInputEl.classList.remove('is-invalid');
+        if (emailErrorSpanEl) emailErrorSpanEl.style.display = 'none';
+        return true;
+      }
+    }
+
+    if (emailInputEl) {
+      emailInputEl.addEventListener('input', () => validateEmailInput(false));
+      emailInputEl.addEventListener('blur', () => validateEmailInput(false));
+    }
 
     function openFeedbackModal() {
       if (!feedbackModal) return;
@@ -2693,6 +2740,8 @@
       feedbackModal.classList.add('hidden');
       const statusEl = $('#feedbackStatusMsg');
       if (statusEl) statusEl.classList.add('hidden');
+      if (emailInputEl) emailInputEl.classList.remove('is-invalid');
+      if (emailErrorSpanEl) emailErrorSpanEl.style.display = 'none';
     }
 
     if (openFeedbackBtn) openFeedbackBtn.addEventListener('click', openFeedbackModal);
@@ -2751,11 +2800,22 @@
           return;
         }
 
-        // Required Email Validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email || !emailRegex.test(email)) {
+        // Strict Email Format Validation
+        if (!email) {
+          validateEmailInput(true);
           if (statusEl) {
-            statusEl.textContent = 'Please enter a valid email address.';
+            statusEl.textContent = 'Please enter your email address.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          if (emailEl) emailEl.focus();
+          return;
+        }
+
+        if (!isValidEmailFormat(email)) {
+          validateEmailInput(true);
+          if (statusEl) {
+            statusEl.textContent = 'Invalid email format: Please enter a valid address (e.g. rahul@example.com).';
             statusEl.className = 'feedback-status-msg error';
             statusEl.classList.remove('hidden');
           }

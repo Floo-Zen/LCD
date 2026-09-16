@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.4-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.4">
+    <img src="https://img.shields.io/badge/Version-2.7.5-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.5">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,10 +39,11 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.4 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.5 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • Repositioned Legal Notice Above Footer     • Separate Name & Email Fields     │
-  │  • FormSubmit Delivery & Activation Engine    • Multi-Layered Anti-Spam Defenses │
+  │  • Swapped Trust Guarantee & Legal Notice     • Strict RFC Email Format Rules    │
+  │  • Interactive Live Input Validation & Alert  • FormSubmit Activated Endpoint    │
+  │  • Multi-Layered Anti-Spam Defenses           • Time-to-Submit & Honeypot Guard  │
   │  • Invisible Honeypot & 90s Cooldown Guard    • Time-to-Submit & Link Flooding    │
   │  • Pristine Institutional Footer Layout       • 4-Bucket Status Donut Partition   │
   │  • Zero-Panic Performing Loan P&L Logic       • Realist Projected Loan Timelines  │
@@ -382,7 +383,19 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.4 (Current Release — Legal Disclaimer Architecture, Strict Identity Fields & FormSubmit Activation Engine)
+### v2.7.5 (Current Release — Privacy/Legal Card Positioning Swap & Strict Email Format Rules)
+- **Swapped Positions of Air-Gapped Trust Guarantee & Legal Disclaimer Cards**:
+  - Reordered the cards at the top of the footer:
+    1. **Top**: `100% Client-Side Air-Gapped Financial Privacy` trust guarantee card (`.footer-privacy-badge`) with shield icon and *Zero Network Egress* badge.
+    2. **Bottom**: `Independent Community Workstation & Trademark Notice` legal card (`.footer-legal-card`) situated directly beneath the privacy guarantee.
+  - Sits right above the divider and 3-column navigation grid, creating a natural trust-first hierarchy.
+- **Strict Email Format Rules & Interactive Validation**:
+  - Implemented strict HTML5 pattern `^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$` and title hint on `#feedbackEmail`.
+  - Added RFC-compliant email regex checking in JavaScript with real-time `input` and `blur` validation.
+  - Implemented `.is-invalid` red glowing border states and dedicated `#feedbackEmailError` inline error helper text (`Please enter a valid email format (e.g. name@domain.com)`).
+  - Blocks form submission if the email fails format rules and shifts focus to the field with an inline alert.
+
+### v2.7.4 (Legal Disclaimer Architecture, Strict Identity Fields & FormSubmit Activation Engine)
 - **Repositioned Legal Notice Card Directly Above Footer**:
   - Moved `.footer-legal-card` from inside `<footer class="app-footer">` to sit prominently directly **above** the footer wrapped in `.site-legal-notice-wrap`.
   - Restored full institutional visual balance to the platform footer: Privacy Badge → Divider → 3 Clean Navigation Columns → Divider → Bottom Micro-Bar.
