@@ -2415,13 +2415,11 @@
         headerUploadZone.classList.remove('drag-active');
         if (e.dataTransfer?.files?.length) {
           loadFile(e.dataTransfer.files[0]);
-        } else if (e.dataTransfer?.getData('application/x-lcd-demo') === 'true') {
-          loadDemoFile();
         }
       });
     }
 
-    // Main Hero Dropzone for drag & drop
+    // Main Hero Dropzone for drag & drop (Real user files only)
     const dz = $('#mainDropzone');
     if (dz) {
       ['dragenter', 'dragover'].forEach(ev => {
@@ -2439,73 +2437,84 @@
       dz.addEventListener('drop', e => {
         e.preventDefault();
         dz.classList.remove('dragover');
-        const demoData = e.dataTransfer?.getData('application/x-lcd-demo');
         if (e.dataTransfer?.files?.length) {
           loadFile(e.dataTransfer.files[0]);
-        } else if (demoData) {
-          const key = (demoData === 'true' || !demoData) ? 'demo1' : demoData;
-          loadDemoFile(key);
         }
       });
     }
 
-    // Multi-Demo Cards Click, Drag & Download Events (Demo 01, Demo 02, Demo 03)
-    document.querySelectorAll('.demo-file-card').forEach(card => {
-      const demoKey = card.dataset.demoKey || 'demo1';
-      const demoObj = (window.DEMO_WORKBOOKS && window.DEMO_WORKBOOKS[demoKey]) || window.DEMO_WORKBOOK_DATA;
+    // Sample Excel Portfolios Dropdown Selector
+    const demoCatalog = {
+      demo1: {
+        badgeText: 'Balanced',
+        badgeClass: 'badge-balanced',
+        meta: '33 sample loans • ₹80.5K portfolio',
+        highlights: '<strong>Portfolio Highlights:</strong> Balanced prime-to-mid yield distribution (24%–42%), multi-tenure (4M–18M), 14 closed, 12 active on-time, 5 overdue & 2 NPA accounts.',
+        filename: 'MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx',
+        path: 'assets/demo/MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx'
+      },
+      demo2: {
+        badgeText: 'High Yield',
+        badgeClass: 'badge-high-yield',
+        meta: '26 sample loans • ₹67.0K portfolio',
+        highlights: '<strong>Portfolio Highlights:</strong> Short-tenure (4M–6M) high-turnover portfolio with aggressive annualized returns (38%–46%), 0% NPA, 100% on-time & rapid cashflow velocity.',
+        filename: 'MANUAL_LENDING_REPORT_DEMO2_HIGH_YIELD.xlsx',
+        path: 'assets/demo/MANUAL_LENDING_REPORT_DEMO2_HIGH_YIELD.xlsx'
+      },
+      demo3: {
+        badgeText: 'Stress-Test',
+        badgeClass: 'badge-stress',
+        meta: '30 sample loans • ₹97.0K portfolio',
+        highlights: '<strong>Portfolio Highlights:</strong> Mature portfolio stress-testing: 8 overdue accounts across 15–88 DPD aging buckets, 4 classified NPAs, workout metrics & default recovery.',
+        filename: 'MANUAL_LENDING_REPORT_DEMO3_STRESSED_RECOVERY.xlsx',
+        path: 'assets/demo/MANUAL_LENDING_REPORT_DEMO3_STRESSED_RECOVERY.xlsx'
+      }
+    };
 
-      // 1. Click on card
-      card.addEventListener('click', e => {
-        if (e.target.closest('.btn-download-demo') || e.target.closest('#downloadDemoBtn')) return;
-        e.preventDefault();
-        loadDemoFile(demoKey);
-      });
+    const demoSelect = $('#demoSelect');
+    const demoDetailBadge = $('#demoDetailBadge');
+    const demoDetailMeta = $('#demoDetailMeta');
+    const demoDetailText = $('#demoDetailText');
+    const loadDemoBtn = $('#loadDemoBtn');
+    const downloadDemoBtn = $('#downloadDemoBtn');
 
-      // 2. Click on Load Demo button inside card
-      card.querySelector('.btn-load-demo')?.addEventListener('click', e => {
-        e.stopPropagation();
-        e.preventDefault();
-        loadDemoFile(demoKey);
-      });
+    function updateDemoDetails(demoKey) {
+      const info = demoCatalog[demoKey] || demoCatalog.demo1;
+      if (demoDetailBadge) {
+        demoDetailBadge.textContent = info.badgeText;
+        demoDetailBadge.className = 'demo-pill-badge ' + info.badgeClass;
+      }
+      if (demoDetailMeta) {
+        demoDetailMeta.textContent = info.meta;
+      }
+      if (demoDetailText) {
+        demoDetailText.innerHTML = info.highlights;
+      }
+      if (downloadDemoBtn) {
+        downloadDemoBtn.href = info.path;
+        downloadDemoBtn.download = info.filename;
+      }
+    }
 
-      // 3. Drag & Drop support into upload dropzones
-      card.addEventListener('dragstart', e => {
-        e.dataTransfer.setData('application/x-lcd-demo', demoKey);
-        e.dataTransfer.setData('text/plain', demoObj?.filename || 'MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx');
-        e.dataTransfer.effectAllowed = 'copy';
-        card.classList.add('demo-dragging');
-      });
-
-      card.addEventListener('dragend', () => {
-        card.classList.remove('demo-dragging');
-      });
-
-      // 4. Download button with offline base64 fallback for file:/// protocol
-      card.querySelector('.btn-download-demo')?.addEventListener('click', e => {
-        if (window.location.protocol === 'file:' && demoObj?.base64) {
-          e.preventDefault();
-          const link = document.createElement('a');
-          link.href = 'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,' + demoObj.base64;
-          link.download = demoObj.filename || `MANUAL_LENDING_REPORT_${demoKey.toUpperCase()}.xlsx`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        }
-      });
+    demoSelect?.addEventListener('change', () => {
+      updateDemoDetails(demoSelect.value);
     });
 
-    // Backward compatibility for legacy single-demo elements
-    $('#loadDemoBtn')?.addEventListener('click', e => {
+    loadDemoBtn?.addEventListener('click', e => {
       e.stopPropagation();
       e.preventDefault();
-      loadDemoFile('demo1');
+      const selectedKey = demoSelect ? demoSelect.value : 'demo1';
+      loadDemoFile(selectedKey);
     });
-    $('#downloadDemoBtn')?.addEventListener('click', e => {
-      if (window.location.protocol === 'file:' && window.DEMO_WORKBOOK_DATA?.base64) {
+
+    downloadDemoBtn?.addEventListener('click', e => {
+      const selectedKey = demoSelect ? demoSelect.value : 'demo1';
+      const demoObj = (window.DEMO_WORKBOOKS && window.DEMO_WORKBOOKS[selectedKey]) || window.DEMO_WORKBOOK_DATA;
+      if (window.location.protocol === 'file:' && demoObj?.base64) {
         e.preventDefault();
         const link = document.createElement('a');
-        link.href = 'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,' + window.DEMO_WORKBOOK_DATA.base64;
-        link.download = window.DEMO_WORKBOOK_DATA.filename || 'MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx';
+        link.href = 'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,' + demoObj.base64;
+        link.download = demoObj.filename || (demoCatalog[selectedKey] ? demoCatalog[selectedKey].filename : 'MANUAL_LENDING_REPORT.xlsx');
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);

@@ -43,8 +43,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .demo-cards-grid {
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  .demo-dropdown-card {
+    max-width: 100%;
   }
 }
 
@@ -279,24 +279,25 @@
     font-size: 20px;
   }
 
-  .demo-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .demo-dropdown-card {
+    padding: 14px 16px;
+    gap: 10px;
   }
 
-  .demo-file-card {
+  .demo-dropdown-top {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
-    padding: 12px 14px;
   }
 
-  .demo-file-actions {
+  .demo-select-wrap {
+    min-width: 100%;
     width: 100%;
   }
 
-  .demo-file-actions .btn {
-    flex: 1;
+  .demo-dropdown-actions {
+    flex-direction: row;
+    gap: 8px;
   }
 
   .upload-disclaimer-notice {
@@ -540,42 +541,37 @@
     font-size: 13px;
   }
 
-  .demo-cards-grid {
-    grid-template-columns: 1fr;
+  .demo-dropdown-card {
+    padding: 12px 14px;
     gap: 10px;
   }
 
-  .demo-file-card {
-    padding: 10px 12px;
-  }
-
-  .demo-file-title {
+  .demo-dropdown-main-title {
     font-size: 12.5px;
   }
 
-  .demo-highlight-box {
+  .demo-dropdown-sub-title {
     font-size: 10.5px;
-    line-height: 1.4;
-    padding: 6px 8px;
   }
 
-  .demo-file-actions {
-    display: flex;
-    gap: 6px;
+  .demo-select-control {
+    font-size: 11.5px;
+    padding: 8px 30px 8px 10px;
+  }
+
+  .demo-details-text {
+    font-size: 10.5px;
+  }
+
+  .demo-dropdown-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .demo-dropdown-actions .btn {
     width: 100%;
-  }
-
-  .btn-load-demo {
-    flex: 2;
-    height: 34px;
-    font-size: 11.5px;
-    justify-content: center;
-  }
-
-  .btn-download-demo {
-    flex: 1;
-    height: 34px;
-    font-size: 11.5px;
+    height: 36px;
+    font-size: 12px;
     justify-content: center;
   }
 
@@ -789,13 +785,6 @@
     gap: 6px;
   }
 
-  .demo-file-actions {
-    flex-direction: column;
-  }
-
-  .demo-file-actions .btn {
-    width: 100%;
-  }
 
   .meter-row {
     grid-template-columns: 70px 1fr 55px;

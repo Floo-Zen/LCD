@@ -39,8 +39,9 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.8 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.9 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
+  │  • Interactive Sample Excels Dropdown Selector   • Demo Drag-and-Drop Removed    │
   │  • Consolidated Topbar Hamburger Menu            • Uncluttered Upload Hero Drop  │
   │  • Multi-Device Responsive Text & Card Fitting   • Disclaimer Capabilities Grid  │
   │  • Native Email Tooltip Removed from Form        • 100% Air-Gapped Privacy       │
@@ -381,7 +382,16 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.8 (Current Release — Executive Hamburger Menu, Relocated Dropzone Specs & Responsive Overhaul)
+### v2.7.9 (Current Release — Interactive Sample Excels Dropdown & Clean Real-File Dropzones)
+- **Interactive Sample Excels Dropdown Selector**:
+  - Replaced the multi-card grid with a compact, modern interactive dropdown selector (`#demoSelect`) wrapped in `.demo-dropdown-card`.
+  - Displays dynamic badges, portfolio metadata (loan count, total value), and live risk commentary for all 3 curated scenarios (*Demo 01: Balanced Core*, *Demo 02: High-Yield Growth*, *Demo 03: Delinquency Risk*).
+  - Clear, prominent action buttons: **Load Selected Demo** (`#loadDemoBtn`) and **Download .xlsx** (`#downloadDemoBtn`) with built-in offline base64 fallback for local `file:///` protocols.
+- **Removed Sample Excel Drag-and-Drop Feature**:
+  - Eliminated `draggable="true"` and drag listeners from demo cards to prevent accidental demo loads when dragging items across the browser window.
+  - Dropzones (`#mainDropzone` and `#headerUploadZone`) now strictly accept real user files from their operating system, ensuring zero confusion between sample demo data and genuine user workbooks.
+
+### v2.7.8 (Executive Hamburger Menu, Relocated Dropzone Specs & Responsive Overhaul)
 - **Executive Topbar Hamburger Menu & Controls Popover**:
   - Replaced individual header buttons (*Upload Excel*, *Export PDF/CSV*, *Appearance Toggle*, *Table Columns*, *Reset Dashboard*) with a single, sleek right-aligned **Hamburger Menu** (`#hamburgerMenuBtn`).
   - Toggles a frosted glass dropdown panel (`#hamburgerDropdown`) with organized categories: *Report & Data*, *Export & Reports*, *Preferences*, and *Governance & Support*.

@@ -56,7 +56,7 @@
           <div class="hamburger-dropdown hidden" id="hamburgerDropdown" role="menu" aria-labelledby="hamburgerMenuBtn">
             <div class="hamburger-dropdown-header">
               <span class="dropdown-header-title">Workstation Controls</span>
-              <span class="dropdown-header-badge">v2.7.8</span>
+              <span class="dropdown-header-badge">v2.7.9</span>
             </div>
 
             <!-- Group 1: Workbook & Data Management (Visible when report loaded) -->
@@ -223,100 +223,54 @@
               </div>
             </div>
 
-            <!-- Multi-Demo File Section: Demo 01, Demo 02, Demo 03 -->
+            <!-- Multi-Demo Sample Portfolios Dropdown Section -->
             <div class="demo-card-container">
               <div class="demo-card-divider">
                 <span>or explore with interactive sample portfolios</span>
               </div>
-              <div class="demo-cards-grid">
-                <!-- DEMO 01: Core Balanced Portfolio -->
-                <div class="demo-file-card" id="demoFileCard" data-demo-key="demo1" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
-                  <div class="demo-card-header">
-                    <div class="demo-file-icon">
+              
+              <div class="demo-dropdown-card">
+                <div class="demo-dropdown-top">
+                  <div class="demo-dropdown-label-group">
+                    <div class="demo-dropdown-icon">
                       <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
-                      <span class="demo-badge">01</span>
                     </div>
-                    <div class="demo-card-heading">
-                      <div class="demo-file-title-row">
-                        <span class="demo-file-title">Demo 01: Balanced Core</span>
-                        <span class="demo-pill-badge badge-balanced">Balanced</span>
-                      </div>
-                      <span class="demo-file-sub">33 sample loans • ₹80.5K portfolio</span>
+                    <div class="demo-dropdown-titles">
+                      <strong class="demo-dropdown-main-title">Sample Excel Portfolios</strong>
+                      <span class="demo-dropdown-sub-title">Select a curated workbook scenario to analyze</span>
                     </div>
                   </div>
-                  <div class="demo-highlight-box">
+
+                  <div class="demo-select-wrap">
+                    <select id="demoSelect" class="demo-select-control" aria-label="Select Sample Excel Portfolio">
+                      <option value="demo1" selected>Demo 01: Balanced Core (33 loans • ₹80.5K)</option>
+                      <option value="demo2">Demo 02: High-Yield Growth (26 loans • ₹67.0K)</option>
+                      <option value="demo3">Demo 03: Delinquency Risk (30 loans • ₹97.0K)</option>
+                    </select>
+                    <img src="assets/icons/chevron-down.svg" class="demo-chevron-icon" alt="">
+                  </div>
+                </div>
+
+                <!-- Live Dynamic Highlights Box for Selected Demo -->
+                <div class="demo-selected-box">
+                  <div class="demo-details-badge-row">
+                    <span class="demo-pill-badge badge-balanced" id="demoDetailBadge">Balanced</span>
+                    <span class="demo-details-meta" id="demoDetailMeta">33 sample loans • ₹80.5K portfolio</span>
+                  </div>
+                  <div class="demo-details-text" id="demoDetailText">
                     <strong>Portfolio Highlights:</strong> Balanced prime-to-mid yield distribution (24%–42%), multi-tenure (4M–18M), 14 closed, 12 active on-time, 5 overdue &amp; 2 NPA accounts.
                   </div>
-                  <div class="demo-file-actions">
-                    <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn" type="button" title="Load Demo 01 Report">
-                      <img src="assets/icons/trend.svg" alt="">
-                      <span>Load Demo 01</span>
-                    </button>
-                    <a class="btn btn-outline-sm btn-download-demo" id="downloadDemoBtn" href="assets/demo/MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx" download="MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx" title="Download sample .xlsx file">
-                      <img src="assets/icons/download.svg" alt="">
-                      <span>Download</span>
-                    </a>
-                  </div>
                 </div>
 
-                <!-- DEMO 02: High-Yield Growth (Aggressive) -->
-                <div class="demo-file-card" id="demoCard2" data-demo-key="demo2" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
-                  <div class="demo-card-header">
-                    <div class="demo-file-icon">
-                      <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
-                      <span class="demo-badge">02</span>
-                    </div>
-                    <div class="demo-card-heading">
-                      <div class="demo-file-title-row">
-                        <span class="demo-file-title">Demo 02: High-Yield Growth</span>
-                        <span class="demo-pill-badge badge-high-yield">High Yield</span>
-                      </div>
-                      <span class="demo-file-sub">26 sample loans • ₹67.0K portfolio</span>
-                    </div>
-                  </div>
-                  <div class="demo-highlight-box">
-                    <strong>Portfolio Highlights:</strong> Short-tenure (4M–6M) high-turnover portfolio with aggressive annualized returns (38%–46%), 0% NPA, 100% on-time &amp; rapid cashflow velocity.
-                  </div>
-                  <div class="demo-file-actions">
-                    <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn2" type="button" title="Load Demo 02 Report">
-                      <img src="assets/icons/trend.svg" alt="">
-                      <span>Load Demo 02</span>
-                    </button>
-                    <a class="btn btn-outline-sm btn-download-demo" href="assets/demo/MANUAL_LENDING_REPORT_DEMO2_HIGH_YIELD.xlsx" download="MANUAL_LENDING_REPORT_DEMO2_HIGH_YIELD.xlsx" title="Download sample .xlsx file">
-                      <img src="assets/icons/download.svg" alt="">
-                      <span>Download</span>
-                    </a>
-                  </div>
-                </div>
-
-                <!-- DEMO 03: Seasoned Delinquency Workout (Stress-Test) -->
-                <div class="demo-file-card" id="demoCard3" data-demo-key="demo3" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
-                  <div class="demo-card-header">
-                    <div class="demo-file-icon">
-                      <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
-                      <span class="demo-badge">03</span>
-                    </div>
-                    <div class="demo-card-heading">
-                      <div class="demo-file-title-row">
-                        <span class="demo-file-title">Demo 03: Delinquency Risk</span>
-                        <span class="demo-pill-badge badge-stress">Stress-Test</span>
-                      </div>
-                      <span class="demo-file-sub">30 sample loans • ₹97.0K portfolio</span>
-                    </div>
-                  </div>
-                  <div class="demo-highlight-box">
-                    <strong>Portfolio Highlights:</strong> Mature portfolio stress-testing: 8 overdue accounts across 15–88 DPD aging buckets, 4 classified NPAs, workout metrics &amp; default recovery.
-                  </div>
-                  <div class="demo-file-actions">
-                    <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn3" type="button" title="Load Demo 03 Report">
-                      <img src="assets/icons/trend.svg" alt="">
-                      <span>Load Demo 03</span>
-                    </button>
-                    <a class="btn btn-outline-sm btn-download-demo" href="assets/demo/MANUAL_LENDING_REPORT_DEMO3_STRESSED_RECOVERY.xlsx" download="MANUAL_LENDING_REPORT_DEMO3_STRESSED_RECOVERY.xlsx" title="Download sample .xlsx file">
-                      <img src="assets/icons/download.svg" alt="">
-                      <span>Download</span>
-                    </a>
-                  </div>
+                <div class="demo-dropdown-actions">
+                  <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn" type="button" title="Load Selected Demo Report">
+                    <img src="assets/icons/trend.svg" alt="">
+                    <span>Load Selected Demo</span>
+                  </button>
+                  <a class="btn btn-outline-sm btn-download-demo" id="downloadDemoBtn" href="assets/demo/MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx" download="MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx" title="Download sample .xlsx file">
+                    <img src="assets/icons/download.svg" alt="">
+                    <span>Download .xlsx</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -882,7 +836,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.7.8</span>
+              <span class="footer-version-tag">v2.7.9</span>
             </div>
           </div>
         </footer>
