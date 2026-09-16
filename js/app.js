@@ -112,9 +112,10 @@
   };
 
   // Financial Number & Currency Formatters
-  const fmtMoney = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(Number(n) || 0);
-  const fmtNum = n => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(Number(n) || 0);
-  const pct = (n, d = 2) => `${(Number(n) || 0).toFixed(d)}%`;
+  const cleanZero = val => (Math.abs(val) < 0.005 ? 0 : val);
+  const fmtMoney = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(cleanZero(Number(n) || 0));
+  const fmtNum = n => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(cleanZero(Number(n) || 0));
+  const pct = (n, d = 2) => `${cleanZero(Number(n) || 0).toFixed(d)}%`;
   const norm = s => String(s ?? '').toLowerCase().replace(/₹/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const num = v => {
     if (v == null || v === '') return 0;
@@ -220,6 +221,24 @@
     m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
     return Date.parse(s) || 0;
+  }
+
+  function addMonthsToDate(dateVal, months) {
+    if (!dateVal) return null;
+    let d = null;
+    if (dateVal instanceof Date && !isNaN(dateVal)) {
+      d = new Date(dateVal.getTime());
+    } else if (typeof dateVal === 'number' && dateVal > 20000 && window.XLSX) {
+      const p = XLSX.SSF.parse_date_code(dateVal);
+      if (p) d = new Date(p.y, p.m - 1, p.d);
+    }
+    if (!d) {
+      const ms = parseDateMs(dateVal);
+      if (ms) d = new Date(ms);
+    }
+    if (!d || isNaN(d.getTime())) return null;
+    d.setMonth(d.getMonth() + Number(months || 0));
+    return d;
   }
 
   function setError(msg) {
@@ -578,8 +597,8 @@
       { theme: 'card-bank', icon: 'wallet', label: 'Bank Credited', tip: 'Principal Received + Interest Received', val: '₹0.00', sub: 'Principal + Interest' },
       { theme: 'card-principal', icon: 'coins', label: 'Principal Received', tip: 'Principal amount returned', val: '₹0.00', sub: 'Credited to your account' },
       { theme: 'card-interest', icon: 'trend', label: 'Interest Received', tip: 'Interest earnings received', val: '₹0.00', sub: 'Credited to your account' },
-      { theme: 'card-overdue', icon: 'clock', label: 'Overdue Count', tip: 'Loans past due', val: '0', sub: 'Loans past due >' },
-      { theme: 'card-npa', icon: 'alert', label: 'NPA Count', tip: 'Non-performing assets', val: '0', sub: 'Non-performing assets' }
+      { theme: 'card-overdue', icon: 'clock', label: 'Overdue Count', tip: 'Loans past due', val: '0', sub: 'Action required' },
+      { theme: 'card-npa', icon: 'alert', label: 'NPA Count', tip: 'Non-performing assets', val: '0', sub: 'Zero defaults' }
     ].map(c => `
       <article class="priority-card ${c.theme}">
         <div class="priority-card-top">
@@ -598,10 +617,10 @@
     $('#kpiGrid').innerHTML = [
       ['coins', 'Total Invested', '₹0.00', 'Across 0 loans', 'Total principal capital disbursed across all loans.'],
       ['clock', 'Principal Outstanding', '₹0.00', '0.00% of total', 'Remaining unrecovered principal capital.'],
-      ['briefcase', 'Platform Fee (Info)', '₹0.00', 'Already deducted', 'Platform fees already accounted for.'],
+      ['briefcase', 'Platform Fee', '₹0.00', 'Already deducted', 'Platform fees already accounted for.'],
       ['check-circle', 'Loan Repaid/Repaying', '0 / 0', '0.00%', 'Count of loans with principal recovered or currently repaying.'],
-      ['sync', 'Active Loans', '0', 'Total loans', 'Currently active loans.'],
-      ['flag', 'Closed Loans', '0', 'Fully repaid', 'Loans marked as closed.']
+      ['sync', 'Active Loans', '0', '0.00% of portfolio', 'Currently active loans.'],
+      ['flag', 'Closed Loans', '0', '0.00% of portfolio', 'Loans marked as closed.']
     ].map(([icon, label, val, sub, tip]) => `
       <article class="secondary-card" data-tooltip="${esc(tip)}">
         <div class="secondary-card-icon"><img src="assets/icons/${icon}.svg" alt=""></div>
@@ -713,7 +732,7 @@
         label: 'Overdue Count',
         tooltip: 'Number of active loans currently with DPD (days past due) greater than 0.',
         value: String(d.overdue),
-        sub: 'Loans past due &gt;'
+        sub: d.overdue > 0 ? 'Action required' : 'All accounts on time'
       },
       {
         theme: 'card-npa',
@@ -721,7 +740,7 @@
         label: 'NPA Count',
         tooltip: 'Non-performing asset loan accounts in default or tagged as NPA.',
         value: String(d.npaLoans),
-        sub: 'Non-performing assets'
+        sub: d.npaLoans > 0 ? 'Severe default risk' : 'Zero defaults'
       }
     ];
 
@@ -747,10 +766,10 @@
     const cards = [
       { icon: 'coins', label: 'Total Invested', value: fmtMoney(r.summary.disbursed), sub: `Across ${d.total} loans`, tip: 'Total principal capital funded and disbursed across all portfolio loans.' },
       { icon: 'clock', label: 'Principal Outstanding', value: fmtMoney(r.summary.outstanding), sub: `${pct(d.remaining)} of total`, tip: 'Remaining unrecovered principal capital still active in the market.' },
-      { icon: 'briefcase', label: 'Platform Fee (Info)', value: fmtMoney(r.summary.platformFee), sub: 'Already deducted', tip: 'LenDenClub platform and facilitation fees already accounted for in earnings.' },
+      { icon: 'briefcase', label: 'Platform Fee', value: fmtMoney(r.summary.platformFee), sub: 'Already deducted', tip: 'LenDenClub platform and facilitation fees already accounted for in earnings.' },
       { icon: 'check-circle', iconCls: 'green-bg', valCls: 'highlight-green', label: 'Loan Repaid/Repaying', value: `${d.paid} / ${d.total}`, sub: pct((d.paid / d.total) * 100), tip: 'Count and percentage of loans with principal recovered or currently repaying.' },
-      { icon: 'sync', iconCls: 'blue-bg', label: 'Active Loans', value: String(d.active), sub: 'Total loans', tip: 'Currently ongoing loans not yet fully repaid or marked closed.' },
-      { icon: 'flag', label: 'Closed Loans', value: String(d.closed), sub: 'Fully repaid', tip: 'Loans marked as closed by LenDenClub with full principal recovered.' }
+      { icon: 'sync', iconCls: 'blue-bg', label: 'Active Loans', value: String(d.active), sub: `${pct((d.active / (d.total || 1)) * 100)} of portfolio`, tip: 'Currently ongoing loans not yet fully repaid or marked closed.' },
+      { icon: 'flag', label: 'Closed Loans', value: String(d.closed), sub: `${pct((d.closed / (d.total || 1)) * 100)} of portfolio`, tip: 'Loans marked as closed by LenDenClub with full principal recovered.' }
     ];
 
     $('#kpiGrid').innerHTML = cards.map(c => `
@@ -875,42 +894,55 @@
 
   // Chart 3: Loan Status Donut
   function renderLoanStatusOverview() {
-    const d = state.report.derived;
-    const total = d.total || 1;
-    const repaidPct = (d.paid / total) * 100;
-    const overduePct = (d.overdue / total) * 100;
-    const npaPct = (d.npaLoans / total) * 100;
+    const total = state.loans.length || 1;
+    const closedCount = state.loans.filter(x => x.status === 'CLOSED' || (x.disbursed > 0 && x.principalReceived >= x.disbursed)).length;
+    const npaCount = state.loans.filter(x => x.dpd >= 90 || x.npa > 0 || (x.status && x.status.includes('NPA'))).length;
+    const overdueCount = state.loans.filter(x => x.dpd > 0 && !(x.dpd >= 90 || x.npa > 0 || (x.status && x.status.includes('NPA')))).length;
+    const onTimeCount = Math.max(0, total - closedCount - overdueCount - npaCount);
 
-    const stop1 = repaidPct;
-    const stop2 = repaidPct + overduePct;
+    const closedPct = (closedCount / total) * 100;
+    const onTimePct = (onTimeCount / total) * 100;
+    const overduePct = (overdueCount / total) * 100;
+    const npaPct = (npaCount / total) * 100;
+
+    const s1 = closedPct;
+    const s2 = s1 + onTimePct;
+    const s3 = s2 + overduePct;
 
     $('#loanStatusOverviewContainer').innerHTML = `
-      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge, #10b981) 0% ${stop1}%, var(--overdue-orange-badge, #f59e0b) ${stop1}% ${stop2}%, var(--npa-red-badge, #ef4444) ${stop2}% 100%);">
+      <div class="donut-visual" style="background: conic-gradient(var(--bank-green-badge, #10b981) 0% ${s1}%, var(--principal-blue-badge, #3b82f6) ${s1}% ${s2}%, var(--overdue-orange-badge, #f59e0b) ${s2}% ${s3}%, var(--npa-red-badge, #ef4444) ${s3}% 100%);">
         <div class="donut-center-hole">
-          <span class="donut-stat-main">${d.total}</span>
+          <span class="donut-stat-main">${total}</span>
           <span class="donut-stat-sub">Total Loans</span>
         </div>
       </div>
       <div class="donut-legend-list">
         <div class="donut-legend-item">
-          <span class="legend-bullet" style="background-color: var(--bank-green-badge);"></span>
+          <span class="legend-bullet" style="background-color: var(--bank-green-badge, #10b981);"></span>
           <div class="legend-info">
-            <span class="legend-label">Repaid</span>
-            <span class="legend-value">${d.paid} (${pct(repaidPct)})</span>
+            <span class="legend-label">Closed / Repaid</span>
+            <span class="legend-value">${closedCount} (${pct(closedPct)})</span>
           </div>
         </div>
         <div class="donut-legend-item">
-          <span class="legend-bullet" style="background-color: var(--overdue-orange-badge);"></span>
+          <span class="legend-bullet" style="background-color: var(--principal-blue-badge, #3b82f6);"></span>
           <div class="legend-info">
-            <span class="legend-label">Overdue</span>
-            <span class="legend-value">${d.overdue} (${pct(overduePct)})</span>
+            <span class="legend-label">Active On-Time</span>
+            <span class="legend-value">${onTimeCount} (${pct(onTimePct)})</span>
           </div>
         </div>
         <div class="donut-legend-item">
-          <span class="legend-bullet" style="background-color: var(--npa-red-badge);"></span>
+          <span class="legend-bullet" style="background-color: var(--overdue-orange-badge, #f59e0b);"></span>
           <div class="legend-info">
-            <span class="legend-label">NPA</span>
-            <span class="legend-value">${d.npaLoans} (${pct(npaPct)})</span>
+            <span class="legend-label">Overdue (1–89 DPD)</span>
+            <span class="legend-value">${overdueCount} (${pct(overduePct)})</span>
+          </div>
+        </div>
+        <div class="donut-legend-item">
+          <span class="legend-bullet" style="background-color: var(--npa-red-badge, #ef4444);"></span>
+          <div class="legend-info">
+            <span class="legend-label">NPA / Default</span>
+            <span class="legend-value">${npaCount} (${pct(npaPct)})</span>
           </div>
         </div>
       </div>
@@ -1384,7 +1416,7 @@
     ].map(b => ({ label: b.label, value: rates.filter(v => b.test(v)).length }));
 
     const sb = [
-      { label: '< 750', test: v => v < 750 },
+      { label: '< 750', test: v => v > 0 && v < 750 },
       { label: '750 – 774', test: v => v >= 750 && v < 775 },
       { label: '775 – 799', test: v => v >= 775 && v < 800 },
       { label: '800+', test: v => v >= 800 }
@@ -1637,7 +1669,30 @@
     const totalRec = princRec + intRec;
     const outstanding = Math.max(0, disbursed - princRec);
     const dpd = Number(loan.dpd) || 0;
-    const pnl = loan.pnl != null ? Number(loan.pnl) : (totalRec - disbursed);
+    const isOverdue = dpd > 0;
+    const isFullyPaid = loan.status === 'CLOSED' || (disbursed > 0 && princRec >= disbursed);
+    const isRepaying = !isFullyPaid && (princRec > 0 || totalRec > 0);
+    const isNpa = dpd >= 90 || Number(loan.npa) > 0 || (loan.status && loan.status.includes('NPA'));
+
+    let pnl = 0;
+    let pnlLabel = 'Realized Net P&L';
+    if (loan.pnl != null && loan.pnl !== 0) {
+      pnl = Number(loan.pnl);
+    } else if (isFullyPaid) {
+      pnl = intRec;
+    } else if (isNpa) {
+      pnl = intRec - outstanding;
+      pnlLabel = 'Default Loss (P&L)';
+    } else {
+      pnl = intRec;
+      pnlLabel = 'Interest Earned to Date';
+    }
+
+    const estEndDate = loan.closureDate
+      ? dateText(loan.closureDate)
+      : (addMonthsToDate(loan.repaymentStart || loan.disbursementDate, tenure)
+          ? dateText(addMonthsToDate(loan.repaymentStart || loan.disbursementDate, tenure))
+          : dateText(loan.disbursementDate));
 
     // Monthly calculations for informational timeline display
     const r_m = (rate / 100) / 12;
@@ -1652,9 +1707,6 @@
     const recoveryPct = disbursed > 0 ? Math.min(100, (princRec / disbursed) * 100) : 0;
     const estMonthsCompleted = Math.min(tenure, Math.round((princRec / (disbursed || 1)) * tenure)) || (princRec > 0 ? 1 : 0);
 
-    const isOverdue = dpd > 0;
-    const isFullyPaid = loan.status === 'CLOSED' || (disbursed > 0 && princRec >= disbursed);
-    const isRepaying = !isFullyPaid && (princRec > 0 || totalRec > 0);
     const statusBadgeClass = isOverdue ? 'badge-overdue' : (isFullyPaid ? 'badge-fully-paid' : (isRepaying ? 'badge-repaid' : 'badge-active'));
     const statusLabel = isOverdue ? 'Overdue' : (isFullyPaid ? 'Fully Paid' : (isRepaying ? 'Repaying' : 'Active'));
 
@@ -1723,7 +1775,7 @@
           <div class="timeline-meta-row">
             <span>Start: ${esc(dateText(loan.disbursementDate))}</span>
             <span>Elapsed: ~${estMonthsCompleted} / ${tenure} Mos</span>
-            <span>Est. End: ${esc(dateText(loan.closureDate || loan.disbursementDate))}</span>
+            <span>Est. End: ${esc(estEndDate)}</span>
           </div>
 
           <div class="dossier-items-list">
@@ -1740,8 +1792,8 @@
               <span class="dossier-item-val" style="color: var(--bank-green-badge);">${fmtMoney(emi)}</span>
             </div>
             <div class="dossier-item" data-tooltip="Net cumulative profit & loss generated from this loan">
-              <span class="dossier-item-label">Realized Net P&amp;L</span>
-              <span class="dossier-item-val" style="color: ${pnl >= 0 ? 'var(--bank-green-badge)' : 'var(--npa-red-badge)'};">${fmtMoney(pnl)}</span>
+              <span class="dossier-item-label">${esc(pnlLabel)}</span>
+              <span class="dossier-item-val" style="color: ${pnl > 0 ? 'var(--bank-green-badge)' : (pnl < 0 ? 'var(--npa-red-badge)' : 'inherit')};">${pnl > 0 ? '+' : ''}${fmtMoney(pnl)}</span>
             </div>
           </div>
         </div>

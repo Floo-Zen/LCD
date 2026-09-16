@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.1-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.1">
+    <img src="https://img.shields.io/badge/Version-2.7.2-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.2">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,12 +39,12 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.1 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.2 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
+  │  • 4-Bucket Mutually Exclusive Status Donut   • Zero-Panic Performing Loan P&L   │
+  │  • Realist Projected Loan Maturity Timelines  • Clean Negative Zero Prevention   │
+  │  • Validated Score Distribution Range (<750)  • CSP Hardened Form & Mailto       │
   │  • Interactive Overdue Row Drill-Down         • Footer Direct Feedback Form      │
-  │  • Min 4-Month Multi-Demo Tenure Enforcement  • 100% Zero-Difference Math Reconc │
-  │  • Demo 03 Badge & Title Alignment           • Air-Gapped Privacy Full Width     │
-  │  • Synchronized Table Column & Data Alignment • Touchscreen Tooltip Suppression  │
   │  • Binary Magic Byte Signature Validation     • CSV Formula Injection Escaped    │
   │  • 100% Client-Side Air-Gapped Privacy        • Universal Static & Cloud Host    │
   └──────────────────────────────────────────────────────────────────────────────────┘
@@ -382,7 +382,32 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.1 (Current Release — Interactive Overdue Deep-Dive, Footer Direct Feedback, Multi-Demo Tenure Audit & Badge Alignment)
+### v2.7.2 (Current Release — Comprehensive Financial, Psychological & Security Audit Hardening)
+- **Financial & Psychological Audit: Donut Status Partition Refactoring**:
+  - Re-engineered `renderLoanStatusOverview()` to partition all portfolio loans into 4 mutually exclusive, collectively exhaustive buckets:
+    1. `Closed / Repaid` (Green `var(--bank-green-badge)`)
+    2. `Active On-Time` (Blue `var(--principal-blue-badge)`)
+    3. `Overdue (1–89 DPD)` (Orange `var(--overdue-orange-badge)`)
+    4. `NPA / Default (90+ DPD)` (Red `var(--npa-red-badge)`)
+  - **Zero-Panic False Red Fix**: Previously, newly funded active loans with 0 repayments fell into the remaining slice colored in red, causing 0% NPA portfolios (like Demo 02) to display a 3.85% red wedge! The new partition ensures 0-NPA portfolios display strictly 0.00% red.
+- **Financial & Psychological Audit: Loan Inspector P&L Rationalization**:
+  - Corrected individual loan Net P&L: Previously, active on-time loans without an explicit P&L column fell back to `totalRec - disbursed`, showing e.g. `-₹750.00` in bright red as a "realized loss".
+  - Unrecovered principal on performing loans is active capital, not a loss. Active loans now display `Interest Earned to Date` (`+${fmtMoney(intRec)}` in green), fully paid loans display cumulative gain, and only defaulting (NPA) accounts display net default loss in red.
+- **Loan Inspector Realistic Projected End Dates**:
+  - Implemented `addMonthsToDate(date, tenure)` helper. When a loan is active and has no closure date, the inspector now computes the contractual maturity date (`repaymentStart || disbursementDate + tenure months`) instead of falling back to the disbursement date (which previously displayed the exact same day for start and end dates).
+- **Floating-Point Negative Zero Elimination**:
+  - Added `cleanZero` guard to `fmtMoney` and `pct` helpers (`Math.abs(val) < 0.005 ? 0 : val`), eliminating `-₹0.00` and `-0.00%` artifacts caused by floating-point arithmetic.
+- **Credit Score Distribution Metric Validation**:
+  - Guarded `< 750` bucket with `v > 0 && v < 750` so unrated/missing credit scores (0 or empty) are not mistakenly classified into the sub-750 risk tier.
+- **KPI Card Subtitles & UX Copy Polish**:
+  - Fixed trailing broken character in Overdue Count card (`sub: 'Loans past due >'` → `sub: d.overdue > 0 ? 'Action required' : 'All accounts on time'`).
+  - Polished NPA Count subtitle (`sub: d.npaLoans > 0 ? 'Severe default risk' : 'Zero defaults'`).
+  - Removed redundant `(Info)` suffix from `Platform Fee` KPI card.
+  - Replaced ambiguous `Total loans` subtitle on Active Loans with dynamic `${pct} of portfolio`.
+- **Security Audit: Content Security Policy (CSP) Mailto Hardening**:
+  - Updated CSP `form-action 'none';` to `form-action 'self' mailto:;` in `index.html`, eliminating browser console security warnings when interacting with the footer feedback email form.
+
+### v2.7.1 (Interactive Overdue Deep-Dive, Footer Direct Feedback, Multi-Demo Tenure Audit & Badge Alignment)
 - **Interactive At-Risk & Overdue Accounts Row Click Drill-Down**:
   - Connected the "At-Risk & Overdue Accounts" table rows directly to the Loan Deep-Dive Inspector.
   - Clicking any overdue loan row updates `state.selectedLoanId`, synchronizes row selection highlights across both tables (`#fullLoanTable` and `#riskTable`), loads loan details into the inspector dropdown, and triggers smooth scrolling with a temporary golden highlight glow.
