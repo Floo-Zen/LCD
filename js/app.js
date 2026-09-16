@@ -313,13 +313,19 @@
 
     const btn = $('#themeToggleBtn');
     if (btn) {
-      const img = btn.querySelector('img');
+      const img = $('#themeToggleImg') || btn.querySelector('img');
+      const desc = $('#themeToggleDesc');
+      const badge = $('#themeToggleBadge');
       if (theme === 'dark') {
         if (img) img.src = 'assets/icons/sun.svg';
+        if (desc) desc.textContent = 'Switch to Light Theme';
+        if (badge) badge.textContent = 'Dark';
         btn.title = 'Switch to Light Theme';
         btn.setAttribute('aria-label', 'Switch to Light Theme');
       } else {
         if (img) img.src = 'assets/icons/moon.svg';
+        if (desc) desc.textContent = 'Switch to Dark Theme';
+        if (badge) badge.textContent = 'Light';
         btn.title = 'Switch to Dark Theme';
         btn.setAttribute('aria-label', 'Switch to Dark Theme');
       }
@@ -335,22 +341,25 @@
   // VIEW SWITCHING (SINGLE MAIN DASHBOARD ARCHITECTURE)
   // =========================================================================
   function switchView(viewName) {
-    if (viewName === 'upload') {
+    const isUpload = (viewName === 'upload');
+    if (isUpload) {
       state.activeView = 'upload';
       $('#uploadSection')?.classList.remove('hidden');
       $('#dashboardContent')?.classList.add('hidden');
+      $('#menuDataSection')?.classList.add('hidden');
       $('#headerExportWrap')?.classList.add('hidden');
       $('#resetBtn')?.classList.add('hidden');
-      $('#headerExportMenu')?.classList.add('hidden');
       $('#headerUploadZone')?.classList.add('hidden');
       $('#settingsBtn')?.classList.add('hidden');
     } else {
       state.activeView = 'dashboard';
       $('#uploadSection')?.classList.add('hidden');
       $('#dashboardContent')?.classList.remove('hidden');
+      $('#menuDataSection')?.classList.remove('hidden');
       $('#headerExportWrap')?.classList.remove('hidden');
       $('#resetBtn')?.classList.remove('hidden');
       $('#headerUploadZone')?.classList.remove('hidden');
+      $('#settingsBtn')?.classList.remove('hidden');
       if (typeof window.scrollTo === 'function') {
         window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
       }
@@ -2503,72 +2512,105 @@
       }
     });
 
-    // 2. Topbar Header Actions
-    $('#themeToggleBtn')?.addEventListener('click', toggleTheme);
-    $('#viewFileInfoBtn')?.addEventListener('click', showFileInfoModal);
+    // 2. Executive Hamburger Menu & Topbar Actions
+    const hamburgerBtn = $('#hamburgerMenuBtn');
+    const hamburgerDropdown = $('#hamburgerDropdown');
+
+    function openHamburgerMenu() {
+      if (!hamburgerDropdown || !hamburgerBtn) return;
+      hamburgerDropdown.classList.remove('hidden');
+      hamburgerBtn.classList.add('menu-open');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeHamburgerMenu() {
+      if (!hamburgerDropdown || !hamburgerBtn) return;
+      hamburgerDropdown.classList.add('hidden');
+      hamburgerBtn.classList.remove('menu-open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleHamburgerMenu(e) {
+      if (e) e.stopPropagation();
+      if (!hamburgerDropdown) return;
+      if (hamburgerDropdown.classList.contains('hidden')) {
+        openHamburgerMenu();
+      } else {
+        closeHamburgerMenu();
+      }
+    }
+
+    hamburgerBtn?.addEventListener('click', toggleHamburgerMenu);
+
+    document.addEventListener('click', e => {
+      if (hamburgerDropdown && !hamburgerDropdown.classList.contains('hidden')) {
+        if (!hamburgerDropdown.contains(e.target) && !hamburgerBtn?.contains(e.target)) {
+          closeHamburgerMenu();
+        }
+      }
+    });
+
+    $('#themeToggleBtn')?.addEventListener('click', () => {
+      toggleTheme();
+    });
+
+    $('#viewFileInfoBtn')?.addEventListener('click', () => {
+      closeHamburgerMenu();
+      showFileInfoModal();
+    });
     $('#closeFileInfoModal')?.addEventListener('click', closeFileInfoModal);
     $('#modalOkBtn')?.addEventListener('click', closeFileInfoModal);
 
     // Requirement: Logo in top-left should fully refresh/reset the page
     $('#brandLogoBtn')?.addEventListener('click', e => {
       e.preventDefault();
+      closeHamburgerMenu();
       resetApp(true);
     });
 
     // Requirement: Header Reset button
-    $('#resetBtn')?.addEventListener('click', () => resetApp(false));
+    $('#resetBtn')?.addEventListener('click', () => {
+      closeHamburgerMenu();
+      resetApp(false);
+    });
 
-    // Settings Button (Icon button opening columns drawer)
-    $('#settingsBtn')?.addEventListener('click', openDrawer);
+    // Settings Button (Opening columns drawer)
+    $('#settingsBtn')?.addEventListener('click', () => {
+      closeHamburgerMenu();
+      openDrawer();
+    });
     $('#closeDrawerBtn')?.addEventListener('click', closeDrawer);
     $('#drawerOverlay')?.addEventListener('click', closeDrawer);
 
-    // 3. Header Export Dropdown Toggle & Actions
-    const exportWrap = $('#headerExportWrap');
-    const exportBtn = $('#headerExportBtn');
-    const exportMenu = $('#headerExportMenu');
-
-    exportBtn?.addEventListener('click', e => {
-      e.stopPropagation();
-      const isHidden = exportMenu?.classList.contains('hidden');
-      exportMenu?.classList.toggle('hidden', !isHidden);
-      exportBtn.setAttribute('aria-expanded', String(isHidden));
-      if (isHidden && exportMenu) {
-        // Prevent mobile viewport cutoff
-        exportMenu.style.left = 'auto';
-        exportMenu.style.right = '0px';
-        const rect = exportMenu.getBoundingClientRect();
-        if (rect.left < 8) {
-          exportMenu.style.left = '0px';
-          exportMenu.style.right = 'auto';
-        }
-      }
+    // Menu Feedback & Disclaimer Actions
+    $('#menuFeedbackBtn')?.addEventListener('click', () => {
+      closeHamburgerMenu();
+      openFeedbackModal();
     });
 
-    document.addEventListener('click', e => {
-      if (exportWrap && !exportWrap.contains(e.target)) {
-        exportMenu?.classList.add('hidden');
-        exportBtn?.setAttribute('aria-expanded', 'false');
-      }
+    $('#menuDisclaimerBtn')?.addEventListener('click', () => {
+      closeHamburgerMenu();
+      openDisclaimerModal();
     });
 
+    // 3. Export Actions (Printable PDF & CSVs)
     $('#exportAllLoansCsv')?.addEventListener('click', () => {
+      closeHamburgerMenu();
       exportAllLoansCsv();
-      exportMenu?.classList.add('hidden');
     });
 
     $('#exportOverdueCsv')?.addEventListener('click', () => {
+      closeHamburgerMenu();
       exportOverdueCsv();
-      exportMenu?.classList.add('hidden');
     });
 
     $('#exportSummaryCsv')?.addEventListener('click', () => {
+      closeHamburgerMenu();
       exportSummaryCsv();
-      exportMenu?.classList.add('hidden');
     });
 
     $('#exportPdfBtn')?.addEventListener('click', () => {
-      exportMenu?.classList.add('hidden');
+      closeHamburgerMenu();
       triggerPrint();
     });
 
@@ -2787,6 +2829,7 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        closeHamburgerMenu();
         if (disclaimerModal && !disclaimerModal.classList.contains('hidden')) {
           closeDisclaimerModal();
         }

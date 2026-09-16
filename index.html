@@ -43,74 +43,153 @@
         </div>
 
         <div class="topbar-right">
-          <!-- Header Export Dropdown (Hidden until report is loaded) -->
-          <div class="export-dropdown-wrap hidden" id="headerExportWrap">
-            <button class="btn btn-header-export" id="headerExportBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Export Dashboard Datasets">
-              <img src="assets/icons/download.svg" alt="">
-              <span>Export</span>
-              <img src="assets/icons/chevron-down.svg" class="dropdown-chevron" alt="">
-            </button>
-            <div class="export-menu hidden" id="headerExportMenu" role="menu">
-              <!-- Printable Report (PDF) positioned at TOP -->
-              <button class="export-menu-item export-menu-primary" id="exportPdfBtn" type="button" role="menuitem">
-                <img src="assets/icons/print.svg" alt="">
-                <div>
-                  <strong>Printable Report (PDF)</strong>
-                  <span>Complete dashboard printout</span>
+          <!-- Main Hamburger Menu Trigger Button -->
+          <button class="hamburger-menu-btn" id="hamburgerMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open navigation menu">
+            <span class="hamburger-icon-box">
+              <span class="hbar hbar-1"></span>
+              <span class="hbar hbar-2"></span>
+              <span class="hbar hbar-3"></span>
+            </span>
+          </button>
+
+          <!-- Hamburger Dropdown Popover Panel -->
+          <div class="hamburger-dropdown hidden" id="hamburgerDropdown" role="menu" aria-labelledby="hamburgerMenuBtn">
+            <div class="hamburger-dropdown-header">
+              <span class="dropdown-header-title">Workstation Controls</span>
+              <span class="dropdown-header-badge">v2.7.8</span>
+            </div>
+
+            <!-- Group 1: Workbook & Data Management (Visible when report loaded) -->
+            <div class="menu-section hidden" id="menuDataSection">
+              <div class="menu-section-label">Report &amp; Data</div>
+              
+              <!-- Direct Header Upload Zone -->
+              <div class="menu-item header-upload-zone" id="headerUploadZone" role="button" tabindex="0" title="Click or Drag &amp; Drop LenDenClub Excel report here">
+                <input type="file" id="headerFileInput" class="file-input-hidden" accept=".xlsx,.xls,.xlsm" aria-label="Upload report file">
+                <div class="menu-item-icon excel-icon">
+                  <img src="assets/icons/excel.svg" alt="Upload Excel" class="no-invert">
+                </div>
+                <div class="menu-item-text">
+                  <strong class="menu-item-title">Upload Excel Report</strong>
+                  <span class="menu-item-desc">Drag &amp; drop or click to replace workbook</span>
+                </div>
+              </div>
+
+              <!-- Reset Dashboard Button -->
+              <button class="menu-item menu-item-reset" id="resetBtn" type="button" role="menuitem" title="Reset all dashboard data">
+                <div class="menu-item-icon reset-icon">
+                  <img src="assets/icons/refresh.svg" alt="Reset">
+                </div>
+                <div class="menu-item-text">
+                  <strong class="menu-item-title">Reset Dashboard Data</strong>
+                  <span class="menu-item-desc">Clear current report &amp; return to upload</span>
                 </div>
               </button>
-              <div class="export-menu-divider"></div>
-              <button class="export-menu-item" id="exportAllLoansCsv" type="button" role="menuitem">
-                <img src="assets/icons/table.svg" alt="">
-                <div>
-                  <strong>All Loans (CSV)</strong>
-                  <span>Complete portfolio records</span>
+            </div>
+
+            <!-- Group 2: Export & Print (Visible when report loaded) -->
+            <div class="menu-section hidden" id="headerExportWrap">
+              <div class="menu-section-label">Export &amp; Reports</div>
+              <div class="menu-sublist" id="headerExportMenu">
+                <!-- Printable Report (PDF) -->
+                <button class="menu-item menu-item-primary" id="exportPdfBtn" type="button" role="menuitem">
+                  <div class="menu-item-icon pdf-icon">
+                    <img src="assets/icons/print.svg" alt="PDF">
+                  </div>
+                  <div class="menu-item-text">
+                    <strong class="menu-item-title">Printable Report (PDF)</strong>
+                    <span class="menu-item-desc">Complete dashboard printout</span>
+                  </div>
+                </button>
+
+                <!-- CSV Exports -->
+                <button class="menu-item" id="exportAllLoansCsv" type="button" role="menuitem">
+                  <div class="menu-item-icon">
+                    <img src="assets/icons/table.svg" alt="Table">
+                  </div>
+                  <div class="menu-item-text">
+                    <strong class="menu-item-title">All Loans (CSV)</strong>
+                    <span class="menu-item-desc">Complete portfolio records</span>
+                  </div>
+                </button>
+
+                <button class="menu-item" id="exportOverdueCsv" type="button" role="menuitem">
+                  <div class="menu-item-icon">
+                    <img src="assets/icons/clock.svg" alt="Clock">
+                  </div>
+                  <div class="menu-item-text">
+                    <strong class="menu-item-title">Overdue Accounts (CSV)</strong>
+                    <span class="menu-item-desc">Loans with DPD &gt; 0</span>
+                  </div>
+                </button>
+
+                <button class="menu-item" id="exportSummaryCsv" type="button" role="menuitem">
+                  <div class="menu-item-icon">
+                    <img src="assets/icons/coins.svg" alt="Coins">
+                  </div>
+                  <div class="menu-item-text">
+                    <strong class="menu-item-title">Summary &amp; Metrics (CSV)</strong>
+                    <span class="menu-item-desc">Totals, yield &amp; reconciliation</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Group 3: Preferences -->
+            <div class="menu-section">
+              <div class="menu-section-label">Preferences</div>
+
+              <!-- Column Settings Button (Hidden until report is loaded) -->
+              <button class="menu-item hidden" id="settingsBtn" type="button" role="menuitem" aria-label="Dashboard settings">
+                <div class="menu-item-icon">
+                  <img src="assets/icons/settings.svg" alt="Settings">
+                </div>
+                <div class="menu-item-text">
+                  <strong class="menu-item-title">Table Columns</strong>
+                  <span class="menu-item-desc">Configure visible columns &amp; layout</span>
                 </div>
               </button>
-              <button class="export-menu-item" id="exportOverdueCsv" type="button" role="menuitem">
-                <img src="assets/icons/clock.svg" alt="">
-                <div>
-                  <strong>Overdue Accounts (CSV)</strong>
-                  <span>Loans with DPD &gt; 0</span>
+
+              <!-- Theme Toggle Button -->
+              <button class="menu-item" id="themeToggleBtn" type="button" role="menuitem" aria-label="Toggle light/dark theme">
+                <div class="menu-item-icon" id="themeToggleIconWrap">
+                  <img src="assets/icons/moon.svg" alt="" id="themeToggleImg">
+                </div>
+                <div class="menu-item-text">
+                  <strong class="menu-item-title" id="themeToggleTitle">Appearance Mode</strong>
+                  <span class="menu-item-desc" id="themeToggleDesc">Switch to Dark Theme</span>
+                </div>
+                <span class="menu-item-badge" id="themeToggleBadge">Light</span>
+              </button>
+            </div>
+
+            <!-- Group 4: Support & Governance -->
+            <div class="menu-section">
+              <div class="menu-section-label">Governance &amp; Support</div>
+
+              <!-- Feedback & Feature Suggestions -->
+              <button class="menu-item" id="menuFeedbackBtn" type="button" role="menuitem">
+                <div class="menu-item-icon feedback-icon">
+                  <img src="assets/icons/trend.svg" alt="Feedback">
+                </div>
+                <div class="menu-item-text">
+                  <strong class="menu-item-title">Feedback &amp; Suggestions</strong>
+                  <span class="menu-item-desc">Direct feedback to product team</span>
                 </div>
               </button>
-              <button class="export-menu-item" id="exportSummaryCsv" type="button" role="menuitem">
-                <img src="assets/icons/coins.svg" alt="">
-                <div>
-                  <strong>Summary &amp; Metrics (CSV)</strong>
-                  <span>Totals, yield &amp; reconciliation</span>
+
+              <!-- Legal & Privacy Notice -->
+              <button class="menu-item" id="menuDisclaimerBtn" type="button" role="menuitem">
+                <div class="menu-item-icon shield-icon">
+                  <img src="assets/icons/shield.svg" alt="Disclaimer">
+                </div>
+                <div class="menu-item-text">
+                  <strong class="menu-item-title">Legal &amp; Privacy Notice</strong>
+                  <span class="menu-item-desc">100% Client-Side Private • Independent</span>
                 </div>
               </button>
             </div>
           </div>
-
-          <!-- Header Direct Upload Dropzone / Button (Positioned immediately to right of Export button; hidden on initial load) -->
-          <div class="header-upload-zone hidden" id="headerUploadZone" role="button" tabindex="0" title="Click or Drag &amp; Drop LenDenClub Excel report here">
-            <input type="file" id="headerFileInput" class="file-input-hidden" accept=".xlsx,.xls,.xlsm" aria-label="Upload report file">
-            <div class="header-upload-icon">
-              <img src="assets/icons/excel.svg" alt="Upload Excel" class="no-invert">
-            </div>
-            <div class="header-upload-info">
-              <span class="header-upload-title">Upload Excel</span>
-              <span class="header-upload-desc">Drag &amp; drop file here</span>
-            </div>
-          </div>
-
-          <!-- Theme Toggle Button -->
-          <button class="icon-action-btn" id="themeToggleBtn" type="button" aria-label="Toggle light/dark theme" data-tooltip="Switch to Dark Theme">
-            <img src="assets/icons/moon.svg" alt="">
-          </button>
-
-          <!-- Settings Button (Hidden until report is loaded) -->
-          <button class="icon-action-btn hidden" id="settingsBtn" type="button" aria-label="Dashboard settings" data-tooltip="Table column settings">
-            <img src="assets/icons/settings.svg" alt="">
-          </button>
-
-          <!-- Header Reset Button (Hidden until report is loaded) -->
-          <button class="btn btn-header-reset hidden" id="resetBtn" type="button" title="Reset all dashboard data">
-            <img src="assets/icons/refresh.svg" alt="">
-            <span>Reset Data</span>
-          </button>
         </div>
       </header>
 
@@ -141,20 +220,6 @@
                   <img src="assets/icons/upload.svg" alt="">
                   <span>Choose Excel File</span>
                 </button>
-              </div>
-              <div class="upload-hero-specs">
-                <div class="spec-item">
-                  <img src="assets/icons/shield.svg" alt="">
-                  <span>100% Client-Side Privacy (Zero network transmission)</span>
-                </div>
-                <div class="spec-item">
-                  <img src="assets/icons/check-circle.svg" alt="">
-                  <span>Instant Capital Recovery &amp; Risk Reconciliation</span>
-                </div>
-                <div class="spec-item">
-                  <img src="assets/icons/table.svg" alt="">
-                  <span>Pagination, PDF Export &amp; Full 100+ Borrower Printout</span>
-                </div>
               </div>
             </div>
 
@@ -817,7 +882,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.7.7</span>
+              <span class="footer-version-tag">v2.7.8</span>
             </div>
           </div>
         </footer>
@@ -896,6 +961,31 @@
           </p>
         </div>
 
+        <!-- Core Architecture & Privacy Capabilities -->
+        <div class="disclaimer-features-card">
+          <div class="disclaimer-features-title">Core Workstation Capabilities &amp; Architecture</div>
+          <div class="disclaimer-features-list">
+            <div class="disclaimer-feature-row">
+              <div class="disclaimer-feat-icon icon-shield">
+                <img src="assets/icons/shield.svg" alt="">
+              </div>
+              <span class="disclaimer-feat-text">100% Client-Side Privacy (Zero network transmission)</span>
+            </div>
+            <div class="disclaimer-feature-row">
+              <div class="disclaimer-feat-icon icon-check">
+                <img src="assets/icons/check-circle.svg" alt="">
+              </div>
+              <span class="disclaimer-feat-text">Instant Capital Recovery &amp; Risk Reconciliation</span>
+            </div>
+            <div class="disclaimer-feature-row">
+              <div class="disclaimer-feat-icon icon-table">
+                <img src="assets/icons/table.svg" alt="">
+              </div>
+              <span class="disclaimer-feat-text">Pagination, PDF Export &amp; Full 100+ Borrower Printout</span>
+            </div>
+          </div>
+        </div>
+
         <div class="disclaimer-trust-card">
           <div class="disclaimer-trust-icon">
             <img src="assets/icons/shield.svg" alt="Air-Gapped Privacy">
@@ -941,7 +1031,7 @@
             </div>
             <div class="feedback-field-group">
               <label for="feedbackEmail" class="feedback-label">Your Email <span style="color: #ef4444;">*</span></label>
-              <input type="email" id="feedbackEmail" class="feedback-input" placeholder="e.g. rahul@example.com" maxlength="80" pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title="Please enter a valid email address with a domain (e.g. rahul@example.com)" autocomplete="email" required>
+              <input type="email" id="feedbackEmail" class="feedback-input" placeholder="e.g. rahul@example.com" maxlength="80" pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" autocomplete="email" required>
               <span id="feedbackEmailError" class="feedback-field-error" style="display: none;"></span>
             </div>
           </div>

@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.7-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.7">
+    <img src="https://img.shields.io/badge/Version-2.7.8-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.8">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,15 +39,13 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.7 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.8 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • Obfuscated Public Admin Email (Zero Scraping) • Secure FormSubmit Delivery    │
-  │  • Automatic Scroll-to-Top on File Load          • Dedicated Disclaimer Popup    │
-  │  • Clean Header (Feedback in Footer)             • Single Divider Line in Footer │
-  │  • Invisible Honeypot & 90s Cooldown Guard    • Time-to-Submit & Link Flooding    │
-  │  • Pristine Institutional Footer Layout       • 4-Bucket Status Donut Partition   │
-  │  • Zero-Panic Performing Loan P&L Logic       • Realist Projected Loan Timelines  │
-  │  • 100% Client-Side Air-Gapped Privacy        • Universal Static & Cloud Host    │
+  │  • Consolidated Topbar Hamburger Menu            • Uncluttered Upload Hero Drop  │
+  │  • Multi-Device Responsive Text & Card Fitting   • Disclaimer Capabilities Grid  │
+  │  • Native Email Tooltip Removed from Form        • 100% Air-Gapped Privacy       │
+  │  • Automatic Scroll-to-Top on File Load          • Single Divider Line in Footer │
+  │  • Obfuscated Admin Mail (Zero Scraping)         • Universal Static & Cloud Host │
   └──────────────────────────────────────────────────────────────────────────────────┘
   ```
 
@@ -383,7 +381,23 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.7 (Current Release — Privacy Hardening: Obfuscated Public Admin Email)
+### v2.7.8 (Current Release — Executive Hamburger Menu, Relocated Dropzone Specs & Responsive Overhaul)
+- **Executive Topbar Hamburger Menu & Controls Popover**:
+  - Replaced individual header buttons (*Upload Excel*, *Export PDF/CSV*, *Appearance Toggle*, *Table Columns*, *Reset Dashboard*) with a single, sleek right-aligned **Hamburger Menu** (`#hamburgerMenuBtn`).
+  - Toggles a frosted glass dropdown panel (`#hamburgerDropdown`) with organized categories: *Report & Data*, *Export & Reports*, *Preferences*, and *Governance & Support*.
+  - Preserved full drag-and-drop workbook upload functionality via `#headerUploadZone` and `#headerFileInput` inside the menu.
+  - Retained accessible escape dismiss, outside click close, and automatic item selection handling.
+- **Removed Email Form Native Tooltip**:
+  - Removed browser default `title` attribute tooltip from `#feedbackEmail` input, maintaining inline validation and error messages without distracting hover popups.
+- **Relocated Architecture & Privacy Highlights into Legal & Privacy Notice**:
+  - Removed `.upload-hero-specs` from inside the main hero drag-and-drop zone (`#mainDropzone`), creating a cleaner, focused file upload box.
+  - Integrated the key architectural guarantees (*100% Client-Side Privacy*, *Instant Capital Recovery & Risk Reconciliation*, *Pagination, PDF Export & Full 100+ Borrower Printout*) into the auto-opening **Legal & Privacy Notice** dialog (`#disclaimerModal`).
+- **Comprehensive Multi-Device Responsive Overhaul**:
+  - Fixed mobile topbar wrapping: on all mobile viewports (≤640px, ≤480px, ≤380px), the topbar now stays on a single elegant horizontal row with logo on left and hamburger on right.
+  - Optimized viewport fitting for all modals with dynamic `100dvh` boundaries and smooth touch scrolling.
+  - Tuned KPI value typography, demo cards, and tables to eliminate awkward text wrapping and horizontal overflow on small phone screens (320px–480px).
+
+### v2.7.7 (Privacy Hardening: Obfuscated Public Admin Email)
 - **Eliminated Visible Admin Email Address**:
   - Completely removed visible `admin@ekatraya.com` from the footer Governance & Trust link list, preventing email scrapers and harvest bots from indexing the mailbox.
   - Updated feedback modal header description to refer generically to the product team (*"messages deliver directly to the Ekatraya product team"*).
