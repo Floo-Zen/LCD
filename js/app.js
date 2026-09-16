@@ -2918,7 +2918,7 @@
           submitBtn.innerHTML = '<span class="btn-spinner"></span> <span>Sending...</span>';
         }
         if (statusEl) {
-          statusEl.textContent = 'Delivering directly to admin@ekatraya.com...';
+          statusEl.textContent = 'Delivering your message...';
           statusEl.className = 'feedback-status-msg';
           statusEl.classList.remove('hidden');
         }
@@ -2953,7 +2953,7 @@
             if (emailEl) emailEl.value = '';
             if (msgEl) msgEl.value = '';
             if (statusEl) {
-              statusEl.textContent = '✓ Thank you! Your feedback has been sent directly to admin@ekatraya.com.';
+              statusEl.textContent = '✓ Thank you! Your feedback has been delivered successfully to the team.';
               statusEl.className = 'feedback-status-msg success';
               statusEl.classList.remove('hidden');
             }
@@ -2965,9 +2965,9 @@
               }, 4000);
             }
           } else if (result.message && /activation/i.test(result.message)) {
-            // FormSubmit requires one-time email activation by admin@ekatraya.com
+            // FormSubmit requires one-time email activation
             if (statusEl) {
-              statusEl.textContent = 'Action Required: An activation link was sent to admin@ekatraya.com. Please click "Activate Form" in that email (check Spam too) to enable submissions.';
+              statusEl.textContent = 'Action Required: Please check the admin mailbox to click "Activate Form" and enable submissions.';
               statusEl.className = 'feedback-status-msg warning';
               statusEl.classList.remove('hidden');
             }
@@ -2980,7 +2980,7 @@
           }
         } catch (err) {
           if (statusEl) {
-            statusEl.textContent = err.message || 'Could not deliver automatically. Please try again later or email admin@ekatraya.com directly.';
+            statusEl.textContent = err.message || 'Could not deliver automatically. Please check your connection and try again.';
             statusEl.className = 'feedback-status-msg error';
             statusEl.classList.remove('hidden');
           }

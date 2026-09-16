@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.6-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.6">
+    <img src="https://img.shields.io/badge/Version-2.7.7-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.7">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,11 +39,11 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.6 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.7 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • Automatic Scroll-to-Top on File Load       • Dedicated Disclaimer Popup Modal │
-  │  • Clean Header (Feedback in Footer)          • Single Divider Line in Footer    │
-  │  • Repayment Coverage Design Polish           • Removed Redundant Ref Tags       │
+  │  • Obfuscated Public Admin Email (Zero Scraping) • Secure FormSubmit Delivery    │
+  │  • Automatic Scroll-to-Top on File Load          • Dedicated Disclaimer Popup    │
+  │  • Clean Header (Feedback in Footer)             • Single Divider Line in Footer │
   │  • Invisible Honeypot & 90s Cooldown Guard    • Time-to-Submit & Link Flooding    │
   │  • Pristine Institutional Footer Layout       • 4-Bucket Status Donut Partition   │
   │  • Zero-Panic Performing Loan P&L Logic       • Realist Projected Loan Timelines  │
@@ -383,7 +383,14 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.6 (Current Release — Disclaimer Modal, Auto Scroll-to-Top, Clean Header & Polish)
+### v2.7.7 (Current Release — Privacy Hardening: Obfuscated Public Admin Email)
+- **Eliminated Visible Admin Email Address**:
+  - Completely removed visible `admin@ekatraya.com` from the footer Governance & Trust link list, preventing email scrapers and harvest bots from indexing the mailbox.
+  - Updated feedback modal header description to refer generically to the product team (*"messages deliver directly to the Ekatraya product team"*).
+  - Sanitized in-flight UI status messages (*"Delivering your message..."*, *"✓ Thank you! Your feedback has been delivered successfully to the team."*).
+  - Secure backend dispatch to `https://formsubmit.co/ajax/admin@ekatraya.com` remains fully active, ensuring form submissions land directly in the administrator inbox without public exposure.
+
+### v2.7.6 (Disclaimer Modal, Auto Scroll-to-Top, Clean Header & Polish)
 - **Dedicated Disclaimer Popup Modal (Displayed on Every Visit)**:
   - Removed `.upload-disclaimer-notice` from inside the upload drag-and-drop hero card.
   - Engineered an executive modal dialog (`#disclaimerModal`) that opens automatically on each visit with frosted backdrop, institutional shield badge, non-affiliation notice, and *I Understand & Proceed* dismissal button.
