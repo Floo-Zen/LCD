@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.7.2-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.2">
+    <img src="https://img.shields.io/badge/Version-2.7.3-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.3">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -39,13 +39,12 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.2 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.3 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • 4-Bucket Mutually Exclusive Status Donut   • Zero-Panic Performing Loan P&L   │
-  │  • Realist Projected Loan Maturity Timelines  • Clean Negative Zero Prevention   │
-  │  • Validated Score Distribution Range (<750)  • CSP Hardened Form & Mailto       │
-  │  • Interactive Overdue Row Drill-Down         • Footer Direct Feedback Form      │
-  │  • Binary Magic Byte Signature Validation     • CSV Formula Injection Escaped    │
+  │  • In-App Direct Feedback Modal (No Mail App) • Multi-Layered Anti-Spam Defenses  │
+  │  • Invisible Honeypot & 90s Cooldown Guard    • Time-to-Submit & Link Flooding    │
+  │  • Pristine Institutional Footer Layout       • 4-Bucket Status Donut Partition   │
+  │  • Zero-Panic Performing Loan P&L Logic       • Realist Projected Loan Timelines  │
   │  • 100% Client-Side Air-Gapped Privacy        • Universal Static & Cloud Host    │
   └──────────────────────────────────────────────────────────────────────────────────┘
   ```
@@ -382,7 +381,27 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.2 (Current Release — Comprehensive Financial, Psychological & Security Audit Hardening)
+### v2.7.3 (Current Release — In-App Direct Feedback Modal, Anti-Spam Defenses & Pristine Footer Layout)
+- **Dedicated In-App Feedback Modal (Zero External Mail App Required)**:
+  - Removed the inline form card from the footer, completely restoring the pristine, uncluttered visual balance of the footer (3 neat navigation columns, independent disclaimer card, and bottom micro-bar).
+  - Engineered a sleek, centered **Feedback & Feature Suggestions Modal Dialog** (`#feedbackModal`) with backdrop blur, accessible keyboard controls (Escape to close, outside click dismiss, and focused textarea autofocus).
+  - Integrated dual accessible entry points:
+    1. **Topbar Trigger Pill Button**: `#openFeedbackModalBtn` positioned cleanly beside the theme toggle in the sticky header.
+    2. **Footer Navigation Link**: `#footerFeedbackLink` under the *Governance & Trust* column.
+- **Direct In-Browser Email Delivery via FormSubmit AJAX**:
+  - Implemented background `fetch()` dispatch directly to `https://formsubmit.co/ajax/admin@ekatraya.com` without launching any desktop mail clients (no Outlook, Windows Mail, or mailto popups).
+  - Features an animated in-flight loading spinner (`.btn-spinner`), dynamic button states (`Sending...` → `✓ Sent!`), and clear inline success notifications.
+  - Retained the 1-click **Copy to Clipboard** fallback button so user feedback is never lost in offline scenarios.
+- **Multi-Layered Anti-Spam & Abuse Defense Engine**:
+  - **Invisible Honeypot Trap**: Added a hidden `_honey` trap input field. Automated spam bots crawling the DOM fill all inputs, causing FormSubmit's server and our client-side logic to drop the transmission silently.
+  - **90-Second Cooldown & Rate Limiting**: Stored submission timestamp in persistent `localStorage` (`lcd_last_feedback_ts`). Users cannot submit more than once every 90 seconds from the same device, showing an active countdown timer if triggered.
+  - **Minimum Content Length Enforcement**: Required at least 15 characters of detailed message content, eliminating empty or single-character spam.
+  - **Time-to-Submit Anti-Bot Check**: Blocks submissions executed in under 2.5 seconds from modal opening, defeating instant automated bot scripts.
+  - **Link Flooding Prevention**: Rejects messages containing more than 2 web links to protect against affiliate and backlink spam.
+- **Content Security Policy (CSP) Direct Endpoint Authorization**:
+  - Updated CSP `connect-src` and `form-action` to authorize `https://formsubmit.co` while maintaining zero data egress for sensitive financial workbook data.
+
+### v2.7.2 (Comprehensive Financial, Psychological & Security Audit Hardening)
 - **Financial & Psychological Audit: Donut Status Partition Refactoring**:
   - Re-engineered `renderLoanStatusOverview()` to partition all portfolio loans into 4 mutually exclusive, collectively exhaustive buckets:
     1. `Closed / Repaid` (Green `var(--bank-green-badge)`)

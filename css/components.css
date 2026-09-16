@@ -1046,3 +1046,55 @@ body.theme-dark .feedback-textarea:focus {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
+/* Header Feedback Trigger Pill */
+.btn-feedback-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-feedback-pill:hover {
+  border-color: var(--principal-blue);
+  color: var(--principal-blue);
+  background: var(--bg-surface-subtle);
+}
+
+body.theme-dark .btn-feedback-pill {
+  background: #111a2e;
+  border-color: #1e293b;
+  color: #f1f5f9;
+}
+
+body.theme-dark .btn-feedback-pill:hover {
+  border-color: #3b82f6;
+  color: #60a5fa;
+}
+
+.feedback-modal-card {
+  max-width: 580px;
+}
+
+.btn-spinner {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: btn-spin 0.65s linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co mailto:;">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="theme-color" content="#0B1526">
@@ -95,6 +95,12 @@
               <span class="header-upload-desc">Drag &amp; drop file here</span>
             </div>
           </div>
+
+          <!-- Feedback Trigger Button -->
+          <button class="btn btn-feedback-pill" id="openFeedbackModalBtn" type="button" title="Send Feedback or Suggestions directly to admin@ekatraya.com">
+            <img src="assets/icons/trend.svg" alt="" style="width: 13px; height: 13px;">
+            <span>Feedback</span>
+          </button>
 
           <!-- Theme Toggle Button -->
           <button class="icon-action-btn" id="themeToggleBtn" type="button" aria-label="Toggle light/dark theme" data-tooltip="Switch to Dark Theme">
@@ -801,54 +807,10 @@
               <ul class="footer-nav-list">
                 <li><a href="https://ekatraya.com/privacy.html" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Privacy Policy</a></li>
                 <li><a href="https://ekatraya.com/terms.html" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Terms of Service</a></li>
+                <li><a href="#" id="footerFeedbackLink" class="footer-nav-link">Feedback &amp; Suggestions</a></li>
                 <li><a href="mailto:admin@ekatraya.com" class="footer-nav-link">admin@ekatraya.com</a></li>
               </ul>
             </div>
-          </div>
-
-          <!-- Feedback & Suggestions Form Card -->
-          <div class="footer-feedback-card" id="footerFeedbackCard">
-            <div class="feedback-card-header">
-              <div class="feedback-header-title">
-                <img src="assets/icons/info.svg" alt="" style="width: 15px; height: 15px;">
-                <span>Feedback &amp; Feature Suggestions</span>
-              </div>
-              <span class="feedback-header-badge">Direct to admin@ekatraya.com</span>
-            </div>
-            <p class="feedback-card-desc">
-              Have an idea to improve this dashboard, an edge-case workbook scenario, or a feature request? Submit your thoughts below — messages route directly to <strong>admin@ekatraya.com</strong>.
-            </p>
-            <form id="footerFeedbackForm" class="feedback-form">
-              <div class="feedback-form-row">
-                <div class="feedback-field-group">
-                  <label for="feedbackType" class="feedback-label">Category</label>
-                  <select id="feedbackType" class="feedback-select">
-                    <option value="Feature Suggestion">💡 Feature Suggestion</option>
-                    <option value="Bug / Discrepancy">🐛 Bug / Calculation Discrepancy</option>
-                    <option value="Formula Audit">📊 Formula Audit / Math Logic</option>
-                    <option value="General Feedback">💬 General Feedback</option>
-                  </select>
-                </div>
-                <div class="feedback-field-group">
-                  <label for="feedbackSender" class="feedback-label">Your Name or Email (Optional)</label>
-                  <input type="text" id="feedbackSender" class="feedback-input" placeholder="e.g. Rahul Sharma or name@example.com">
-                </div>
-              </div>
-              <div class="feedback-field-group">
-                <label for="feedbackMessage" class="feedback-label">Message / Details</label>
-                <textarea id="feedbackMessage" class="feedback-textarea" rows="3" placeholder="Type your suggestion or feedback here..." required></textarea>
-              </div>
-              <div class="feedback-actions">
-                <button type="submit" class="btn btn-primary btn-sm feedback-submit-btn">
-                  <img src="assets/icons/trend.svg" alt="">
-                  <span>Send to admin@ekatraya.com</span>
-                </button>
-                <button type="button" id="copyFeedbackBtn" class="btn btn-outline-sm" title="Copy text to clipboard">
-                  <span>Copy to Clipboard</span>
-                </button>
-                <span id="feedbackStatusMsg" class="feedback-status-msg hidden"></span>
-              </div>
-            </form>
           </div>
 
           <!-- Independent Workstation & Trademark Disclaimer Card -->
@@ -877,7 +839,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.7.2</span>
+              <span class="footer-version-tag">v2.7.3</span>
             </div>
           </div>
         </footer>
@@ -921,6 +883,60 @@
       <div class="modal-body" id="fileInfoModalBody"></div>
       <div class="modal-footer">
         <button class="btn btn-primary" id="modalOkBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback & Feature Suggestions Modal Dialog -->
+  <div class="modal-overlay hidden" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+    <div class="modal-card feedback-modal-card">
+      <div class="modal-header">
+        <div class="feedback-modal-header-title" style="display: flex; align-items: center; gap: 8px;">
+          <img src="assets/icons/info.svg" alt="" style="width: 17px; height: 17px;">
+          <h3 id="feedbackModalTitle" style="margin: 0; font-size: 15px; font-weight: 700;">Feedback &amp; Feature Suggestions</h3>
+        </div>
+        <button class="modal-close" id="closeFeedbackModalBtn" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 20px 24px;">
+        <p class="feedback-modal-desc" style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+          Have an idea to improve this dashboard, an edge-case workbook scenario, or a feature request? Submit your thoughts below — messages deliver directly to <strong>admin@ekatraya.com</strong>.
+        </p>
+        <form id="feedbackForm" class="feedback-form" autocomplete="off">
+          <!-- Anti-Spam Honeypot Trap (Hidden from humans, filled by automated bots) -->
+          <input type="text" name="_honey" id="feedbackHoney" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="feedback-form-row">
+            <div class="feedback-field-group">
+              <label for="feedbackType" class="feedback-label">Category</label>
+              <select id="feedbackType" class="feedback-select">
+                <option value="Feature Suggestion">💡 Feature Suggestion</option>
+                <option value="Bug / Discrepancy">🐛 Bug / Calculation Discrepancy</option>
+                <option value="Formula Audit">📊 Formula Audit / Math Logic</option>
+                <option value="General Feedback">💬 General Feedback</option>
+              </select>
+            </div>
+            <div class="feedback-field-group">
+              <label for="feedbackSender" class="feedback-label">Your Name or Email (Optional)</label>
+              <input type="text" id="feedbackSender" class="feedback-input" placeholder="e.g. Rahul Sharma or name@example.com" maxlength="80">
+            </div>
+          </div>
+
+          <div class="feedback-field-group" style="margin-top: 12px;">
+            <label for="feedbackMessage" class="feedback-label">Message / Details <span style="font-size: 10.5px; font-weight: normal; color: var(--text-muted);">(Min 15 chars)</span></label>
+            <textarea id="feedbackMessage" class="feedback-textarea" rows="4" placeholder="Type your suggestion or feedback here..." minlength="15" maxlength="1500" required></textarea>
+          </div>
+
+          <div class="feedback-actions" style="margin-top: 14px;">
+            <button type="submit" id="feedbackSubmitBtn" class="btn btn-primary btn-sm feedback-submit-btn">
+              <img src="assets/icons/trend.svg" alt="" class="submit-btn-icon">
+              <span class="submit-btn-text">Send Feedback</span>
+            </button>
+            <button type="button" id="copyFeedbackBtn" class="btn btn-outline-sm" title="Copy text to clipboard">
+              <span>Copy to Clipboard</span>
+            </button>
+            <span id="feedbackStatusMsg" class="feedback-status-msg hidden"></span>
+          </div>
+        </form>
       </div>
     </div>
   </div>

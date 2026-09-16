@@ -2671,55 +2671,183 @@
     // 10. Dynamic Cursor Tooltip Engine (Collision-free mouse-following)
     initDynamicTooltip();
 
-    // 11. Footer Feedback & Suggestions Form
-    const feedbackForm = $('#footerFeedbackForm');
+    // 11. Feedback & Feature Suggestions Modal Controller (In-App Direct Delivery + Anti-Spam)
+    const feedbackModal = $('#feedbackModal');
+    const openFeedbackBtn = $('#openFeedbackModalBtn');
+    const footerFeedbackLink = $('#footerFeedbackLink');
+    const closeFeedbackBtn = $('#closeFeedbackModalBtn');
+    const feedbackForm = $('#feedbackForm');
+    const copyFeedbackBtn = $('#copyFeedbackBtn');
+
+    let modalOpenTime = 0;
+
+    function openFeedbackModal() {
+      if (!feedbackModal) return;
+      modalOpenTime = Date.now();
+      feedbackModal.classList.remove('hidden');
+      const msgEl = $('#feedbackMessage');
+      if (msgEl) setTimeout(() => msgEl.focus(), 80);
+    }
+
+    function closeFeedbackModal() {
+      if (!feedbackModal) return;
+      feedbackModal.classList.add('hidden');
+      const statusEl = $('#feedbackStatusMsg');
+      if (statusEl) statusEl.classList.add('hidden');
+    }
+
+    if (openFeedbackBtn) openFeedbackBtn.addEventListener('click', openFeedbackModal);
+    if (footerFeedbackLink) footerFeedbackLink.addEventListener('click', e => {
+      e.preventDefault();
+      openFeedbackModal();
+    });
+    if (closeFeedbackBtn) closeFeedbackBtn.addEventListener('click', closeFeedbackModal);
+
+    if (feedbackModal) {
+      feedbackModal.addEventListener('click', e => {
+        if (e.target === feedbackModal) closeFeedbackModal();
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && feedbackModal && !feedbackModal.classList.contains('hidden')) {
+        closeFeedbackModal();
+      }
+    });
+
     if (feedbackForm) {
-      feedbackForm.addEventListener('submit', e => {
+      feedbackForm.addEventListener('submit', async e => {
         e.preventDefault();
         const typeEl = $('#feedbackType');
         const senderEl = $('#feedbackSender');
         const msgEl = $('#feedbackMessage');
+        const honeyEl = $('#feedbackHoney');
         const statusEl = $('#feedbackStatusMsg');
+        const submitBtn = $('#feedbackSubmitBtn');
 
         const type = typeEl ? typeEl.value : 'Suggestion';
         const sender = senderEl && senderEl.value.trim() ? senderEl.value.trim() : 'Anonymous Lender';
         const message = msgEl ? msgEl.value.trim() : '';
 
-        if (!message) {
+        // Anti-Spam Check 1: Invisible Honeypot field (bots fill hidden inputs)
+        if (honeyEl && honeyEl.value.trim() !== '') {
           if (statusEl) {
-            statusEl.textContent = 'Please enter your message before sending.';
+            statusEl.textContent = 'Submission received.';
+            statusEl.className = 'feedback-status-msg success';
+            statusEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        // Anti-Spam Check 2: Minimum Message Length
+        if (message.length < 15) {
+          if (statusEl) {
+            statusEl.textContent = 'Please enter at least 15 characters of detail.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          if (msgEl) msgEl.focus();
+          return;
+        }
+
+        // Anti-Spam Check 3: Rate Limiting / Submission Cooldown (90 seconds)
+        const lastSentTs = Number(localStorage.getItem('lcd_last_feedback_ts') || 0);
+        const cooldownMs = 90 * 1000;
+        const now = Date.now();
+        if (now - lastSentTs < cooldownMs) {
+          const remainingSec = Math.ceil((cooldownMs - (now - lastSentTs)) / 1000);
+          if (statusEl) {
+            statusEl.textContent = `Anti-spam cooldown: Please wait ${remainingSec}s before sending again.`;
             statusEl.className = 'feedback-status-msg error';
             statusEl.classList.remove('hidden');
           }
           return;
         }
 
-        const subject = encodeURIComponent(`[LCD Feedback] ${type} - from ${sender}`);
-        const bodyText = `Feedback Topic: ${type}
-Submitted by: ${sender}
-Date: ${new Date().toLocaleString('en-IN')}
+        // Anti-Spam Check 4: Time-to-Submit Trap (Bots submit within milliseconds)
+        if (modalOpenTime > 0 && now - modalOpenTime < 2500) {
+          if (statusEl) {
+            statusEl.textContent = 'Please take a moment to review your message before submitting.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          return;
+        }
 
-Message:
-${message}
+        // Anti-Spam Check 5: Link Flooding Prevention
+        const linkCount = (message.match(/https?:\/\//gi) || []).length;
+        if (linkCount > 2) {
+          if (statusEl) {
+            statusEl.textContent = 'For security, maximum 2 web links are allowed per message.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          return;
+        }
 
----
-Sent via LenDenClub Analytic Dashboard (Ekatraya)`;
-
-        const mailtoUrl = `mailto:admin@ekatraya.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
-        window.location.href = mailtoUrl;
-
+        // Lock button & show animated in-flight sending state
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="btn-spinner"></span> <span>Sending...</span>';
+        }
         if (statusEl) {
-          statusEl.textContent = '✓ Opening email client to send to admin@ekatraya.com...';
-          statusEl.className = 'feedback-status-msg success';
+          statusEl.textContent = 'Delivering directly to admin@ekatraya.com...';
+          statusEl.className = 'feedback-status-msg';
           statusEl.classList.remove('hidden');
-          setTimeout(() => {
+        }
+
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/admin@ekatraya.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              Category: type,
+              Sender: sender,
+              Message: message,
+              _subject: `[LCD Dashboard Feedback] ${type} from ${sender}`,
+              _template: 'table',
+              _honey: ''
+            })
+          });
+
+          const result = await response.json();
+          if (response.ok && (result.success === 'true' || result.success === true || result.message)) {
+            // Success! Store timestamp for 90s rate-limit cooldown
+            localStorage.setItem('lcd_last_feedback_ts', Date.now().toString());
             if (msgEl) msgEl.value = '';
-          }, 1000);
+            if (senderEl) senderEl.value = '';
+            if (statusEl) {
+              statusEl.textContent = '✓ Thank you! Your feedback has been sent directly to admin@ekatraya.com.';
+              statusEl.className = 'feedback-status-msg success';
+              statusEl.classList.remove('hidden');
+            }
+            if (submitBtn) {
+              submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt=""> <span>Sent!</span>';
+              setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt="" class="submit-btn-icon"> <span class="submit-btn-text">Send Feedback</span>';
+              }, 4000);
+            }
+          } else {
+            throw new Error(result.message || 'Transmission rejected');
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.textContent = 'Could not send automatically. Please click "Copy to Clipboard" to email directly.';
+            statusEl.className = 'feedback-status-msg error';
+            statusEl.classList.remove('hidden');
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt="" class="submit-btn-icon"> <span class="submit-btn-text">Send Feedback</span>';
+          }
         }
       });
     }
 
-    const copyFeedbackBtn = $('#copyFeedbackBtn');
     if (copyFeedbackBtn) {
       copyFeedbackBtn.addEventListener('click', () => {
         const typeEl = $('#feedbackType');
