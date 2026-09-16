@@ -1041,7 +1041,24 @@ body.theme-dark .toggle-col-desc {
 .feedback-status-msg.warning {
   color: #d97706;
   background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+body.theme-dark .feedback-status-msg.success {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+body.theme-dark .feedback-status-msg.error {
+  color: #f87171;
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+body.theme-dark .feedback-status-msg.warning {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.35);
 }
 
 /* Dark Theme Support for Feedback Card */

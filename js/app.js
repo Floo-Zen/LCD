@@ -2954,23 +2954,13 @@
           return;
         }
 
-        // Check for local file:// protocol
-        if (window.location.protocol === 'file:') {
-          if (statusEl) {
-            statusEl.textContent = 'FormSubmit requires running via a web server (http:// or https://, like GitHub Pages or localhost), not direct file:// browsing.';
-            statusEl.className = 'feedback-status-msg warning';
-            statusEl.classList.remove('hidden');
-          }
-          return;
-        }
-
         // Lock button & show animated in-flight sending state
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.innerHTML = '<span class="btn-spinner"></span> <span>Sending...</span>';
+          submitBtn.innerHTML = '<span class="btn-spinner"></span> <span>Sending Mail...</span>';
         }
         if (statusEl) {
-          statusEl.textContent = 'Delivering your message...';
+          statusEl.textContent = 'Sending mail... Please wait.';
           statusEl.className = 'feedback-status-msg';
           statusEl.classList.remove('hidden');
         }
@@ -3005,12 +2995,12 @@
             if (emailEl) emailEl.value = '';
             if (msgEl) msgEl.value = '';
             if (statusEl) {
-              statusEl.textContent = '✓ Thank you! Your feedback has been delivered successfully to the team.';
+              statusEl.textContent = '✓ Mail Sent: Your feedback has been successfully delivered!';
               statusEl.className = 'feedback-status-msg success';
               statusEl.classList.remove('hidden');
             }
             if (submitBtn) {
-              submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt=""> <span>Sent!</span>';
+              submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt=""> <span>Mail Sent!</span>';
               setTimeout(() => {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt="" class="submit-btn-icon"> <span class="submit-btn-text">Send Feedback</span>';
@@ -3019,7 +3009,7 @@
           } else if (result.message && /activation/i.test(result.message)) {
             // FormSubmit requires one-time email activation
             if (statusEl) {
-              statusEl.textContent = 'Action Required: Please check the admin mailbox to click "Activate Form" and enable submissions.';
+              statusEl.textContent = 'Action Required: Please click "Activate Form" in the admin email to activate delivery.';
               statusEl.className = 'feedback-status-msg warning';
               statusEl.classList.remove('hidden');
             }
@@ -3028,11 +3018,19 @@
               submitBtn.innerHTML = '<img src="assets/icons/trend.svg" alt="" class="submit-btn-icon"> <span class="submit-btn-text">Send Feedback</span>';
             }
           } else {
-            throw new Error(result.message || 'Transmission rejected');
+            const serverMsg = result.message || '';
+            if (/web server|HTML files/i.test(serverMsg)) {
+              throw new Error('Mail delivery was rejected by server. Please try again later.');
+            }
+            throw new Error(serverMsg || 'Transmission rejected');
           }
         } catch (err) {
           if (statusEl) {
-            statusEl.textContent = err.message || 'Could not deliver automatically. Please check your connection and try again.';
+            const rawMsg = err?.message || '';
+            const cleanMsg = /web server|HTML files/i.test(rawMsg)
+              ? '✕ Mail could not be sent. Please check your connection and try again.'
+              : `✕ Mail could not be sent. (${rawMsg || 'Please try again later'})`;
+            statusEl.textContent = cleanMsg;
             statusEl.className = 'feedback-status-msg error';
             statusEl.classList.remove('hidden');
           }

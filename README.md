@@ -39,8 +39,9 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.9 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.8.0 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
+  │  • Clean Mail Delivery Status (No Web Server Msg) • Strict-Origin Referrer Fix   │
   │  • Interactive Sample Excels Dropdown Selector   • Demo Drag-and-Drop Removed    │
   │  • Consolidated Topbar Hamburger Menu            • Uncluttered Upload Hero Drop  │
   │  • Multi-Device Responsive Text & Card Fitting   • Disclaimer Capabilities Grid  │
@@ -382,7 +383,21 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.7.9 (Current Release — Interactive Sample Excels Dropdown & Clean Real-File Dropzones)
+### v2.8.0 (Current Release — Clean Mail Delivery Status & Referrer Policy Fix)
+- **Removed "Web Server Required" Notice**:
+  - Eliminated the `file://` protocol check that displayed "Make sure you open this page through a web server, FormSubmit will not work in pages browsed as HTML files." — since the app is properly hosted, this notice was unnecessary and confusing.
+  - The feedback form now always proceeds directly to mail delivery via FormSubmit AJAX, showing clean real-time status messages.
+- **Clean Mail Delivery Status Messages**:
+  - **In-Flight**: `"Sending mail... Please wait."` with animated spinner button (`Sending Mail...`).
+  - **Success**: `"✓ Mail Sent: Your feedback has been successfully delivered!"` with green success badge and button text change to `Mail Sent!`.
+  - **Activation Required**: `"Action Required: Please click 'Activate Form' in the admin email to activate delivery."` — clean warning for first-time FormSubmit activation.
+  - **Failure**: `"✕ Mail could not be sent. (reason)"` with red error badge. Any raw FormSubmit "web server" messages are intercepted and replaced with user-friendly text.
+- **Referrer Policy Updated**:
+  - Changed `<meta name="referrer">` from `no-referrer` to `strict-origin-when-cross-origin` so FormSubmit receives the domain origin and stops rejecting requests as local file browsing.
+- **Dark Theme Feedback Status Badges**:
+  - Added dedicated dark mode overrides for `.feedback-status-msg.success` (emerald green), `.feedback-status-msg.error` (red), and `.feedback-status-msg.warning` (amber) with matching border treatments.
+
+### v2.7.9 (Interactive Sample Excels Dropdown & Clean Real-File Dropzones)
 - **Interactive Sample Excels Dropdown Selector**:
   - Replaced the multi-card grid with a compact, modern interactive dropdown selector (`#demoSelect`) wrapped in `.demo-dropdown-card`.
   - Displays dynamic badges, portfolio metadata (loan count, total value), and live risk commentary for all 3 curated scenarios (*Demo 01: Balanced Core*, *Demo 02: High-Yield Growth*, *Demo 03: Delinquency Risk*).
