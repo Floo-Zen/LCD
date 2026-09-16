@@ -42,6 +42,10 @@
   .supplementary-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .demo-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  }
 }
 
 /* Tablets & Mobile Screens (under 920px: Responsive Header & Layout) */
@@ -265,20 +269,53 @@
     font-size: 20px;
   }
 
+  .demo-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
   .demo-file-card {
     flex-direction: column;
     align-items: stretch;
-    gap: 14px;
-    padding: 14px;
+    gap: 10px;
+    padding: 12px 14px;
   }
 
   .demo-file-actions {
     width: 100%;
-    justify-content: stretch;
   }
 
   .demo-file-actions .btn {
     flex: 1;
+  }
+
+  .upload-disclaimer-notice {
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+
+  .footer-legal-card {
+    padding: 14px 16px;
+    margin-top: 18px;
+    margin-bottom: 16px;
+  }
+
+  .inspector-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .inspector-select-wrap {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .inspector-select {
+    width: 100%;
+    min-width: 0;
   }
 }
 

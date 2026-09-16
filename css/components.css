@@ -257,9 +257,68 @@
   gap: 4px;
 }
 
-.footer-nav-link:hover {
-  color: var(--principal-blue-badge);
-  transform: translateX(2px);
+/* Institutional Trademark & Independence Legal Disclaimer Card */
+.footer-legal-card {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-top: 24px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.footer-legal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.footer-legal-title {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.footer-legal-desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+}
+
+.footer-legal-desc:last-child {
+  margin-bottom: 0;
+}
+
+.footer-legal-desc strong {
+  color: var(--text-main);
+}
+
+.footer-legal-desc em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+body.theme-dark .footer-legal-card {
+  background: #0d1524;
+  border-color: #1e293b;
+}
+
+body.theme-dark .footer-legal-title {
+  color: #f1f5f9;
+}
+
+body.theme-dark .footer-legal-desc {
+  color: #94a3b8;
+}
+
+body.theme-dark .footer-legal-desc strong,
+body.theme-dark .footer-legal-desc em {
+  color: #e2e8f0;
 }
 
 .footer-bottom-row {

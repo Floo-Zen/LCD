@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Version-2.6.2-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.6.2">
+    <img src="https://img.shields.io/badge/Version-2.7.0-2563EB?style=for-the-badge&logo=semver&logoColor=white" alt="Version 2.7.0">
     <img src="https://img.shields.io/badge/Security-Hardened%20(CWE--1236%20Clean)-10B981?style=for-the-badge&logo=securityscorecard&logoColor=white" alt="Security Hardened">
     <img src="https://img.shields.io/badge/Repository-Private-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Private Repository">
     <a href="https://lcd.ekatraya.com"><img src="https://img.shields.io/badge/Live%20Deploy-lcd.ekatraya.com-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Deployment"></a>
@@ -22,6 +22,7 @@
   </p>
 
   <p align="center">
+    <a href="#-legal-notice--trademark-disclaimer">Legal Disclaimer</a> •
     <a href="#-key-features">Key Features</a> •
     <a href="#-demo-feature">Demo Feature</a> •
     <a href="#-financial-calculation-engine">Financial Engine</a> •
@@ -38,17 +39,28 @@
 
   ```text
   ┌──────────────────────────────────────────────────────────────────────────────────┐
-  │  LENDEN CLUB ANALYTIC DASHBOARD v2.6.1 — EXECUTIVE FINANCIAL WORKSTATION         │
+  │  LENDEN CLUB ANALYTIC DASHBOARD v2.7.0 — EXECUTIVE FINANCIAL WORKSTATION         │
   ├──────────────────────────────────────────────────────────────────────────────────┤
-  │  • Modular Component CSS Architecture         • 10 / 20 / 50 Row Pagination      │
-  │  • Compact Interactive Demo Card              • Deep Mobile (<380px) & Touch     │
-  │  • Bank Credited (Principal + Interest)       • Standardized DD/MMM/YYYY Dates   │
+  │  • Synchronized Table Column & Data Alignment • Triple Interactive Demo Suite     │
+  │  • Multi-Layered Legal & Trademark Protection • Touchscreen Tooltip Suppression  │
+  │  • Borrower Privacy in Inspector Dropdown     • 100% In-Browser Air-Gapped Math  │
   │  • Binary Magic Byte Signature Validation     • CSV Formula Injection Escaped    │
   │  • 100% Client-Side Air-Gapped Privacy        • Universal Static & Cloud Host    │
   └──────────────────────────────────────────────────────────────────────────────────┘
   ```
 
 </div>
+
+---
+
+## ⚖️ Legal Notice & Platform Independence Disclaimer
+
+> [!CAUTION]
+> **NOT AN OFFICIAL LENDENCLUB SERVICE — INDEPENDENT COMMUNITY ANALYTICAL WORKSTATION**
+> - **Zero Commercial Affiliation**: This web application is an **independent analytical dashboard** engineered by **Ekatraya Technologies** solely to assist individual peer-to-peer (P2P) lenders in visually inspecting, reconciling, and understanding their manual lending portfolios from their own self-downloaded spreadsheet statements.
+> - **Trademark Notice**: **LenDenClub** and all associated logos, branding, or marks are registered trademarks of **Innofin Solutions Private Limited** (or their respective owners). Their use within this repository and interface is strictly **nominative fair use** intended exclusively to identify file format compatibility with user-exported reports.
+> - **No Endorsement or Sponsorship**: This workstation is **not sponsored, endorsed, authorized, operated, or maintained by Innofin Solutions Private Limited**. No financial advice is offered, and the software makes no claim to official status.
+> - **100% Client-Side Privacy**: The application operates in an air-gapped browser sandbox. No user credentials, loan records, borrower data, or financial transactions are ever transmitted or saved to external databases.
 
 ---
 
@@ -369,7 +381,30 @@ The dashboard is continuously deployed at the edge via Cloudflare Workers under 
 
 ## 📜 Version Changelog
 
-### v2.6.2 (Current Release — Buttery Smooth Loading Animation & Search UX)
+### v2.7.0 (Current Release — Synchronized Table Alignments, Touch Tooltip Suppression, Triple Demo Suite & Platform Independence)
+- **Synchronized Table Header & Data Text Alignment**:
+  - Implemented explicit column text alignment matching (`align: 'left' | 'right' | 'center'`) across all table definitions.
+  - Added `.cell-align-right`, `.cell-align-center`, and `.cell-align-left` CSS utility classes applied in strict lockstep to both `<th>` table headers and `<td>` data cells in `#fullLoanTable` (All Loan Records) and `#riskTable` (Overdue Accounts).
+  - All financial currency figures, percentages, tenures, and DPD numbers are now cleanly right-aligned in both header and content rows, eliminating header-data visual disconnects.
+- **Smart Touchscreen & Non-Mouse Device Tooltip Suppression**:
+  - Engineered media query detection (`(hover: hover) and (pointer: fine)`) inside the dynamic cursor-following tooltip engine.
+  - If a device lacks a fine pointer/mouse input (smartphones, tablets, touchscreens), the cursor tooltip engine completely skips attaching listeners and removes any pending tooltip elements.
+  - Added CSS `@media (hover: none), (pointer: coarse) { .dynamic-cursor-tooltip { display: none !important; } }` and passive `touchstart` listeners to prevent tooltips from ever getting stuck on touch devices.
+- **Borrower Privacy in Loan Deep-Dive Inspector Dropdown**:
+  - Sanitized the `<select id="loanSelectDropdown">` options in the loan drill-down card to display only `Loan ID — Loan Amount [Status]` (e.g. `LOA-PRM001A — ₹5,000.00 [Fully Paid]`), completely removing individual borrower names from the dropdown options.
+- **Prominent Multi-Layered Legal Disclaimers & Trademark Protections**:
+  - Topbar Header: Embedded an institutional `<span class="brand-badge-unofficial">Independent Tool</span>` indicator alongside the brand title.
+  - Upload Hero: Added an informational disclaimer notice banner explaining that the site is an independent, non-commercial analytical utility designed to help P2P lenders visually inspect, audit, and understand their manual lending metrics from their downloaded spreadsheets, with zero affiliation to LenDenClub / Innofin Solutions Pvt. Ltd.
+  - Footer & Modal: Created a dedicated full-width `.footer-legal-card` and modal section detailing trademark fair use, lack of corporate endorsement/sponsorship, and the 100% air-gapped browser sandbox privacy guarantee.
+- **Triple Interactive Demo Portfolio Suite (Demo 01, Demo 02, Demo 03)**:
+  - Replaced the single demo card with a responsive 3-column side-by-side grid (`.demo-cards-grid`):
+    - **Demo 01 (Balanced Core)**: 33 sample loans • ₹80.5K portfolio • Prime-to-mid yield distribution (24%–42%), multi-tenure (3M–18M), 14 closed, 12 active on-time, 5 overdue & 2 NPA accounts.
+    - **Demo 02 (High-Yield Growth)**: 26 sample loans • ₹67.0K portfolio • Aggressive annualized yields (38%–46%), short 3M–6M tenures, 0% NPA & 100% on-time rapid capital recycling.
+    - **Demo 03 (Seasoned Delinquency Workout)**: 30 sample loans • ₹97.0K portfolio • Delinquency stress-test featuring 8 overdue accounts across 15–88 DPD aging buckets, 4 NPAs & workout recovery tracking.
+  - Each demo card features its own badge, accurate loan counts, portfolio totals, unique highlights, "Load Demo" button, and download link, with full drag-and-drop support into upload zones.
+  - Offline compatibility: Embedded all 3 workbooks as base64 in `js/demo-data.js` for instant, CORS-proof offline evaluation.
+
+### v2.6.2 (Buttery Smooth Loading Animation & Search UX)
 - **Ultra-Smooth Progress Bar & Percentage Counter Animation**:
   - Upgraded CSS transition on `.processing-bar-fill` from `0.4s` to `1s` with a refined `cubic-bezier(0.25, 0.46, 0.45, 0.94)` ease-out curve for visually fluid, non-jerky bar width progression across all 4 processing steps (0% → 25% → 55% → 85% → 100%).
   - Implemented `requestAnimationFrame`-driven percentage counter interpolation that smoothly counts up between discrete step targets (e.g., 0 → 25 → 55 → 85 → 100) using a cubic ease-out function (`1 - (1 - t)³`), synchronized with the CSS bar transition at 900ms duration.

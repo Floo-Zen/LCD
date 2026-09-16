@@ -33,7 +33,10 @@
               <img src="assets/logo/logo.svg" alt="LenDen Club Logo" width="38" height="38" class="brand-logo-img">
             </div>
             <div class="brand-info">
-              <span class="brand-title">LenDen Club</span>
+              <div class="brand-title-row">
+                <span class="brand-title">LenDen Club</span>
+                <span class="brand-badge-unofficial">Independent Tool</span>
+              </div>
               <span class="brand-subtitle">Analytic Dashboard</span>
             </div>
           </a>
@@ -130,8 +133,8 @@
               </div>
               <h2 class="upload-hero-title">Upload LenDen Club Excel Report</h2>
               <p class="upload-hero-subtitle">
-                Select or drag and drop your official <strong>Manual Lending Report</strong> (<code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code>).<br>
-                <span class="upload-hero-scope">LenDen Club App's Manual Lending Document Analytic Dashboard</span>
+                Select or drag and drop your downloaded <strong>Manual Lending Report</strong> (<code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code>).<br>
+                <span class="upload-hero-scope">Independent Client-Side Portfolio Analytics &amp; Visual Financial Workstation</span>
               </p>
               <div class="upload-hero-cta">
                 <button class="btn btn-primary btn-lg" id="browseBtn" type="button">
@@ -153,36 +156,113 @@
                   <span>Pagination, PDF Export &amp; Full 100+ Borrower Printout</span>
                 </div>
               </div>
+
+              <!-- Independence & Disclaimer Notice Box -->
+              <div class="upload-disclaimer-notice">
+                <div class="disclaimer-notice-icon">
+                  <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
+                </div>
+                <div class="disclaimer-notice-content">
+                  <strong>Independent Analytical Workstation — Not an Official LenDenClub Website:</strong>
+                  <span>This website is an independent community utility created solely to help peer-to-peer lenders visually analyze, audit, and understand their personal lending exposure, capital recovery, repayments, borrower status, and net yields directly from their downloaded account Excel statements. It is not affiliated with, authorized, maintained, or sponsored by LenDenClub (Innofin Solutions Pvt. Ltd.). 100% private, air-gapped, and calculated locally in your browser.</span>
+                </div>
+              </div>
             </div>
 
-            <!-- Demo File Section (Positioned directly below Drag & Drop Hero Box) -->
+            <!-- Multi-Demo File Section: Demo 01, Demo 02, Demo 03 -->
             <div class="demo-card-container">
               <div class="demo-card-divider">
-                <span>or test with sample report</span>
+                <span>or explore with interactive sample portfolios</span>
               </div>
-              <div class="demo-file-card" id="demoFileCard" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
-                <div class="demo-file-left">
-                  <div class="demo-file-icon">
-                    <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
-                    <span class="demo-badge">DEMO</span>
-                  </div>
-                  <div class="demo-file-meta">
-                    <div class="demo-file-title-row">
-                      <span class="demo-file-title">Manual Lending Demo</span>
-                      <span class="demo-file-ext">.xlsx</span>
+              <div class="demo-cards-grid">
+                <!-- DEMO 01: Core Balanced Portfolio -->
+                <div class="demo-file-card" id="demoFileCard" data-demo-key="demo1" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
+                  <div class="demo-card-header">
+                    <div class="demo-file-icon">
+                      <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
+                      <span class="demo-badge">01</span>
                     </div>
-                    <span class="demo-file-sub">30 sample loans • ₹30.5K portfolio</span>
+                    <div class="demo-card-heading">
+                      <div class="demo-file-title-row">
+                        <span class="demo-file-title">Demo 01: Balanced Core</span>
+                        <span class="demo-pill-badge badge-balanced">Balanced</span>
+                      </div>
+                      <span class="demo-file-sub">33 sample loans • ₹80.5K portfolio</span>
+                    </div>
+                  </div>
+                  <div class="demo-highlight-box">
+                    <strong>Portfolio Highlights:</strong> Balanced prime-to-mid yield distribution (24%–42%), multi-tenure (3M–18M), 14 closed, 12 active on-time, 5 overdue &amp; 2 NPA accounts.
+                  </div>
+                  <div class="demo-file-actions">
+                    <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn" type="button" title="Load Demo 01 Report">
+                      <img src="assets/icons/trend.svg" alt="">
+                      <span>Load Demo 01</span>
+                    </button>
+                    <a class="btn btn-outline-sm btn-download-demo" id="downloadDemoBtn" href="assets/demo/MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx" download="MANUAL_LENDING_REPORT_DEMO1_BALANCED.xlsx" title="Download sample .xlsx file">
+                      <img src="assets/icons/download.svg" alt="">
+                      <span>Download</span>
+                    </a>
                   </div>
                 </div>
-                <div class="demo-file-actions">
-                  <button class="btn btn-primary btn-sm" id="loadDemoBtn" type="button" title="Load Demo Report">
-                    <img src="assets/icons/trend.svg" alt="">
-                    <span>Load Demo</span>
-                  </button>
-                  <a class="btn btn-outline-sm" id="downloadDemoBtn" href="assets/demo/MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx" download="MANUAL_LENDING_REPORT_DEMO_17895000000000.xlsx" title="Download sample .xlsx file">
-                    <img src="assets/icons/download.svg" alt="">
-                    <span>Download</span>
-                  </a>
+
+                <!-- DEMO 02: High-Yield Growth (Aggressive) -->
+                <div class="demo-file-card" id="demoCard2" data-demo-key="demo2" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
+                  <div class="demo-card-header">
+                    <div class="demo-file-icon">
+                      <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
+                      <span class="demo-badge">02</span>
+                    </div>
+                    <div class="demo-card-heading">
+                      <div class="demo-file-title-row">
+                        <span class="demo-file-title">Demo 02: High-Yield Growth</span>
+                        <span class="demo-pill-badge badge-high-yield">High Yield</span>
+                      </div>
+                      <span class="demo-file-sub">26 sample loans • ₹67.0K portfolio</span>
+                    </div>
+                  </div>
+                  <div class="demo-highlight-box">
+                    <strong>Portfolio Highlights:</strong> Short-tenure (3M–6M) high-turnover portfolio with aggressive annualized returns (38%–46%), 0% NPA, 100% on-time &amp; rapid cashflow velocity.
+                  </div>
+                  <div class="demo-file-actions">
+                    <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn2" type="button" title="Load Demo 02 Report">
+                      <img src="assets/icons/trend.svg" alt="">
+                      <span>Load Demo 02</span>
+                    </button>
+                    <a class="btn btn-outline-sm btn-download-demo" href="assets/demo/MANUAL_LENDING_REPORT_DEMO2_HIGH_YIELD.xlsx" download="MANUAL_LENDING_REPORT_DEMO2_HIGH_YIELD.xlsx" title="Download sample .xlsx file">
+                      <img src="assets/icons/download.svg" alt="">
+                      <span>Download</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- DEMO 03: Seasoned Delinquency Workout (Stress-Test) -->
+                <div class="demo-file-card" id="demoCard3" data-demo-key="demo3" draggable="true" role="button" tabindex="0" title="Click to load or drag into upload box">
+                  <div class="demo-card-header">
+                    <div class="demo-file-icon">
+                      <img src="assets/icons/excel.svg" alt="Excel Demo" class="no-invert">
+                      <span class="demo-badge">03</span>
+                    </div>
+                    <div class="demo-card-heading">
+                      <div class="demo-file-title-row">
+                        <span class="demo-file-title">Demo 03: Delinquency Workout</span>
+                        <span class="demo-pill-badge badge-stress">Stress-Test</span>
+                      </div>
+                      <span class="demo-file-sub">30 sample loans • ₹97.0K portfolio</span>
+                    </div>
+                  </div>
+                  <div class="demo-highlight-box">
+                    <strong>Portfolio Highlights:</strong> Mature portfolio stress-testing: 8 overdue accounts across 15–88 DPD aging buckets, 4 classified NPAs, workout metrics &amp; default recovery.
+                  </div>
+                  <div class="demo-file-actions">
+                    <button class="btn btn-primary btn-sm btn-load-demo" id="loadDemoBtn3" type="button" title="Load Demo 03 Report">
+                      <img src="assets/icons/trend.svg" alt="">
+                      <span>Load Demo 03</span>
+                    </button>
+                    <a class="btn btn-outline-sm btn-download-demo" href="assets/demo/MANUAL_LENDING_REPORT_DEMO3_STRESSED_RECOVERY.xlsx" download="MANUAL_LENDING_REPORT_DEMO3_STRESSED_RECOVERY.xlsx" title="Download sample .xlsx file">
+                      <img src="assets/icons/download.svg" alt="">
+                      <span>Download</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -726,6 +806,23 @@
             </div>
           </div>
 
+          <!-- Independent Workstation & Trademark Disclaimer Card -->
+          <div class="footer-legal-card">
+            <div class="footer-legal-header">
+              <img src="assets/icons/shield.svg" alt="" style="width: 15px; height: 15px;">
+              <span class="footer-legal-title">Independent Community Workstation &amp; Trademark Notice</span>
+            </div>
+            <p class="footer-legal-desc">
+              <strong>Non-Affiliation Disclaimer:</strong> This web application is an independent, non-commercial analytical utility designed to help individual peer-to-peer (P2P) lenders visually inspect, audit, and understand their manual lending metrics — including total disbursed capital, principal returned, interest earnings, borrower DPD delinquency counts, and cashflow velocity directly from their own downloaded Excel statements.
+            </p>
+            <p class="footer-legal-desc">
+              This site is <strong>not an official website of LenDenClub</strong> and has no formal affiliation, partnership, sponsorship, or corporate connection with <strong>Innofin Solutions Private Limited</strong> (LenDenClub) or its subsidiaries. <em>LenDenClub</em> and related brand names, logos, or marks are registered trademarks of their respective owners. Their reference on this website is solely nominative to denote file format compatibility with user-exported reports.
+            </p>
+            <p class="footer-legal-desc">
+              <strong>100% Client-Side Privacy:</strong> All file parsing, cryptographic checks, and analytics calculations execute 100% locally inside your browser sandbox. Zero financial figures, transaction records, or identity data are ever uploaded, recorded, or transmitted to any external server.
+            </p>
+          </div>
+
           <!-- Bottom Micro-Bar -->
           <div class="footer-bottom-row">
             <div class="footer-copy-left">
@@ -735,7 +832,7 @@
             </div>
             <div class="footer-pills-wrap">
               <span class="footer-pill-item">Client-Side Architecture</span>
-              <span class="footer-version-tag">v2.6.2</span>
+              <span class="footer-version-tag">v2.7.0</span>
             </div>
           </div>
         </footer>
